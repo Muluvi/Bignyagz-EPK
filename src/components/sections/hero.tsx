@@ -1,4 +1,3 @@
-
 import { SOCIAL_LINKS } from '@/lib/data';
 import HeroCarousel from '@/components/ui/hero-carousel';
 import { ChevronDown } from 'lucide-react';
@@ -65,4 +64,3 @@ export default function HeroSection() {
     </section>
   );
 }
-
