@@ -21,9 +21,9 @@ function StatCard({
       />
       <div className="relative z-10 flex h-full flex-col justify-end">
         <span
-          className="text-6xl font-bold text-primary"
+          className="text-5xl font-bold text-primary"
         >
-          {value.toLocaleString()}
+          {value}
         </span>
         <p className="mt-1 text-sm font-medium text-foreground/70">{label}</p>
       </div>
@@ -73,7 +73,7 @@ export default function StreamingSection() {
           Streaming Presence
         </h2>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
           {STREAMING_STATS.map((stat) => (
             <StatCard key={stat.label} stat={stat} />
           ))}

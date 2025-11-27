@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { id: 'home', name: 'Home' },
   { id: 'biography', name: 'Biography' },
   { id: 'releases', name: 'Music' },
+  { id: 'performance', name: 'Performance' },
   { id: 'events', name: 'Events' },
   { id: 'streaming', name: 'Streaming' },
   { id: 'contact', name: 'Contact' },

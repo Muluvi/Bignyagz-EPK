@@ -6,6 +6,7 @@ import EventsSection from '@/components/sections/events';
 import StreamingSection from '@/components/sections/streaming';
 import BiographySection from '@/components/sections/biography';
 import Footer from '@/components/layout/footer';
+import PerformanceSection from '@/components/sections/performance';
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
         <HeroSection />
         <BiographySection />
         <ReleasesSection />
+        <PerformanceSection />
         <EventsSection />
         <StreamingSection />
       </main>

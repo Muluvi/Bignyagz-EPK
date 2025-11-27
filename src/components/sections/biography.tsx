@@ -39,10 +39,10 @@ export default function BiographySection() {
 
             <div className="space-y-6 text-lg text-foreground/80 max-w-prose" style={{ lineHeight: 1.9, letterSpacing: '0.02em' }}>
                 <p>
-                  From the heart of Nairobi's vibrant music scene emerges Big Nyagz, an Afro-Electronic House pioneer whose soundscapes bridge continents. His journey began in the underground clubs of the capital, where the fusion of traditional African rhythms and modern electronic beats sparked a sonic revolution. Big Nyagz has since carved a unique niche, becoming a storyteller who uses decks and drum machines to narrate tales of a modern, pulsating Africa.
+                  From the heart of Nairobi's vibrant music scene, Big Nyagz is pioneering a unique Afro-Electronic House sound that bridges continents. With a fast-growing digital footprint, he commands a loyal following, backed by significant streaming numbers and prominent playlist placements.
                 </p>
                 <p>
-                  As a producer, his signature style is a complex blend of deep, soulful house and the raw energy of African percussion. As a DJ, his sets are legendary—a pilgrimage into sound that commands dance floors from intimate gatherings to festival main stages.
+                  As a producer, his signature style is a complex blend of deep, soulful house and the raw energy of African percussion. As a DJ, his sets are legendary—a pilgrimage into sound that commands dance floors from intimate gatherings to festival main stages. Recent releases like "Kanaje," featuring Kelvin K, showcase his evolving and captivating sonic direction.
                 </p>
             </div>
             
