@@ -7,23 +7,31 @@ import { cn } from '@/lib/utils';
 
 const ParallaxImage = () => {
   const [offsetY, setOffsetY] = useState(0);
-  const handleScroll = () => {
-      // Calculate the top of the element relative to the viewport
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+
+    const handleScroll = () => {
       const element = document.getElementById('biography');
       if (element) {
         const elementTop = element.getBoundingClientRect().top;
         const viewportHeight = window.innerHeight;
-        // Start effect when element is entering viewport
         if (elementTop < viewportHeight && elementTop > -element.clientHeight) {
             setOffsetY(window.pageYOffset - element.offsetTop);
         }
       }
-  };
-
-  useEffect(() => {
+    };
+    
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  if (!isClient) {
+    return (
+      <div className="relative h-[500px] md:h-[70vh] overflow-hidden rounded-lg shadow-2xl bg-muted" />
+    );
+  }
 
   return (
     <div className="relative h-[500px] md:h-[70vh] overflow-hidden rounded-lg shadow-2xl">
