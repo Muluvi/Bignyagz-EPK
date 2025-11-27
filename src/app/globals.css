@@ -239,16 +239,6 @@
   }
 }
 
-@keyframes nav-link-active {
-  from {
-    color: hsl(var(--foreground) / 0.7);
-  }
-  to {
-    color: hsl(var(--foreground));
-  }
-}
-
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -258,7 +248,7 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-ken-burns, .animate-scroll-indicator, .animate-artwork-glow, .animate-breathing, .animate-gradient-text, .animate-marquee, .nav-link-with-view-timeline {
+  .animate-ken-burns, .animate-scroll-indicator, .animate-artwork-glow, .animate-breathing, .animate-gradient-text, .animate-marquee {
     animation: none;
   }
   .marquee-reverse {
