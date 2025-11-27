@@ -56,15 +56,7 @@ const ParallaxImage = () => {
           sizes="(max-width: 768px) 100vw, 50vw"
         />
       ) : (
-         <Image
-            src={BIOGRAPHY.artistImage.imageUrl}
-            alt={BIOGRAPHY.artistImage.description}
-            fill
-            className="object-cover"
-            data-ai-hint={BIOGRAPHY.artistImage.imageHint}
-            priority
-            sizes="(max-width: 768px) 100vw, 50vw"
-        />
+         <div className="w-full h-full bg-muted" />
       )}
     </div>
   );
