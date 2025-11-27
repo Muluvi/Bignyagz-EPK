@@ -3,6 +3,7 @@ import type { FC, SVGProps } from 'react';
 export type LogoData = {
   name: string;
   Icon: FC<SVGProps<SVGSVGElement>>;
+  imageUrl?: string;
 };
 
 // Placeholder components for logos.
@@ -17,7 +18,11 @@ const PlaceholderLogo: FC<SVGProps<SVGSVGElement> & { text: string }> = ({ text,
 );
 
 export const LOGO_DATA: LogoData[] = [
-  { name: 'Masshouse', Icon: (props) => <PlaceholderLogo {...props} text="Masshouse" /> },
+  { 
+    name: 'Masshouse', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Masshouse" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764281124/14d12c_85615abeb9ab4307ac5ddde2718228c4_mv2_2_rvyylr.png'
+  },
   { name: 'Kaleidoscope', Icon: (props) => <PlaceholderLogo {...props} text="Kaleidoscope" /> },
   { name: 'Beneath the Baobabs', Icon: (props) => <PlaceholderLogo {...props} text="Baobabs" /> },
   { name: 'Seven Islands', Icon: (props) => <PlaceholderLogo {...props} text="Seven Islands" /> },

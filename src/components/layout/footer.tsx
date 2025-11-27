@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { SOCIAL_LINKS } from '@/lib/data';
 import { LOGO_DATA, type LogoData } from '@/lib/logos';
@@ -8,8 +9,20 @@ import { Mail, MapPin } from 'lucide-react';
 
 function LogoCard({ logo }: { logo: LogoData }) {
   return (
-    <div className="group relative flex h-[100px] w-[180px] flex-shrink-0 items-center justify-center overflow-hidden rounded-lg glass-card">
-      <logo.Icon className="h-auto w-[140px] transition-transform duration-300 group-hover:scale-110" />
+    <div className="group relative flex h-[100px] w-[180px] flex-shrink-0 items-center justify-center overflow-hidden rounded-lg glass-card p-4">
+      {logo.imageUrl ? (
+        <div className="relative w-full h-full">
+          <Image
+            src={logo.imageUrl}
+            alt={`${logo.name} logo`}
+            fill
+            className="object-contain transition-transform duration-300 group-hover:scale-110"
+            sizes="180px"
+          />
+        </div>
+      ) : (
+        <logo.Icon className="h-auto w-[140px] transition-transform duration-300 group-hover:scale-110" />
+      )}
     </div>
   );
 }
