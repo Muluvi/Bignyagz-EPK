@@ -8,7 +8,7 @@ import { Music } from 'lucide-react';
 
 export default function HeroSection() {
   return (
-    <section id="hero" className="relative h-screen w-full flex items-center justify-center text-center overflow-hidden">
+    <section id="home" className="relative h-screen w-full flex items-center justify-center text-center overflow-hidden">
       <HeroCarousel />
       <div className="relative z-10 flex flex-col items-center p-4">
         <div className="relative mb-4">

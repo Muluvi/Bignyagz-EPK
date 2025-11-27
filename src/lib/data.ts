@@ -7,12 +7,14 @@ import { PlaceHolderImages } from './placeholder-images';
 const findImage = (id: string) => PlaceHolderImages.find(img => img.id === id);
 
 export const NAV_LINKS: NavLink[] = [
+  { id: 'home', label: 'Home' },
   { id: 'biography', label: 'Biography' },
   { id: 'music', label: 'Music' },
   { id: 'performances', label: 'Performances' },
   { id: 'releases', label: 'Releases' },
+  { id: 'streaming', label: 'Streams' },
   { id: 'events', label: 'Events' },
-  { id: 'press', label: 'Press Kit' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [

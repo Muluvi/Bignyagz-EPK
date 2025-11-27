@@ -76,6 +76,8 @@
     animation: ken-burns 15s ease-out infinite;
   }
   .animate-shimmer {
+    background: linear-gradient(110deg, hsl(var(--primary)) 8%, hsl(var(--accent)) 18%, hsl(var(--primary)) 33%);
+    background-size: 200% 100%;
     animation: shimmer 4s linear infinite;
   }
   .animate-fade-in-delay {
@@ -87,6 +89,11 @@
   }
   .animate-float {
     animation: float 3s infinite ease-in-out;
+  }
+  .menu-item-animation {
+    animation: menu-item-in 0.5s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
   }
 }
 
@@ -102,8 +109,9 @@
 }
 
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+    to {
+        background-position-x: -200%;
+    }
 }
 
 @keyframes fade-in {
@@ -124,4 +132,12 @@
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
+}
+
+
+@keyframes menu-item-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

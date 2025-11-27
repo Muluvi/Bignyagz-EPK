@@ -1,3 +1,4 @@
+
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -7,85 +8,91 @@ import { useScrollSpy } from '@/hooks/use-scroll-spy';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
-export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const sectionIds = NAV_LINKS.map((link) => link.id);
-  const activeId = useScrollSpy(sectionIds, { rootMargin: '-50% 0px -50% 0px' });
+function ScrollProgressBar() {
+  const [width, setWidth] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+      if (scrollHeight - clientHeight > 0) {
+        const scrolled = (scrollTop / (scrollHeight - clientHeight)) * 100;
+        setWidth(scrolled);
+      } else {
+        setWidth(0);
+      }
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  return (
+    <div className="fixed top-0 left-0 right-0 h-1 z-50">
+      <div
+        className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-150 ease-out"
+        style={{ width: `${width}%` }}
+      />
+    </div>
+  );
+}
+
+
+export default function Header() {
+  const [isOpen, setIsOpen] = useState(false);
+  const sectionIds = NAV_LINKS.map((link) => link.id);
+  const activeId = useScrollSpy(sectionIds, { rootMargin: '-50% 0px -50% 0px' });
   
   const toggleMenu = () => setIsOpen(!isOpen);
 
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [isOpen]);
+
   return (
-    <header
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        isScrolled || isOpen ? 'bg-background/80 backdrop-blur-lg border-b border-border/50' : 'bg-transparent'
-      )}
-    >
-      <div className="container mx-auto flex h-20 items-center justify-between px-4">
-        <Link href="#hero" className="font-headline text-2xl font-bold text-primary transition-transform hover:scale-105">
-          BIG NYAGZ
-        </Link>
-
-        <nav className="hidden md:flex items-center space-x-6">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.id}
-              href={`#${link.id}`}
-              className={cn(
-                'text-sm font-medium transition-colors hover:text-primary',
-                activeId === link.id ? 'text-primary' : 'text-muted-foreground'
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <Button asChild className="hidden md:inline-flex" variant="outline" size="sm">
-            <Link href="#contact">Contact</Link>
+    <>
+      <ScrollProgressBar />
+      <header className="fixed top-4 right-4 z-50">
+        <Button 
+          onClick={toggleMenu} 
+          variant="ghost" 
+          size="icon" 
+          className="h-14 w-14 rounded-full bg-background/50 backdrop-blur-sm transition-transform duration-300 hover:scale-110 hover:rotate-90"
+        >
+          {isOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+          <span className="sr-only">{isOpen ? 'Close menu' : 'Open menu'}</span>
         </Button>
-
-        <div className="md:hidden">
-          <Button onClick={toggleMenu} variant="ghost" size="icon">
-            <Menu className="h-6 w-6" />
-            <span className="sr-only">Open menu</span>
-          </Button>
-        </div>
-      </div>
+      </header>
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 h-screen bg-background/95 backdrop-blur-xl">
-            <div className="container mx-auto flex flex-col items-center justify-center h-full space-y-8 px-4">
-                <Button onClick={toggleMenu} variant="ghost" size="icon" className="absolute top-6 right-4">
-                    <X className="h-6 w-6" />
-                    <span className="sr-only">Close menu</span>
-                </Button>
-                {NAV_LINKS.map((link) => (
-                <Link
-                    key={link.id}
-                    href={`#${link.id}`}
-                    className="text-2xl font-medium transition-colors hover:text-primary"
-                    onClick={() => setIsOpen(false)}
-                >
-                    {link.label}
-                </Link>
+        <div 
+            className="fixed inset-0 z-40 h-screen w-screen bg-background/95 backdrop-blur-xl flex items-center justify-center"
+            onClick={() => setIsOpen(false)}
+        >
+            <nav className="flex flex-col items-center justify-center h-full space-y-6">
+                {NAV_LINKS.map((link, index) => (
+                    <Link
+                        key={link.id}
+                        href={`#${link.id}`}
+                        className={cn(
+                            'menu-item-animation text-4xl md:text-5xl font-bold transition-all duration-300 hover:scale-105',
+                            activeId === link.id ? 'animated-gradient-text' : 'text-foreground hover:text-primary'
+                        )}
+                        style={{ animationDelay: `${index * 100}ms` }}
+                        onClick={() => setIsOpen(false)}
+                    >
+                        {link.label}
+                    </Link>
                 ))}
-                 <Button asChild className="mt-8" variant="outline" size="lg" onClick={() => setIsOpen(false)}>
-                    <Link href="#contact">Contact</Link>
-                </Button>
-            </div>
+            </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
