@@ -1,3 +1,4 @@
+
 'use client';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -11,51 +12,47 @@ const ParallaxImage = () => {
 
   useEffect(() => {
     setIsClient(true);
-
-    const handleScroll = () => {
-      const element = document.getElementById('biography');
-      if (element) {
-        const elementTop = element.getBoundingClientRect().top;
-        const viewportHeight = window.innerHeight;
-        if (elementTop < viewportHeight && elementTop > -element.clientHeight) {
-            setOffsetY(window.pageYOffset - element.offsetTop);
+    if (typeof window !== 'undefined') {
+      const handleScroll = () => {
+        const element = document.getElementById('biography');
+        if (element) {
+          const elementTop = element.getBoundingClientRect().top;
+          const viewportHeight = window.innerHeight;
+          if (elementTop < viewportHeight && elementTop > -element.clientHeight) {
+              setOffsetY(window.pageYOffset - element.offsetTop);
+          }
         }
-      }
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+      };
+      
+      window.addEventListener('scroll', handleScroll);
+      return () => window.removeEventListener('scroll', handleScroll);
+    }
   }, []);
-
-  if (!isClient) {
-    // Render a static placeholder on the server to prevent hydration mismatch
-    return (
-        <div className="relative h-[500px] md:h-[70vh] overflow-hidden rounded-lg shadow-2xl">
-            <Image
-                src={BIOGRAPHY.artistImage.imageUrl}
-                alt={BIOGRAPHY.artistImage.description}
-                fill
-                className="object-cover"
-                data-ai-hint={BIOGRAPHY.artistImage.imageHint}
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-            />
-      </div>
-    );
-  }
 
   return (
     <div className="relative h-[500px] md:h-[70vh] overflow-hidden rounded-lg shadow-2xl">
-      <Image
-        src={BIOGRAPHY.artistImage.imageUrl}
-        alt={BIOGRAPHY.artistImage.description}
-        fill
-        className="object-cover transition-transform duration-300 ease-out"
-        style={{ transform: `scale(1.2) translateY(${offsetY * 0.15}px)` }}
-        data-ai-hint={BIOGRAPHY.artistImage.imageHint}
-        priority
-        sizes="(max-width: 768px) 100vw, 50vw"
-      />
+      {isClient ? (
+        <Image
+          src={BIOGRAPHY.artistImage.imageUrl}
+          alt={BIOGRAPHY.artistImage.description}
+          fill
+          className="object-cover transition-transform duration-300 ease-out"
+          style={{ transform: `scale(1.2) translateY(${offsetY * 0.15}px)` }}
+          data-ai-hint={BIOGRAPHY.artistImage.imageHint}
+          priority
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
+      ) : (
+         <Image
+            src={BIOGRAPHY.artistImage.imageUrl}
+            alt={BIOGRAPHY.artistImage.description}
+            fill
+            className="object-cover"
+            data-ai-hint={BIOGRAPHY.artistImage.imageHint}
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+        />
+      )}
     </div>
   );
 };

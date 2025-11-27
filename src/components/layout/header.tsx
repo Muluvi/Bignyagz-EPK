@@ -10,8 +10,10 @@ import { Button } from '@/components/ui/button';
 
 function ScrollProgressBar() {
   const [width, setWidth] = useState(0);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
     const handleScroll = () => {
       const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
       if (scrollHeight - clientHeight > 0) {
@@ -24,6 +26,10 @@ function ScrollProgressBar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  if (!isClient) {
+    return <div className="fixed top-0 left-0 right-0 h-1 z-50" />;
+  }
 
   return (
     <div className="fixed top-0 left-0 right-0 h-1 z-50">
