@@ -70,34 +70,10 @@ export default {
             height: '0',
           },
         },
-        "ken-burns": {
-          "0%": {
-            transform: "scale(1) rotate(0deg)",
-          },
-          "50%": {
-            transform: "scale(1.02) rotate(0.5deg)",
-          },
-          "100%": {
-            transform: "scale(1) rotate(0deg)",
-          },
-        },
-        "scroll-indicator": {
-            "0%": { opacity: "1", transform: "translateY(0)" },
-            "50%": { opacity: "0", transform: "translateY(10px)" },
-            "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        "gradient-animation": {
-          "0%": { "background-position": "0% 50%" },
-          "50%": { "background-position": "100% 50%" },
-          "100%": { "background-position": "0% 50%" }
-        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'ken-burns': 'ken-burns 15s ease-out infinite',
-        'scroll-indicator': 'scroll-indicator 2s ease-in-out infinite',
-        'gradient-text': 'gradient-animation 5s ease-in-out infinite',
       },
     },
   },

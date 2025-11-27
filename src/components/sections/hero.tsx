@@ -1,7 +1,6 @@
 
 import { SOCIAL_LINKS } from '@/lib/data';
 import HeroCarousel from '@/components/ui/hero-carousel';
-import { Mouse } from 'lucide-react';
 
 export default function HeroSection() {
   return (
@@ -48,10 +47,6 @@ export default function HeroSection() {
               <Icon className="h-6 w-6" />
             </a>
           ))}
-        </div>
-        <div className="absolute bottom-8 flex flex-col items-center gap-2 text-white/70 animate-scroll-indicator">
-          <Mouse className="h-8 w-8" />
-          <span className="text-xs uppercase tracking-widest">Scroll</span>
         </div>
       </div>
     </section>

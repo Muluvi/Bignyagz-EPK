@@ -3,10 +3,8 @@
 import { useState, useEffect } from 'react';
 import { SOCIAL_LINKS } from '@/lib/data';
 import { LOGO_DATA, type LogoData } from '@/lib/logos';
-import { Marquee } from '@/components/ui/marquee';
 import { ContactForm } from '@/components/ui/contact-form';
 import { Mail, MapPin } from 'lucide-react';
-import { ScrollReveal } from '../scroll-reveal';
 
 function LogoCard({ logo }: { logo: LogoData }) {
   return (
@@ -43,21 +41,15 @@ export default function Footer() {
     setCurrentYear(new Date().getFullYear().toString());
   }, []);
 
-  const midPoint = Math.ceil(LOGO_DATA.length / 2);
-  const firstRow = LOGO_DATA.slice(0, midPoint);
-  const secondRow = LOGO_DATA.slice(midPoint);
-
   return (
     <footer
       id="contact"
       className="relative overflow-hidden border-t border-white/10 bg-background pt-24 sm:pt-32"
     >
       <div className="container mx-auto px-4">
-        <ScrollReveal>
           <h2 className="section-header-underline mb-12 text-center text-4xl font-bold text-white md:text-5xl">
             Contact & Booking
           </h2>
-        </ScrollReveal>
         
         <div className="mx-auto max-w-2xl">
             <ContactForm />
@@ -75,25 +67,16 @@ export default function Footer() {
         </div>
 
         <div className="pt-24 pb-24 sm:pt-32">
-          <ScrollReveal>
             <h2 className="section-header-underline mb-20 text-center text-4xl font-bold text-white md:text-5xl">
               Affiliations & Social Proof
             </h2>
-          </ScrollReveal>
 
-          <div className="group/marquee relative w-full space-y-8 overflow-hidden">
-            <Marquee pauseOnHover duration="25s">
-              {[...firstRow, ...firstRow].map((logo, index) => (
-                <LogoCard key={`${logo.name}-${index}`} logo={logo} />
+          <div className="relative mx-auto max-w-5xl">
+            <div className="flex flex-wrap justify-center gap-8">
+              {LOGO_DATA.map((logo) => (
+                <LogoCard key={logo.name} logo={logo} />
               ))}
-            </Marquee>
-            <Marquee pauseOnHover reverse duration="25s">
-              {[...secondRow, ...secondRow].map((logo, index) => (
-                <LogoCard key={`${logo.name}-${index}`} logo={logo} />
-              ))}
-            </Marquee>
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-background to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-1/6 bg-gradient-to-l from-background to-transparent" />
+            </div>
           </div>
 
           <div className="mt-24 flex flex-wrap items-center justify-center gap-x-10 gap-y-8">

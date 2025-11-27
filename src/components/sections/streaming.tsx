@@ -1,25 +1,19 @@
 'use client';
 
 import Image from 'next/image';
-import { ScrollReveal } from '@/components/scroll-reveal';
 import { Button } from '@/components/ui/button';
-import { Marquee } from '@/components/ui/marquee';
-import { AnimatedCounter } from '@/components/ui/animated-counter';
 import { STREAMING_STATS, FEATURED_PLAYLISTS } from '@/lib/streaming';
 import { cn } from '@/lib/utils';
 import { ExternalLink } from 'lucide-react';
 
 function StatCard({
   stat,
-  index,
 }: {
   stat: (typeof STREAMING_STATS)[0];
-  index: number;
 }) {
   const { Icon, value, label, gradient, iconColor } = stat;
   return (
-    <ScrollReveal
-      delay={index * 150}
+    <div
       className="relative w-full overflow-hidden rounded-lg border border-white/10 bg-black/30 p-6 shadow-xl backdrop-blur-md"
       style={{
         aspectRatio: '300 / 185',
@@ -35,14 +29,15 @@ function StatCard({
         style={{ color: iconColor }}
       />
       <div className="relative z-10 flex h-full flex-col justify-end">
-        <AnimatedCounter
-          to={value}
-          className="animate-gradient-text bg-clip-text text-6xl font-bold text-transparent"
+        <span
+          className="text-6xl font-bold text-transparent bg-clip-text"
           style={{ backgroundImage: gradient }}
-        />
+        >
+          {value.toLocaleString()}
+        </span>
         <p className="mt-1 text-sm font-medium text-foreground/70">{label}</p>
       </div>
-    </ScrollReveal>
+    </div>
   );
 }
 
@@ -90,8 +85,8 @@ export default function StreamingSection() {
         </h2>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {STREAMING_STATS.map((stat, index) => (
-            <StatCard key={stat.label} stat={stat} index={index} />
+          {STREAMING_STATS.map((stat) => (
+            <StatCard key={stat.label} stat={stat} />
           ))}
         </div>
 
@@ -99,14 +94,12 @@ export default function StreamingSection() {
           <h3 className="mb-8 text-center text-2xl font-semibold text-white">
             As Featured On
           </h3>
-          <div className="group/marquee relative w-full overflow-hidden">
-            <Marquee pauseOnHover>
-              {[...FEATURED_PLAYLISTS, ...FEATURED_PLAYLISTS].map((playlist, index) => (
-                <PlaylistCard key={`${playlist.name}-${index}`} playlist={playlist} />
+          <div className="relative mx-auto max-w-6xl">
+            <div className="flex flex-wrap justify-center gap-8">
+              {FEATURED_PLAYLISTS.map((playlist) => (
+                <PlaylistCard key={playlist.name} playlist={playlist} />
               ))}
-            </Marquee>
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-background to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-1/6 bg-gradient-to-l from-background to-transparent" />
+            </div>
           </div>
         </div>
       </div>

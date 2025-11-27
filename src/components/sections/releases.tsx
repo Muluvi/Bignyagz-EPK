@@ -1,19 +1,17 @@
 'use client';
 
 import Image from 'next/image';
-import { ScrollReveal } from '@/components/scroll-reveal';
 import { RELEASES, STREAMING_PLATFORMS, type Release } from '@/lib/releases';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { AnimatedWaveform } from '@/components/ui/animated-waveform';
+import { SoundcloudWave } from '../icons';
 
 function ReleaseCard({ release, isFeatured }: { release: Release; isFeatured?: boolean }) {
   return (
-    <ScrollReveal
-      delay={200}
+    <div
       className={cn(
         "group relative flex-shrink-0 snap-center overflow-hidden rounded-lg shadow-xl transition-all duration-300",
-        isFeatured ? "w-80 h-80 md:w-[400px] md:h-[400px] animate-breathing" : "w-72 h-72 md:w-80 md:h-80"
+        isFeatured ? "w-80 h-80 md:w-[400px] md:h-[400px]" : "w-72 h-72 md:w-80 md:h-80"
       )}
     >
       <Image
@@ -52,8 +50,8 @@ function ReleaseCard({ release, isFeatured }: { release: Release; isFeatured?: b
       >
         {release.status}
       </Badge>
-      {isFeatured && <div className="absolute inset-0 rounded-lg border-3 border-primary/80 animate-breathing" style={{ animationDuration: '3s', borderColor: 'hsl(var(--primary))', borderWidth: '3px' }} />}
-    </ScrollReveal>
+      {isFeatured && <div className="absolute inset-0 rounded-lg border-3 border-primary/80" style={{ borderColor: 'hsl(var(--primary))', borderWidth: '3px' }} />}
+    </div>
   );
 }
 
@@ -63,7 +61,7 @@ function FeaturedTrackSpotlight() {
 
   return (
     <div className="grid md:grid-cols-10 gap-0 md:gap-12 items-center">
-      <div className="md:col-span-6 w-full aspect-[4/5] md:aspect-square relative overflow-hidden rounded-2xl animate-artwork-glow">
+      <div className="md:col-span-6 w-full aspect-[4/5] md:aspect-square relative overflow-hidden rounded-2xl">
         <Image
           src={featuredRelease.artwork}
           alt={`Album art for ${featuredRelease.title}`}
@@ -96,7 +94,9 @@ function FeaturedTrackSpotlight() {
           ))}
         </div>
 
-        <AnimatedWaveform className="mt-8" />
+        <div className="flex items-center justify-center gap-1 h-16 mt-8">
+            <SoundcloudWave className="w-full h-full text-primary/70" />
+        </div>
       </div>
     </div>
   );

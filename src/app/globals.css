@@ -63,10 +63,6 @@
 }
 
 @layer utilities {
-  .animate-ken-burns {
-    animation: ken-burns 15s ease-out infinite;
-  }
-
   .section-header-underline {
     position: relative;
     display: inline-block;
@@ -81,41 +77,6 @@
     width: 50px;
     height: 2px;
     background: linear-gradient(to right, hsl(var(--primary)), hsl(var(--accent)));
-    animation: underline-animation 2s ease-in-out infinite alternate;
-  }
-
-  .lightbox-overlay {
-    @apply fixed inset-0 z-50 bg-black/95 flex items-center justify-center;
-    animation: fade-in 0.3s ease-out;
-  }
-
-  .lightbox-content {
-    animation: scale-up 0.3s ease-out;
-  }
-
-  .animate-artwork-glow {
-    animation: artwork-glow 6s ease-in-out infinite;
-  }
-
-  .animate-breathing {
-    animation: breathing 4s ease-in-out infinite;
-  }
-
-  .animate-gradient-text {
-    background-size: 200% 200%;
-    animation: gradient-animation 5s ease-in-out infinite;
-  }
-  
-  .animate-marquee {
-    animation: marquee var(--duration, 40s) linear infinite;
-  }
-  
-  .marquee-reverse {
-    animation-direction: reverse;
-  }
-
-  .group-hover\/marquee\:pause:hover .animate-marquee {
-    animation-play-state: paused;
   }
 
   .parallax-bg {
@@ -123,6 +84,13 @@
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   }
 }
 
@@ -144,78 +112,6 @@
   to { transform: scaleX(1); }
 }
 
-@keyframes ken-burns {
-  0% {
-    transform: scale(1) rotate(0deg);
-  }
-  50% {
-    transform: scale(1.02) rotate(0.5deg);
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-@keyframes scroll-indicator {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  50% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-scroll-indicator {
-  animation: scroll-indicator 2s ease-in-out infinite;
-}
-
-@keyframes underline-animation {
-  from {
-    width: 50px;
-  }
-  to {
-    width: 100px;
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes scale-up {
-  from {
-    transform: scale(0.95);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes artwork-glow {
-  0% { box-shadow: 0 0 20px -5px hsla(var(--primary), 0.5); }
-  50% { box-shadow: 0 0 30px 0px hsla(var(--accent), 0.7); }
-  100% { box-shadow: 0 0 20px -5px hsla(var(--primary), 0.5); }
-}
-
-@keyframes breathing {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.02); }
-  100% { transform: scale(1); }
-}
-
 .event-card-glow {
   transition: box-shadow 0.3s ease-in-out;
 }
@@ -224,20 +120,6 @@
   box-shadow: 0 0 25px -5px hsla(var(--primary), 0.6), 0 0 15px -10px hsla(var(--accent), 0.8);
 }
 
-@keyframes gradient-animation {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-100% - var(--gap, 2rem)));
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -248,20 +130,7 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-ken-burns, .animate-scroll-indicator, .animate-artwork-glow, .animate-breathing, .animate-gradient-text, .animate-marquee {
-    animation: none;
-  }
-  .marquee-reverse {
-    animation: none;
-  }
   .parallax-bg {
     background-attachment: scroll;
   }
-}
-
-.glass-card {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
