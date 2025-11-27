@@ -131,14 +131,6 @@ export default function Header() {
 
   return (
     <>
-      <style jsx global>{`
-        #home { view-timeline-name: --section-home; }
-        #biography { view-timeline-name: --section-biography; }
-        #releases { view-timeline-name: --section-releases; }
-        #events { view-timeline-name: --section-events; }
-        #streaming { view-timeline-name: --section-streaming; }
-        #contact { view-timeline-name: --section-contact; }
-      `}</style>
       <header
         className='fixed top-0 left-0 w-full z-40'
         style={{
