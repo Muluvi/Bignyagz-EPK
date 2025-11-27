@@ -18,17 +18,12 @@ export function Marquee({
   className,
   ...props
 }: MarqueeProps) {
-  const containerRef = React.useRef<HTMLDivElement>(null);
-  const marqueeRef = React.useRef<HTMLDivElement>(null);
-
   return (
     <div
-      ref={containerRef}
       className={cn("overflow-x-hidden w-full", className)}
       {...props}
     >
       <div
-        ref={marqueeRef}
         className={cn(
           "flex w-max animate-marquee items-center gap-8",
           reverse && "marquee-reverse",
@@ -36,14 +31,7 @@ export function Marquee({
         )}
         style={{ "--duration": duration, "--gap": "2rem" } as React.CSSProperties}
       >
-        {React.Children.map(children, (child) => (
-          <div className="flex-shrink-0">{child}</div>
-        ))}
-        <div aria-hidden="true" className="flex w-max items-center gap-8">
-          {React.Children.map(children, (child) => (
-            <div className="flex-shrink-0">{child}</div>
-          ))}
-        </div>
+        {children}
       </div>
     </div>
   );

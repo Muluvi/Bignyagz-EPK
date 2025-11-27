@@ -102,8 +102,8 @@ export default function StreamingSection() {
           </h3>
           <div className="group/marquee relative w-full overflow-hidden">
             <Marquee pauseOnHover>
-              {FEATURED_PLAYLISTS.map((playlist) => (
-                <PlaylistCard key={playlist.name} playlist={playlist} />
+              {[...FEATURED_PLAYLISTS, ...FEATURED_PLAYLISTS].map((playlist, index) => (
+                <PlaylistCard key={`${playlist.name}-${index}`} playlist={playlist} />
               ))}
             </Marquee>
             <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-background to-transparent" />

@@ -84,13 +84,13 @@ export default function Footer() {
 
           <div className="group/marquee relative w-full space-y-8 overflow-hidden">
             <Marquee pauseOnHover duration="25s">
-              {firstRow.map((logo) => (
-                <LogoCard key={logo.name} logo={logo} />
+              {[...firstRow, ...firstRow].map((logo, index) => (
+                <LogoCard key={`${logo.name}-${index}`} logo={logo} />
               ))}
             </Marquee>
             <Marquee pauseOnHover reverse duration="25s">
-              {secondRow.map((logo) => (
-                <LogoCard key={logo.name} logo={logo} />
+              {[...secondRow, ...secondRow].map((logo, index) => (
+                <LogoCard key={`${logo.name}-${index}`} logo={logo} />
               ))}
             </Marquee>
             <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-background to-transparent" />
