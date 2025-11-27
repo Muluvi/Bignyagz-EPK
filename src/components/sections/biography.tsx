@@ -1,46 +1,18 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
 import { ScrollReveal } from '@/components/scroll-reveal';
 import { Blockquote } from '@/components/ui/blockquote';
-import { cn } from '@/lib/utils';
 
 function ParallaxImage() {
-  const [offsetY, setOffsetY] = useState(0);
   const image = placeholderImages.find(img => img.id === 'biography-portrait');
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (ref.current) {
-        const elementTop = ref.current.getBoundingClientRect().top;
-        const scrollPosition = window.pageYOffset;
-        const newOffset = (scrollPosition + elementTop) * 0.2; 
-        setOffsetY(newOffset);
-      }
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   if (!image) return null;
 
   return (
-    <div ref={ref} className="absolute inset-0 overflow-hidden">
-      <Image
-        src={image.imageUrl}
-        alt={image.description}
-        fill
-        className="object-cover object-top"
-        sizes="50vw"
-        style={{ transform: `translateY(${offsetY * 0.8}px)` }}
-      />
-    </div>
+    <div
+      className="absolute inset-0 parallax-bg"
+      style={{ backgroundImage: `url(${image.imageUrl})` }}
+    />
   );
 }
 
