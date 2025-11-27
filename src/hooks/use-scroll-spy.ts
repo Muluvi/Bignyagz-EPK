@@ -33,6 +33,24 @@ export function useScrollSpy(
 
     elements.forEach((element) => observer.observe(element));
 
+    // Check for active section on initial load
+    const findInitialActive = () => {
+        for (const element of elements) {
+            const rect = element.getBoundingClientRect();
+            if (rect.top >= 0 && rect.top < window.innerHeight * 0.2) {
+                setActiveId(element.id);
+                return;
+            }
+        }
+        // If no section is in view, default to the first one if it's visible at all
+        if (elements[0] && elements[0].getBoundingClientRect().top < window.innerHeight) {
+          setActiveId(elements[0].id)
+        }
+    };
+
+    findInitialActive();
+
+
     return () => {
       elements.forEach((element) => observer.unobserve(element));
     };

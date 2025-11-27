@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Music, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { useScrollSpy } from '@/hooks/use-scroll-spy';
 
 const NAV_LINKS = [
   { id: 'home', name: 'Home' },
@@ -33,10 +34,12 @@ function NavLink({
   id,
   name,
   onClick,
+  isActive,
 }: {
   id: string;
   name: string;
   onClick?: () => void;
+  isActive: boolean;
 }) {
   const sectionSelector = `#${id}`;
 
@@ -45,13 +48,15 @@ function NavLink({
       href={sectionSelector}
       onClick={onClick}
       className={cn(
-        'group/navlink relative px-3 py-2 text-sm font-medium uppercase tracking-wider text-foreground/70 transition-colors hover:text-foreground'
+        'group/navlink relative px-3 py-2 text-sm font-medium uppercase tracking-wider text-foreground/70 transition-colors hover:text-foreground',
+        isActive && 'text-foreground'
       )}
     >
       {name}
       <span
         className={cn(
-          'absolute inset-x-2 -bottom-2 h-0.5 bg-gradient-to-r from-primary to-accent opacity-0 transition-opacity duration-300 group-hover/navlink:opacity-100'
+          'absolute inset-x-2 -bottom-2 h-0.5 bg-gradient-to-r from-primary to-accent opacity-0 transition-opacity duration-300',
+          isActive ? 'opacity-100' : 'group-hover/navlink:opacity-100'
         )}
       />
     </a>
@@ -104,6 +109,7 @@ function MobileMenu({
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const activeId = useScrollSpy(NAV_LINKS.map(l => l.id), { rootMargin: '-20% 0px -80% 0px' });
 
   const handleMenuToggle = () => {
     setMobileMenuOpen(!mobileMenuOpen);
@@ -138,7 +144,7 @@ export default function Header() {
             </a>
             <nav className="hidden md:flex items-center gap-2">
               {NAV_LINKS.map((link) => (
-                <NavLink key={link.id} {...link} />
+                <NavLink key={link.id} {...link} isActive={activeId === link.id} />
               ))}
             </nav>
             <div className="md:hidden">
