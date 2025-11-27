@@ -13,7 +13,7 @@ export const CURATED_EVENTS: CuratedEvent[] = [
         name: 'Viringo',
         headliners: 'Themba, Themba & more',
         dateAndVenue: 'August 2023 • The Alchemist',
-        imageUrl: 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?q=80&w=600&h=400',
+        imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276839/IG-6209_tyrsc2.jpg',
         imageHint: 'event crowd silhouette',
     },
     {
@@ -21,7 +21,7 @@ export const CURATED_EVENTS: CuratedEvent[] = [
         name: 'Dlala Thukzin',
         headliners: 'iGqom pioneer from SA',
         dateAndVenue: 'October 2023 • Winning Post',
-        imageUrl: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=600&h=400',
+        imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764277001/IG-6110_jhcsrg.jpg',
         imageHint: 'stage production lasers',
     },
     {
@@ -29,7 +29,7 @@ export const CURATED_EVENTS: CuratedEvent[] = [
         name: 'Oscar Mbo Live',
         headliners: 'The Ashmed Hour',
         dateAndVenue: 'December 2023 • The Hub',
-        imageUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=600&h=400',
+        imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276930/IG-6112_sc3wmx.jpg',
         imageHint: 'packed venue concert',
     },
 ];
