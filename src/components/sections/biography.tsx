@@ -1,6 +1,6 @@
 
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { BIOGRAPHY } from '@/lib/data';
 import { ScrollReveal } from '@/components/scroll-reveal';
@@ -9,24 +9,37 @@ import { cn } from '@/lib/utils';
 const ParallaxImage = () => {
   const [offsetY, setOffsetY] = useState(0);
   const [isClient, setIsClient] = useState(false);
+  const animationFrameId = useRef<number | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setIsClient(true);
-    if (typeof window !== 'undefined') {
-      const handleScroll = () => {
-        const element = document.getElementById('biography');
-        if (element) {
-          const elementTop = element.getBoundingClientRect().top;
+    sectionRef.current = document.getElementById('biography');
+
+    const handleScroll = () => {
+      if (animationFrameId.current) {
+        cancelAnimationFrame(animationFrameId.current);
+      }
+      animationFrameId.current = requestAnimationFrame(() => {
+        if (sectionRef.current) {
+          const elementTop = sectionRef.current.getBoundingClientRect().top;
           const viewportHeight = window.innerHeight;
-          if (elementTop < viewportHeight && elementTop > -element.clientHeight) {
-              setOffsetY(window.pageYOffset - element.offsetTop);
+          // Only update state if the element is roughly in the viewport
+          if (elementTop < viewportHeight && elementTop > -sectionRef.current.clientHeight) {
+            setOffsetY(window.pageYOffset - sectionRef.current.offsetTop);
           }
         }
-      };
-      
-      window.addEventListener('scroll', handleScroll);
-      return () => window.removeEventListener('scroll', handleScroll);
-    }
+      });
+    };
+    
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    return () => {
+        if (animationFrameId.current) {
+            cancelAnimationFrame(animationFrameId.current);
+        }
+        window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   return (

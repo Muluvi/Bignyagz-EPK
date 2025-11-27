@@ -1,6 +1,6 @@
 
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '@/lib/data';
@@ -11,20 +11,34 @@ import { Button } from '@/components/ui/button';
 function ScrollProgressBar() {
   const [width, setWidth] = useState(0);
   const [isClient, setIsClient] = useState(false);
+  const animationFrameId = useRef<number | null>(null);
 
   useEffect(() => {
     setIsClient(true);
+
     const handleScroll = () => {
-      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-      if (scrollHeight - clientHeight > 0) {
-        const scrolled = (scrollTop / (scrollHeight - clientHeight)) * 100;
-        setWidth(scrolled);
-      } else {
-        setWidth(0);
+      if (animationFrameId.current) {
+        cancelAnimationFrame(animationFrameId.current);
       }
+      animationFrameId.current = requestAnimationFrame(() => {
+        const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+        if (scrollHeight - clientHeight > 0) {
+          const scrolled = (scrollTop / (scrollHeight - clientHeight)) * 100;
+          setWidth(scrolled);
+        } else {
+          setWidth(0);
+        }
+      });
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    return () => {
+      if (animationFrameId.current) {
+        cancelAnimationFrame(animationFrameId.current);
+      }
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   if (!isClient) {
