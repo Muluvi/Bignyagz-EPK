@@ -2,6 +2,7 @@ import HeroSection from '@/components/sections/hero';
 import LiveMomentsSection from '@/components/sections/live-moments';
 import ReleasesSection from '@/components/sections/releases';
 import EventsSection from '@/components/sections/events';
+import StreamingSection from '@/components/sections/streaming';
 import { Music } from 'lucide-react';
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
         <LiveMomentsSection />
         <ReleasesSection />
         <EventsSection />
+        <StreamingSection />
       </main>
     </div>
   );

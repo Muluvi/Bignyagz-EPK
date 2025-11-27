@@ -108,3 +108,19 @@ export function XIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   )
 }
+
+export function SoundcloudWave(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      {...props}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+    >
+      <path d="M2 12h3v10H2zM19 4h3v16h-3zM7 8h3v8H7zM14 10h3v4h-3z" />
+    </svg>
+  );
+}
