@@ -71,6 +71,30 @@
       "description": "Close up of a DJ controller with lights.",
       "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1920",
       "imageHint": "dj controller"
+    },
+    {
+      "id": "event-hero",
+      "description": "Panoramic shot of a Masshouse event with dramatic purple and orange lighting.",
+      "imageUrl": "https://images.unsplash.com/photo-1582732325291-802154ac5018?q=80&w=2560",
+      "imageHint": "event panorama"
+    },
+    {
+      "id": "event-1",
+      "description": "Crowd at a Viringo event with a DJ silhouette on stage.",
+      "imageUrl": "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?q=80&w=1920",
+      "imageHint": "event crowd"
+    },
+    {
+      "id": "event-2",
+      "description": "Impressive stage production with laser effects for Dlala Thukzin.",
+      "imageUrl": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1920",
+      "imageHint": "stage production"
+    },
+    {
+      "id": "event-3",
+      "description": "Wide angle shot of a packed venue for Oscar Mbo Live.",
+      "imageUrl": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1920",
+      "imageHint": "packed venue"
     }
   ]
 }

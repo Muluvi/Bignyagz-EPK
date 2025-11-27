@@ -173,3 +173,11 @@
   50% { transform: scale(1.02); }
   100% { transform: scale(1); }
 }
+
+.event-card-glow {
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.event-card:hover .event-card-glow {
+  box-shadow: 0 0 25px -5px hsla(var(--primary), 0.6), 0 0 15px -10px hsla(var(--accent), 0.8);
+}
