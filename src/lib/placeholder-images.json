@@ -95,6 +95,12 @@
       "description": "Wide angle shot of a packed venue for Oscar Mbo Live.",
       "imageUrl": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1920",
       "imageHint": "packed venue"
+    },
+    {
+      "id": "biography-portrait",
+      "description": "Editorial portrait of Big Nyagz with dramatic lighting.",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764271005/Big_Nyagz-38_copy_eztov9.jpg",
+      "imageHint": "editorial portrait"
     }
   ]
 }

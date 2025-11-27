@@ -213,3 +213,20 @@
     transform: translateX(calc(-50% - var(--gap, 2rem) / 2));
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-ken-burns, .animate-scroll-indicator, .animate-artwork-glow, .animate-breathing, .animate-gradient-text, .animate-marquee {
+    animation: none;
+  }
+  .marquee-reverse {
+    animation: none;
+  }
+}
