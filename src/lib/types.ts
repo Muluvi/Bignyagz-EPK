@@ -37,6 +37,7 @@ export interface Playlist {
   name: string;
   platform: string;
   url: string;
+  coverArt: string;
 }
 
 export interface NotableEvent {

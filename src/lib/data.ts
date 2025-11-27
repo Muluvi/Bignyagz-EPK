@@ -61,10 +61,9 @@ export const RELEASES: Release[] = [
 ];
 
 export const PLAYLISTS: Playlist[] = [
-    { name: 'African Heat', platform: 'Spotify', url: '#' },
-    { name: 'Afro House', platform: 'Apple Music', url: '#' },
-    { name: 'Electronic Rising', platform: 'Spotify', url: '#' },
-    { name: 'Global Dance', platform: 'Apple Music', url: '#' },
+    { name: 'Afrohouse Pulse', platform: 'Spotify', url: '#', coverArt: 'https://picsum.photos/seed/afrohouse/400/400' },
+    { name: 'Oontz', platform: 'Spotify', url: '#', coverArt: 'https://picsum.photos/seed/oontz/400/400' },
+    { name: 'New Music Friday', platform: 'Spotify', url: '#', coverArt: 'https://picsum.photos/seed/newmusic/400/400' },
 ];
 
 const viringoImg = findImage('viringo-event');

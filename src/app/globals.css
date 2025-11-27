@@ -11,7 +11,7 @@
     --card-foreground: 210 40% 98%;
     --popover: 222 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 196 100% 75%;
+    --primary: 183 96% 74%;
     --primary-foreground: 222.2 47.4% 11.2%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
@@ -23,7 +23,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 196 100% 75%;
+    --ring: 183 96% 74%;
     --radius: 0.5rem;
   }
 
@@ -34,7 +34,7 @@
     --card-foreground: 210 40% 98%;
     --popover: 222 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 196 100% 75%;
+    --primary: 183 96% 74%;
     --primary-foreground: 222.2 47.4% 11.2%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
@@ -46,7 +46,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 196 100% 75%;
+    --ring: 183 96% 74%;
   }
 }
 
@@ -138,6 +138,11 @@
   .animated-gradient-vertical-timeline {
     background: linear-gradient(to bottom, transparent, hsl(var(--primary)), hsl(var(--accent)), transparent);
   }
+
+  .stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    @apply animated-gradient-text;
+  }
 }
 
 @keyframes gradient-animation {
@@ -203,4 +208,3 @@
     box-shadow: 0 0 20px hsl(var(--accent) / 0.3), 0 0 30px hsl(var(--primary) / 0.2);
   }
 }
-
