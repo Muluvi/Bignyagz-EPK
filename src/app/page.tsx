@@ -9,7 +9,7 @@ import Footer from '@/components/layout/footer';
 import PerformanceSection from '@/components/sections/performance';
 import AffiliationsSection from '@/components/sections/affiliations';
 import SocialsSection from '@/components/sections/socials';
-import { ScrollReveal } from '@/components/ui/scroll-reveal';
+import { AudienceSection } from '@/components/sections/audience';
 
 export default function Home() {
   return (
@@ -17,27 +17,14 @@ export default function Home() {
       <Header />
       <main className="flex-grow">
         <HeroSection />
-        <ScrollReveal>
-          <BiographySection />
-        </ScrollReveal>
-        <ScrollReveal>
-          <StreamingSection />
-        </ScrollReveal>
-        <ScrollReveal>
-          <SocialsSection />
-        </ScrollReveal>
-        <ScrollReveal>
-          <ReleasesSection />
-        </ScrollReveal>
-        <ScrollReveal>
-          <PerformanceSection />
-        </ScrollReveal>
-        <ScrollReveal>
-          <AffiliationsSection />
-        </ScrollReveal>
-        <ScrollReveal>
-          <EventsSection />
-        </ScrollReveal>
+        <BiographySection />
+        <StreamingSection />
+        <AudienceSection />
+        <SocialsSection />
+        <ReleasesSection />
+        <PerformanceSection />
+        <AffiliationsSection />
+        <EventsSection />
       </main>
       <Footer />
     </div>

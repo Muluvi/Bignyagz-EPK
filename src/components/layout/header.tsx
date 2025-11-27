@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -10,6 +11,7 @@ const NAV_LINKS = [
   { id: 'home', name: 'Home' },
   { id: 'biography', name: 'Biography' },
   { id: 'streaming', name: 'Figures' },
+  { id: 'audience', name: 'Audience' },
   { id: 'socials', name: 'Socials' },
   { id: 'releases', name: 'Music' },
   { id: 'performance', name: 'Performance' },
