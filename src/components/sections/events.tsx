@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
 import { CURATED_EVENTS } from '@/lib/events';
 import { ScrollReveal } from '@/components/scroll-reveal';
@@ -8,21 +7,19 @@ import EventCard from '@/components/ui/event-card';
 
 function ParallaxHero() {
   const heroImage = placeholderImages.find(img => img.id === 'event-hero');
+  if (!heroImage) return null;
 
   return (
-    <div className="absolute top-0 right-0 w-full md:w-2/3 h-full overflow-hidden">
-      {heroImage && (
-        <Image
-          src={heroImage.imageUrl}
-          alt={heroImage.description}
-          fill
-          className="object-cover object-center"
-          style={{ objectPosition: '80% 50%' }}
-          sizes="(max-width: 768px) 100vw, 67vw"
+    <div className="absolute inset-0">
+        <div 
+            className="absolute inset-0 parallax-bg"
+            style={{ 
+                backgroundImage: `url(${heroImage.imageUrl})`,
+                backgroundPosition: '80% 50%',
+            }}
         />
-      )}
-      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/50 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
     </div>
   );
 }

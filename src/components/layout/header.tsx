@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { Music, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useScrollSpy } from '@/hooks/use-scroll-spy';
 import { Button } from '@/components/ui/button';
 
 const NAV_LINKS = [
@@ -30,27 +29,43 @@ function ScrollProgressBar() {
 function NavLink({
   id,
   name,
-  activeId,
   onClick,
 }: {
   id: string;
   name: string;
-  activeId: string | null;
   onClick?: () => void;
 }) {
+  const sectionSelector = `#${id}`;
+
   return (
     <a
-      href={`#${id}`}
+      href={sectionSelector}
       onClick={onClick}
       className={cn(
-        'relative px-3 py-2 text-sm font-medium uppercase tracking-wider text-foreground/70 transition-colors hover:text-foreground',
-        { 'text-foreground': activeId === id }
+        'group/navlink relative px-3 py-2 text-sm font-medium uppercase tracking-wider text-foreground/70 transition-colors hover:text-foreground',
+        'animate-nav-link'
       )}
+      style={{
+        animation: 'nav-link-active linear both',
+        animationTimeline: 'view()',
+        animationRangeStart: 'contain 49%',
+        animationRangeEnd: 'contain 51%',
+        // @ts-ignore
+        viewTimelineName: `--section-${id}`,
+      }}
     >
       {name}
-      {activeId === id && (
-        <span className="absolute inset-x-2 -bottom-2 h-0.5 bg-gradient-to-r from-primary to-accent" />
-      )}
+      <span className="absolute inset-x-2 -bottom-2 h-0.5 bg-gradient-to-r from-primary to-accent opacity-0 transition-opacity duration-300 group-hover/navlink:opacity-100" 
+         style={{
+            animation: 'nav-link-active linear both',
+            animationTimeline: 'view()',
+            animationRangeStart: 'contain 49%',
+            animationRangeEnd: 'contain 51%',
+            // @ts-ignore
+            viewTimelineName: `--section-${id}`,
+            opacity: 0,
+        }}
+      />
     </a>
   );
 }
@@ -58,11 +73,9 @@ function NavLink({
 function MobileMenu({
     isOpen,
     onClose,
-    activeId
 }: {
     isOpen: boolean;
     onClose: () => void;
-    activeId: string | null;
 }) {
     return (
         <div className={cn(
@@ -89,8 +102,7 @@ function MobileMenu({
                             href={`#${link.id}`}
                             onClick={onClose}
                             className={cn(
-                                'w-full text-center text-xl font-medium p-6 transition-colors hover:bg-white/5',
-                                activeId === link.id ? 'text-primary' : 'text-foreground/80'
+                                'w-full text-center text-xl font-medium p-6 transition-colors hover:bg-white/5 text-foreground/80'
                             )}
                         >
                             {link.name}
@@ -104,7 +116,6 @@ function MobileMenu({
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const activeId = useScrollSpy(NAV_LINKS.map((link) => link.id));
 
   const handleMenuToggle = () => {
     setMobileMenuOpen(!mobileMenuOpen);
@@ -139,7 +150,7 @@ export default function Header() {
             </a>
             <nav className="hidden md:flex items-center gap-2">
               {NAV_LINKS.map((link) => (
-                <NavLink key={link.id} {...link} activeId={activeId} />
+                <NavLink key={link.id} {...link} />
               ))}
             </nav>
             <div className="md:hidden">
@@ -151,7 +162,17 @@ export default function Header() {
         </div>
         <ScrollProgressBar />
       </header>
-      <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} activeId={activeId} />
+      <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
+      <style jsx global>{`
+        section[id] {
+          view-timeline-name: --section-home;
+          view-timeline-name: --section-biography;
+          view-timeline-name: --section-releases;
+          view-timeline-name: --section-events;
+          view-timeline-name: --section-streaming;
+          view-timeline-name: --section-contact;
+        }
+      `}</style>
     </>
   );
 }

@@ -239,6 +239,16 @@
   }
 }
 
+@keyframes nav-link-active {
+  from {
+    color: hsl(var(--foreground) / 0.7);
+  }
+  to {
+    color: hsl(var(--foreground));
+  }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
