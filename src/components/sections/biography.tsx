@@ -28,8 +28,19 @@ const ParallaxImage = () => {
   }, []);
 
   if (!isClient) {
+    // Render a static placeholder on the server to prevent hydration mismatch
     return (
-      <div className="relative h-[500px] md:h-[70vh] overflow-hidden rounded-lg shadow-2xl bg-muted" />
+        <div className="relative h-[500px] md:h-[70vh] overflow-hidden rounded-lg shadow-2xl">
+            <Image
+                src={BIOGRAPHY.artistImage.imageUrl}
+                alt={BIOGRAPHY.artistImage.description}
+                fill
+                className="object-cover"
+                data-ai-hint={BIOGRAPHY.artistImage.imageHint}
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+            />
+      </div>
     );
   }
 
