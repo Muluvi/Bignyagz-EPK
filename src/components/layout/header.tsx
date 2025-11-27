@@ -8,10 +8,12 @@ import { Button } from '@/components/ui/button';
 const NAV_LINKS = [
   { id: 'home', name: 'Home' },
   { id: 'biography', name: 'Biography' },
+  { id: 'streaming', name: 'Figures' },
+  { id: 'socials', name: 'Socials' },
   { id: 'releases', name: 'Music' },
   { id: 'performance', name: 'Performance' },
+  { id: 'affiliations', name: 'Affiliations' },
   { id: 'events', name: 'Events' },
-  { id: 'streaming', name: 'Streaming' },
   { id: 'contact', name: 'Contact' },
 ];
 
