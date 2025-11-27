@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { LOGO_DATA, type LogoData } from '@/lib/logos';
+import { ScrollReveal } from '../ui/scroll-reveal';
 
 function LogoCard({ logo }: { logo: LogoData }) {
   return (
@@ -27,17 +28,21 @@ export default function AffiliationsSection() {
   return (
     <section id="affiliations" className="py-24 sm:py-32 bg-background/90">
       <div className="container mx-auto px-4">
-        <h2 className="section-header-underline mb-20 text-center text-4xl font-bold text-white md:text-5xl">
-          Affiliations & Social Proof
-        </h2>
+        <ScrollReveal>
+          <h2 className="section-header-underline mb-20 text-center text-4xl font-bold text-white md:text-5xl">
+            Affiliations & Social Proof
+          </h2>
+        </ScrollReveal>
 
-        <div className="relative mx-auto max-w-5xl">
-          <div className="flex flex-wrap justify-center gap-8">
-            {LOGO_DATA.map((logo) => (
-              <LogoCard key={logo.name} logo={logo} />
-            ))}
+        <ScrollReveal>
+          <div className="relative mx-auto max-w-5xl">
+            <div className="flex flex-wrap justify-center gap-8">
+              {LOGO_DATA.map((logo, index) => (
+                  <LogoCard key={logo.name} logo={logo} />
+              ))}
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -8,6 +8,7 @@ import {
   CarouselItem,
 } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
+import { cn } from '@/lib/utils';
 
 export default function HeroCarousel() {
   return (
@@ -27,13 +28,13 @@ export default function HeroCarousel() {
         <CarouselContent className="h-full">
           {ASSETS.images.hero.map((image, index) => (
             <CarouselItem key={index} className="h-full">
-              <div className="relative w-full h-full">
+              <div className="relative w-full h-full overflow-hidden">
                 <Image
                   src={image.url}
                   alt={image.alt}
                   fill
                   priority={index === 0}
-                  className="object-cover"
+                  className={cn("object-cover", index === 0 && "ken-burns-animation")}
                   sizes="100vw"
                 />
               </div>

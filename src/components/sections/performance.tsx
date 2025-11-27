@@ -1,6 +1,7 @@
 'use client';
 import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
 import { Progress } from '@/components/ui/progress';
+import { ScrollReveal } from '../ui/scroll-reveal';
 
 function TrackPerformanceBar({ track }: { track: (typeof PERFORMANCE_HIGHLIGHTS)[0] }) {
     return (
@@ -21,16 +22,22 @@ export default function PerformanceSection() {
     return (
         <section id="performance" className="py-24 sm:py-32 bg-background/90">
             <div className="container mx-auto px-4">
-                <h2 className="section-header-underline mb-20 text-center text-4xl font-bold text-white md:text-5xl">
-                    Performance Highlights
-                </h2>
+                <ScrollReveal>
+                    <h2 className="section-header-underline mb-20 text-center text-4xl font-bold text-white md:text-5xl">
+                        Performance Highlights
+                    </h2>
+                </ScrollReveal>
                 <div className="max-w-4xl mx-auto">
-                    <p className="text-center text-muted-foreground mb-12">
-                        A snapshot of the artist’s strongest performing tracks, based on a weighted index of streams, saves, and audience retention.
-                    </p>
+                    <ScrollReveal>
+                        <p className="text-center text-muted-foreground mb-12">
+                            A snapshot of the artist’s strongest performing tracks, based on a weighted index of streams, saves, and audience retention.
+                        </p>
+                    </ScrollReveal>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
-                        {PERFORMANCE_HIGHLIGHTS.map((track) => (
-                            <TrackPerformanceBar key={track.title} track={track} />
+                        {PERFORMANCE_HIGHLIGHTS.map((track, index) => (
+                            <ScrollReveal key={track.title} style={{ animationDelay: `${index * 100}ms` }}>
+                                <TrackPerformanceBar track={track} />
+                            </ScrollReveal>
                         ))}
                     </div>
                 </div>

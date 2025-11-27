@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { STREAMING_STATS, FEATURED_PLAYLISTS } from '@/lib/streaming';
 import { cn } from '@/lib/utils';
 import { ExternalLink } from 'lucide-react';
+import { ScrollReveal } from '../ui/scroll-reveal';
+import { AnimatedCounter } from '../ui/animated-counter';
 
 function StatCard({
   stat,
@@ -12,6 +14,8 @@ function StatCard({
   stat: (typeof STREAMING_STATS)[0];
 }) {
   const { Icon, value, label } = stat;
+  const numericValue = parseFloat(value.replace('K', 'e3').replace('M', 'e6'));
+
   return (
     <div
       className="relative w-full overflow-hidden rounded-lg border border-white/10 bg-card p-6 shadow-xl"
@@ -23,7 +27,7 @@ function StatCard({
         <span
           className="text-5xl font-bold text-primary"
         >
-          {value}
+          <AnimatedCounter from={0} to={numericValue} />
         </span>
         <p className="mt-1 text-sm font-medium text-foreground/70">{label}</p>
       </div>
@@ -69,17 +73,25 @@ export default function StreamingSection() {
       className="py-24 sm:py-32 bg-background/90"
     >
       <div className="container mx-auto px-4">
-        <h2 className="section-header-underline mb-20 text-center text-4xl font-bold text-white md:text-5xl">
-          Streaming Presence
-        </h2>
+        <ScrollReveal>
+          <h2 className="section-header-underline mb-20 text-center text-4xl font-bold text-white md:text-5xl">
+            Streaming Presence
+          </h2>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
-          {STREAMING_STATS.map((stat) => (
-            <StatCard key={stat.label} stat={stat} />
+          {STREAMING_STATS.map((stat, index) => (
+            <ScrollReveal 
+              key={stat.label}
+              className="animate-reveal"
+              style={{ animationDelay: `${index * 150}ms` }}
+            >
+              <StatCard stat={stat} />
+            </ScrollReveal>
           ))}
         </div>
 
-        <div className="mt-24">
+        <ScrollReveal className="mt-24">
           <h3 className="mb-8 text-center text-2xl font-semibold text-white">
             As Featured On
           </h3>
@@ -90,7 +102,7 @@ export default function StreamingSection() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

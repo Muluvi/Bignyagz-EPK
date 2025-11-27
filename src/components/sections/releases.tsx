@@ -5,6 +5,7 @@ import { RELEASES, STREAMING_PLATFORMS, type Release } from '@/lib/releases';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { SoundcloudWave } from '../icons';
+import { ScrollReveal } from '../ui/scroll-reveal';
 
 function ReleaseCard({ release, isFeatured }: { release: Release; isFeatured?: boolean }) {
   return (
@@ -41,7 +42,7 @@ function ReleaseCard({ release, isFeatured }: { release: Release; isFeatured?: b
       >
         {release.status}
       </Badge>
-      {isFeatured && <div className="absolute inset-0 rounded-lg border-3 border-primary/80" style={{ borderColor: 'hsl(var(--primary))', borderWidth: '3px' }} />}
+      {isFeatured && <div className="absolute inset-0 rounded-lg artwork-breathing-glow" style={{ borderColor: 'hsl(var(--primary))', borderWidth: '3px' }} />}
     </div>
   );
 }
@@ -52,16 +53,16 @@ function FeaturedTrackSpotlight() {
 
   return (
     <div className="grid md:grid-cols-10 gap-0 md:gap-12 items-center">
-      <div className="md:col-span-6 w-full aspect-[4/5] md:aspect-square relative overflow-hidden rounded-2xl">
+      <ScrollReveal className="md:col-span-6 w-full aspect-[4/5] md:aspect-square relative overflow-hidden rounded-2xl">
         <Image
           src={featuredRelease.artwork}
           alt={`Album art for ${featuredRelease.title}`}
           fill
-          className="object-cover"
+          className="object-cover artwork-breathing-glow"
           sizes="(max-width: 768px) 100vw, 60vw"
         />
-      </div>
-      <div className="md:col-span-4 mt-8 md:mt-0 p-8 rounded-2xl bg-card/40 backdrop-blur-xl border border-white/10 shadow-2xl">
+      </ScrollReveal>
+      <ScrollReveal className="md:col-span-4 mt-8 md:mt-0 p-8 rounded-2xl bg-card/40 backdrop-blur-xl border border-white/10 shadow-2xl">
         <h3 className="text-4xl font-headline font-bold">{featuredRelease.title}</h3>
         <p className="text-2xl font-light text-foreground/80 italic mt-1">{featuredRelease.artist}</p>
         <p className="text-sm uppercase tracking-widest text-muted-foreground mt-4">{featuredRelease.releaseDate}</p>
@@ -88,7 +89,7 @@ function FeaturedTrackSpotlight() {
         <div className="flex items-center justify-center gap-1 h-16 mt-8">
             <SoundcloudWave className="w-full h-full text-primary/70" />
         </div>
-      </div>
+      </ScrollReveal>
     </div>
   );
 }
@@ -103,19 +104,21 @@ export default function ReleasesSection() {
       className="py-24 sm:py-32 bg-background/80"
     >
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl md:text-5xl font-headline text-center font-bold text-white mb-20 section-header-underline">
-          Music & Releases
-        </h2>
+        <ScrollReveal>
+          <h2 className="text-4xl md:text-5xl font-headline text-center font-bold text-white mb-20 section-header-underline">
+            Music & Releases
+          </h2>
+        </ScrollReveal>
 
         {featuredRelease && <FeaturedTrackSpotlight />}
 
-        <div className="mt-24">
+        <ScrollReveal className="mt-24">
           <div className="flex snap-x snap-mandatory overflow-x-auto pb-8 gap-8 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-primary/50">
             {otherReleases.map(release => (
               <ReleaseCard key={release.id} release={release} />
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

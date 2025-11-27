@@ -1,6 +1,7 @@
 'use client';
 
 import { SOCIAL_LINKS } from '@/lib/data';
+import { ScrollReveal } from '../ui/scroll-reveal';
 
 function SocialIcon({ link }: { link: (typeof SOCIAL_LINKS)[0] }) {
   return (
@@ -26,14 +27,18 @@ export default function SocialsSection() {
   return (
     <section id="socials" className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
-        <h2 className="section-header-underline mb-20 text-center text-4xl font-bold text-white md:text-5xl">
-          Follow Me
-        </h2>
-        <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8">
-          {SOCIAL_LINKS.map((link) => (
-            <SocialIcon key={link.name} link={link} />
-          ))}
-        </div>
+        <ScrollReveal>
+          <h2 className="section-header-underline mb-20 text-center text-4xl font-bold text-white md:text-5xl">
+            Follow Me
+          </h2>
+        </ScrollReveal>
+        <ScrollReveal>
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8">
+            {SOCIAL_LINKS.map((link) => (
+              <SocialIcon key={link.name} link={link} />
+            ))}
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );
