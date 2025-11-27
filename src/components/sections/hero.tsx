@@ -8,7 +8,6 @@ export default function HeroSection() {
     <section 
       id="home" 
       className="relative h-screen w-full flex items-end justify-center text-center overflow-hidden"
-      style={{ viewTimelineName: '--section-home' }}
     >
       <HeroCarousel />
       <div 

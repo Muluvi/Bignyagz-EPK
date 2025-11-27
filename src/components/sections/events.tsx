@@ -29,7 +29,6 @@ export default function EventsSection() {
     <section 
       id="events" 
       className="py-24 sm:py-32 bg-background"
-      style={{ viewTimelineName: '--section-events' }}
     >
       <div className="container mx-auto px-4">
         <div className="relative min-h-[50vh] md:min-h-[70vh] flex items-center rounded-2xl overflow-hidden mb-24">

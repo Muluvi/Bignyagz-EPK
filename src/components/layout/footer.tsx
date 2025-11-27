@@ -51,7 +51,6 @@ export default function Footer() {
     <footer
       id="contact"
       className="relative overflow-hidden border-t border-white/10 bg-background pt-24 sm:pt-32"
-      style={{ viewTimelineName: '--section-contact' }}
     >
       <div className="container mx-auto px-4">
         <ScrollReveal>

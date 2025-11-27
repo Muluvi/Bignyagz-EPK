@@ -83,7 +83,6 @@ export default function StreamingSection() {
     <section 
       id="streaming" 
       className="py-24 sm:py-32 bg-background/90"
-      style={{ viewTimelineName: '--section-streaming' }}
     >
       <div className="container mx-auto px-4">
         <h2 className="section-header-underline mb-20 text-center text-4xl font-bold text-white md:text-5xl">
