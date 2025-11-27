@@ -4,7 +4,16 @@ import { useState, useEffect } from 'react';
 import { Music } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useScrollSpy } from '@/hooks/use-scroll-spy';
-import { NAV_LINKS } from '@/lib/data';
+
+const NAV_LINKS = [
+  { id: 'home', name: 'Home' },
+  { id: 'biography', name: 'Biography' },
+  { id: 'live-moments', name: 'Live' },
+  { id: 'releases', name: 'Music' },
+  { id: 'events', name: 'Events' },
+  { id: 'streaming', name: 'Streaming' },
+  { id: 'contact', name: 'Contact' },
+];
 
 function ScrollProgressBar() {
   const [scroll, setScroll] = useState(0);
@@ -12,20 +21,20 @@ function ScrollProgressBar() {
 
   useEffect(() => {
     setIsMounted(true);
-
     const handleScroll = () => {
-      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-      if (scrollHeight === clientHeight) {
-        setScroll(0);
-        return;
-      }
-      const scrollPercent = (scrollTop / (scrollHeight - clientHeight)) * 100;
-      setScroll(scrollPercent);
+        const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+        if (scrollHeight === clientHeight) {
+            setScroll(0);
+            return;
+        }
+        const scrollPercent = (scrollTop / (scrollHeight - clientHeight)) * 100;
+        setScroll(scrollPercent);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+}, []);
+
 
   if (!isMounted) return null;
 
@@ -70,7 +79,7 @@ export default function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
