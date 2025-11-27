@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "artist-photo",
+      "description": "A portrait of Big Nyagz looking at the camera.",
+      "imageUrl": "https://images.unsplash.com/photo-1593459866242-426f7768f3dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtdXNpY2lhbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NDE1OTkyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "musician portrait"
+    },
+    {
+      "id": "hakuna-kulala-art",
+      "description": "Album art for Hakuna Kulala.",
+      "imageUrl": "https://images.unsplash.com/photo-1642444525640-d3eb287ed389?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGFsYnVtJTIwY292ZXJ8ZW58MHx8fHwxNzY0MjcwNjc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract album cover"
+    },
+    {
+      "id": "likizo-art",
+      "description": "Album art for Likizo.",
+      "imageUrl": "https://images.unsplash.com/photo-1623410357648-232db562177b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3VtbWVyJTIwZWxlY3Ryb25pYyUyMG11c2ljfGVufDB8fHx8MTc2NDI3MDY3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "summer electronic music"
+    },
+    {
+      "id": "viringo-event",
+      "description": "Photo from the Viringo event.",
+      "imageUrl": "https://images.unsplash.com/photo-1672841821756-fc04525771c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtdXNpYyUyMGZlc3RpdmFsJTIwY3Jvd2R8ZW58MHx8fHwxNzY0MjI3ODE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music festival crowd"
+    },
+    {
+      "id": "dlala-thukzin-event",
+      "description": "Photo from the Dlala Thukzin event.",
+      "imageUrl": "https://images.unsplash.com/photo-1631786083436-02d4b1c98207?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkaiUyMGNvbmNlcnQlMjBsaWdodHN8ZW58MHx8fHwxNzY0MjcwNjc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dj concert lights"
+    },
+    {
+      "id": "oscar-mbo-event",
+      "description": "Photo from the Oscar Mbo Live event.",
+      "imageUrl": "https://images.unsplash.com/photo-1561264819-ec6538dc260e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsaXZlJTIwbXVzaWMlMjBwZXJmb3JtYW5jZXxlbnwwfHx8fDE3NjQyNzA2Nzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "live music performance"
+    },
+    {
+      "id": "press-photo-1",
+      "description": "High-res press photo of Big Nyagz.",
+      "imageUrl": "https://images.unsplash.com/photo-1631258961148-a075ef009251?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhcnRpc3QlMjBibGFjayUyMGFuZCUyMHdoaXRlfGVufDB8fHx8MTc2NDI3MDY3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "artist black and white"
+    },
+    {
+      "id": "press-photo-2",
+      "description": "High-res press photo of Big Nyagz performing.",
+      "imageUrl": "https://images.unsplash.com/photo-1624703307604-744ec383cbf4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkaiUyMHBlcmZvcm1pbmd8ZW58MHx8fHwxNzY0MjcwNjc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dj performing"
+    }
+  ]
 }
