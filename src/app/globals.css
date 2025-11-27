@@ -226,3 +226,36 @@
   from { transform: translateX(calc(-100% - var(--gap, 1rem))); }
   to { transform: translateX(0); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition-delay: 0ms !important;
+    animation-delay: 0ms !important;
+  }
+  .animate-ken-burns,
+  .animated-gradient,
+  .animate-shimmer,
+  .animate-pulse-glow,
+  .animate-float,
+  .menu-item-animation,
+  .animated-gradient-border,
+  .animated-gradient-border-pulse,
+  .marquee,
+  .marquee-reverse,
+  .group-hover\:rotate-y-180:hover {
+    animation: none !important;
+    transition: none !important;
+  }
+  .group-hover\:rotate-y-180:hover {
+    transform: none;
+  }
+  .transition-all {
+    transition: none !important;
+  }
+}
