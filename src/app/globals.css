@@ -92,6 +92,14 @@
   .lightbox-content {
     animation: scale-up 0.3s ease-out;
   }
+
+  .animate-artwork-glow {
+    animation: artwork-glow 6s ease-in-out infinite;
+  }
+
+  .animate-breathing {
+    animation: breathing 4s ease-in-out infinite;
+  }
 }
 
 @keyframes ken-burns {
@@ -152,4 +160,16 @@
     transform: scale(1);
     opacity: 1;
   }
+}
+
+@keyframes artwork-glow {
+  0% { box-shadow: 0 0 20px -5px hsla(var(--primary), 0.5); }
+  50% { box-shadow: 0 0 30px 0px hsla(var(--accent), 0.7); }
+  100% { box-shadow: 0 0 20px -5px hsla(var(--primary), 0.5); }
+}
+
+@keyframes breathing {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
 }

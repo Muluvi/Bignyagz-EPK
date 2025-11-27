@@ -1,5 +1,6 @@
 import HeroSection from '@/components/sections/hero';
 import LiveMomentsSection from '@/components/sections/live-moments';
+import ReleasesSection from '@/components/sections/releases';
 import { Music } from 'lucide-react';
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
       <main className="flex-grow">
         <HeroSection />
         <LiveMomentsSection />
+        <ReleasesSection />
       </main>
     </div>
   );
