@@ -43,24 +43,19 @@ function NavLink({
       onClick={onClick}
       className={cn(
         'group/navlink relative px-3 py-2 text-sm font-medium uppercase tracking-wider text-foreground/70 transition-colors hover:text-foreground',
-        'animate-nav-link'
+        'nav-link-with-view-timeline',
       )}
       style={{
-        animation: 'nav-link-active linear both',
-        animationTimeline: 'view()',
-        animationRangeStart: `contain 49%`,
-        animationRangeEnd: 'contain 51%',
         // @ts-ignore
         viewTimelineName: `--section-${id}`,
       }}
     >
       {name}
-      <span className="absolute inset-x-2 -bottom-2 h-0.5 bg-gradient-to-r from-primary to-accent opacity-0 transition-opacity duration-300 group-hover/navlink:opacity-100" 
+      <span className={cn(
+          "absolute inset-x-2 -bottom-2 h-0.5 bg-gradient-to-r from-primary to-accent opacity-0 transition-opacity duration-300 group-hover/navlink:opacity-100",
+          "nav-link-with-view-timeline",
+        )} 
          style={{
-            animation: 'nav-link-active linear both',
-            animationTimeline: 'view()',
-            animationRangeStart: `contain 49%`,
-            animationRangeEnd: 'contain 51%',
             // @ts-ignore
             viewTimelineName: `--section-${id}`,
             opacity: 0,

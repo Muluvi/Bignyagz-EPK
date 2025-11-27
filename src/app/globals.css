@@ -130,6 +130,13 @@
     background-repeat: no-repeat;
     background-size: cover;
   }
+
+  .nav-link-with-view-timeline {
+    animation: nav-link-active linear both;
+    animation-timeline: view();
+    animation-range-start: contain 49%;
+    animation-range-end: contain 51%;
+  }
 }
 
 @keyframes scroll-header-background {
@@ -264,7 +271,7 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-ken-burns, .animate-scroll-indicator, .animate-artwork-glow, .animate-breathing, .animate-gradient-text, .animate-marquee {
+  .animate-ken-burns, .animate-scroll-indicator, .animate-artwork-glow, .animate-breathing, .animate-gradient-text, .animate-marquee, .nav-link-with-view-timeline {
     animation: none;
   }
   .marquee-reverse {
