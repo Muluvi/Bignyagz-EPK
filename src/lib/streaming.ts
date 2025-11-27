@@ -32,37 +32,37 @@ export const STREAMING_STATS = [
 export const FEATURED_PLAYLISTS = [
   {
     name: 'Afrohouse Pulse',
-    artwork: 'https://picsum.photos/seed/afrohouse/400/400',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276839/IG-6209_tyrsc2.jpg',
     url: '#',
   },
   {
     name: 'Oontz',
-    artwork: 'https://picsum.photos/seed/oontz/400/400',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764277001/IG-6110_jhcsrg.jpg',
     url: '#',
   },
   {
     name: 'New Music Friday Kenya',
-    artwork: 'https://picsum.photos/seed/nmf/400/400',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276930/IG-6112_sc3wmx.jpg',
     url: '#',
   },
   {
     name: 'Puma Go Wild',
-    artwork: 'https://picsum.photos/seed/puma/400/400',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764277009/DSC_5592-Enhanced-NR_nh4klv.jpg',
     url: '#',
   },
   {
     name: 'Electronic Rising',
-    artwork: 'https://picsum.photos/seed/rising/400/400',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764277008/DSC00799_2_oqzlrh.jpg',
     url: '#',
   },
   {
     name: 'Kenyan Fire',
-    artwork: 'https://picsum.photos/seed/kenyafire/400/400',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276835/J7404312-Enhanced-NR_dzmgbs.jpg',
     url: '#',
   },
   {
     name: 'Dance Feeling',
-    artwork: 'https://picsum.photos/seed/dance/400/400',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276834/IMG_0880_ghkrlk.jpg',
     url: '#',
   },
 ];

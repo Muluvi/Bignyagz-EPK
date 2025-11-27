@@ -17,7 +17,7 @@ export default function HeroCarousel() {
         className="w-full h-full"
         plugins={[
           Autoplay({
-            delay: 6000,
+            delay: 800,
             stopOnInteraction: false,
           }),
         ]}
