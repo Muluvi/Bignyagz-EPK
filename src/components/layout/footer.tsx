@@ -6,10 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 
 export default function Footer() {
-  const [currentYear, setCurrentYear] = useState<number | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
+    setIsClient(true);
   }, []);
 
   return (
@@ -51,7 +51,7 @@ export default function Footer() {
         </div>
         <Separator className="my-8" />
         <div className="text-center text-muted-foreground text-sm">
-          {currentYear ? <>© {currentYear} Big Nyagz. All Rights Reserved.</> : null}
+          {isClient ? <>© {new Date().getFullYear()} Big Nyagz. All Rights Reserved.</> : null}
         </div>
       </div>
     </footer>
