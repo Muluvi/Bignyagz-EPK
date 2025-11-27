@@ -51,7 +51,7 @@ export default function Footer() {
         </div>
         <Separator className="my-8" />
         <div className="text-center text-muted-foreground text-sm">
-          {currentYear && <>© {currentYear} Big Nyagz. All Rights Reserved.</>}
+          {currentYear ? <>© {currentYear} Big Nyagz. All Rights Reserved.</> : null}
         </div>
       </div>
     </footer>
