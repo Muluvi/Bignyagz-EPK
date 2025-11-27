@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "live-1",
+      "description": "A wide shot of the crowd at a music festival, with hands in the air.",
+      "imageUrl": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1920",
+      "imageHint": "festival crowd"
+    },
+    {
+      "id": "live-2",
+      "description": "Big Nyagz performing live at a festival, bathed in blue light.",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764271010/Big_Nyagz-41_copy_fziegs.jpg",
+      "imageHint": "dj performance"
+    },
+    {
+      "id": "live-3",
+      "description": "A close-up of a DJ's hands on a mixer.",
+      "imageUrl": "https://images.unsplash.com/photo-1582732325291-802154ac5018?q=80&w=1920",
+      "imageHint": "dj mixer"
+    },
+    {
+      "id": "live-4",
+      "description": "Dynamic shot of Big Nyagz at the DJ booth during a live set.",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764271003/Big_Nyagz-34_copy_rga1zc.jpg",
+      "imageHint": "dj booth"
+    },
+    {
+      "id": "live-5",
+      "description": "A vibrant crowd at a Masshouse event with purple and orange stage lighting.",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764271007/Big_Nyagz-75_copy_fnjdoj.jpg",
+      "imageHint": "event lighting"
+    },
+    {
+      "id": "live-6",
+      "description": "A DJ hyping up the crowd at an outdoor event.",
+      "imageUrl": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=1920",
+      "imageHint": "dj crowd"
+    },
+    {
+      "id": "live-7",
+      "description": "Stage lights shining over a concert.",
+      "imageUrl": "https://images.unsplash.com/photo-1496337589254-7e23d04ea388?q=80&w=1920",
+      "imageHint": "stage lights"
+    },
+    {
+      "id": "live-8",
+      "description": "Artistic portrait of Big Nyagz against a dark background.",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764271005/Big_Nyagz-38_copy_eztov9.jpg",
+      "imageHint": "artist portrait"
+    },
+    {
+      "id": "live-9",
+      "description": "People dancing at a concert.",
+      "imageUrl": "https://images.unsplash.com/photo-1519736838343-3f3c1ac51261?q=80&w=1920",
+      "imageHint": "concert dancing"
+    },
+    {
+      "id": "live-10",
+      "description": "DJ's hands on the turntables.",
+      "imageUrl": "https://images.unsplash.com/photo-1607968539013-8852336e1654?q=80&w=1920",
+      "imageHint": "dj turntables"
+    },
+    {
+      "id": "live-11",
+      "description": "Lasers and lights at a music festival.",
+      "imageUrl": "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?q=80&w=1920",
+      "imageHint": "festival lasers"
+    },
+    {
+      "id": "live-12",
+      "description": "Close up of a DJ controller with lights.",
+      "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1920",
+      "imageHint": "dj controller"
+    }
+  ]
 }
