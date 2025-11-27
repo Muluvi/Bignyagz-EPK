@@ -1,8 +1,17 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import { SOCIAL_LINKS } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 
 export default function Footer() {
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer id="contact" className="bg-card/50 border-t border-border/50">
       <div className="container mx-auto px-4 py-12 md:py-16">
@@ -42,7 +51,7 @@ export default function Footer() {
         </div>
         <Separator className="my-8" />
         <div className="text-center text-muted-foreground text-sm">
-          &copy; {new Date().getFullYear()} Big Nyagz. All Rights Reserved.
+          {currentYear && <>© {currentYear} Big Nyagz. All Rights Reserved.</>}
         </div>
       </div>
     </footer>
