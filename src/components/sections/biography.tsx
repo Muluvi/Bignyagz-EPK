@@ -18,7 +18,11 @@ function ParallaxImage() {
 
 export default function BiographySection() {
   return (
-    <section id="biography" className="relative bg-background text-foreground overflow-hidden">
+    <section 
+      id="biography" 
+      className="relative bg-background text-foreground overflow-hidden"
+      style={{ viewTimelineName: '--section-biography' }}
+    >
       <div className="grid md:grid-cols-2 min-h-screen">
         <div className="relative h-[50vh] md:h-auto">
           <ParallaxImage />

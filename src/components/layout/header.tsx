@@ -48,7 +48,7 @@ function NavLink({
       style={{
         animation: 'nav-link-active linear both',
         animationTimeline: 'view()',
-        animationRangeStart: 'contain 49%',
+        animationRangeStart: `contain 49%`,
         animationRangeEnd: 'contain 51%',
         // @ts-ignore
         viewTimelineName: `--section-${id}`,
@@ -59,7 +59,7 @@ function NavLink({
          style={{
             animation: 'nav-link-active linear both',
             animationTimeline: 'view()',
-            animationRangeStart: 'contain 49%',
+            animationRangeStart: `contain 49%`,
             animationRangeEnd: 'contain 51%',
             // @ts-ignore
             viewTimelineName: `--section-${id}`,
@@ -163,16 +163,6 @@ export default function Header() {
         <ScrollProgressBar />
       </header>
       <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
-      <style jsx global>{`
-        section[id] {
-          view-timeline-name: --section-home;
-          view-timeline-name: --section-biography;
-          view-timeline-name: --section-releases;
-          view-timeline-name: --section-events;
-          view-timeline-name: --section-streaming;
-          view-timeline-name: --section-contact;
-        }
-      `}</style>
     </>
   );
 }

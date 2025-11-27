@@ -5,7 +5,11 @@ import { Mouse } from 'lucide-react';
 
 export default function HeroSection() {
   return (
-    <section id="home" className="relative h-screen w-full flex items-end justify-center text-center overflow-hidden">
+    <section 
+      id="home" 
+      className="relative h-screen w-full flex items-end justify-center text-center overflow-hidden"
+      style={{ viewTimelineName: '--section-home' }}
+    >
       <HeroCarousel />
       <div 
         className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"

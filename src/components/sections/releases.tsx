@@ -107,7 +107,11 @@ export default function ReleasesSection() {
   const otherReleases = RELEASES.filter(r => r.id !== featuredRelease?.id);
 
   return (
-    <section id="releases" className="py-24 sm:py-32 bg-background/80">
+    <section 
+      id="releases" 
+      className="py-24 sm:py-32 bg-background/80"
+      style={{ viewTimelineName: '--section-releases' }}
+    >
       <div className="container mx-auto px-4">
         <h2 className="text-4xl md:text-5xl font-headline text-center font-bold text-white mb-20 section-header-underline">
           Music & Releases
