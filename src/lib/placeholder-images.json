@@ -3,7 +3,7 @@
     {
       "id": "artist-photo",
       "description": "A portrait of Big Nyagz looking at the camera.",
-      "imageUrl": "https://images.unsplash.com/photo-1593459866242-426f7768f3dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtdXNpY2lhbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NDE1OTkyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764271010/Big_Nyagz-41_copy_fziegs.jpg",
       "imageHint": "musician portrait"
     },
     {
@@ -39,14 +39,20 @@
     {
       "id": "press-photo-1",
       "description": "High-res press photo of Big Nyagz.",
-      "imageUrl": "https://images.unsplash.com/photo-1631258961148-a075ef009251?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhcnRpc3QlMjBibGFjayUyMGFuZCUyMHdoaXRlfGVufDB8fHx8MTc2NDI3MDY3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764271007/Big_Nyagz-75_copy_fnjdoj.jpg",
       "imageHint": "artist black and white"
     },
     {
       "id": "press-photo-2",
       "description": "High-res press photo of Big Nyagz performing.",
-      "imageUrl": "https://images.unsplash.com/photo-1624703307604-744ec383cbf4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkaiUyMHBlcmZvcm1pbmd8ZW58MHx8fHwxNzY0MjcwNjc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764271003/Big_Nyagz-34_copy_rga1zc.jpg",
       "imageHint": "dj performing"
+    },
+    {
+      "id": "press-photo-3",
+      "description": "High-res press photo of Big Nyagz.",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764271005/Big_Nyagz-38_copy_eztov9.jpg",
+      "imageHint": "artist"
     }
   ]
 }

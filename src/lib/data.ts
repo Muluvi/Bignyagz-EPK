@@ -93,7 +93,8 @@ export const NOTABLE_EVENTS: NotableEvent[] = [
 export const PRESS_ASSETS = {
   photos: [
     findImage('press-photo-1'),
-    findImage('press-photo-2')
+    findImage('press-photo-2'),
+    findImage('press-photo-3'),
   ].filter(Boolean) as any[],
   bio: {
     short: 'Big Nyagz is a pioneering Afro-Electronic House DJ and producer from Nairobi, Kenya, and co-founder of Masshouse.',
