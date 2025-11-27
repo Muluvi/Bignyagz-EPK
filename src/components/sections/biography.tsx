@@ -39,7 +39,6 @@ function ParallaxImage() {
         className="object-cover object-top"
         sizes="50vw"
         style={{ transform: `translateY(${offsetY * 0.8}px)` }}
-        priority
       />
     </div>
   );

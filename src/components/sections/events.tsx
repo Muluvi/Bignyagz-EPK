@@ -19,7 +19,6 @@ function ParallaxHero() {
           className="object-cover object-center"
           style={{ objectPosition: '80% 50%' }}
           sizes="(max-width: 768px) 100vw, 67vw"
-          priority
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-background via-background/50 to-transparent" />

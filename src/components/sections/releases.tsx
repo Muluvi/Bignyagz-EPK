@@ -70,7 +70,6 @@ function FeaturedTrackSpotlight() {
           fill
           className="object-cover"
           sizes="(max-width: 768px) 100vw, 60vw"
-          priority
         />
       </div>
       <div className="md:col-span-4 mt-8 md:mt-0 p-8 rounded-2xl bg-card/40 backdrop-blur-xl border border-white/10 shadow-2xl">
