@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
@@ -10,14 +11,38 @@ import { ScrollReveal } from '../scroll-reveal';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 
+const useInView = (ref: React.RefObject<Element>, options?: IntersectionObserverInit) => {
+    const [isInView, setIsInView] = useState(false);
+
+    useEffect(() => {
+        const currentRef = ref.current;
+        if (!currentRef) return;
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                setIsInView(true);
+                observer.unobserve(currentRef);
+            }
+        }, options);
+
+        observer.observe(currentRef);
+
+        return () => {
+            observer.unobserve(currentRef);
+        };
+    }, [ref, options]);
+
+    return isInView;
+};
+
 const AnimatedCounter = ({ to, duration = 2000 }: { to: number; duration?: number }) => {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLParagraphElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, rootMargin: "-100px" });
 
   useEffect(() => {
     if (isInView) {
-      const start = 0;
+      let start = 0;
       const startTime = Date.now();
       const easeOutQuad = (t: number) => t * (2 - t);
 
@@ -32,7 +57,12 @@ const AnimatedCounter = ({ to, duration = 2000 }: { to: number; duration?: numbe
           requestAnimationFrame(frame);
         }
       };
-      requestAnimationFrame(frame);
+      
+      const animationFrameId = requestAnimationFrame(frame);
+
+      return () => {
+        cancelAnimationFrame(animationFrameId);
+      }
     }
   }, [isInView, to, duration]);
 
@@ -49,30 +79,6 @@ const AnimatedCounter = ({ to, duration = 2000 }: { to: number; duration?: numbe
   );
 };
 
-const useInView = (ref: React.RefObject<Element>, options?: IntersectionObserverInit) => {
-    const [isInView, setIsInView] = useState(false);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) {
-                setIsInView(true);
-                if(ref.current) observer.unobserve(ref.current);
-            }
-        }, options);
-
-        if (ref.current) {
-            observer.observe(ref.current);
-        }
-
-        return () => {
-            if (ref.current) {
-                observer.unobserve(ref.current);
-            }
-        };
-    }, [ref, options]);
-
-    return isInView;
-};
 
 const platformLogos = [
   { name: 'Spotify', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590551/Spotify_Logo_1_p4fn08.png' },
