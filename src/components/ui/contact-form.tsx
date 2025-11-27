@@ -33,7 +33,7 @@ const formSchema = z.object({
   email: z.string().email({
     message: "Please enter a valid email address.",
   }),
-  inquiryType: z.enum(["festival", "club", "private", "other"]),
+  inquiryType: z.enum(["festival", "club", "private", "other"]).optional(),
   message: z.string().min(10, {
     message: "Message must be at least 10 characters.",
   }),
@@ -103,7 +103,7 @@ export function ContactForm() {
             name="inquiryType"
             render={({ field }) => (
             <FormItem>
-                <FormLabel>Inquiry Type</FormLabel>
+                <FormLabel>Inquiry Type (Optional)</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                     <SelectTrigger>
@@ -144,7 +144,7 @@ export function ContactForm() {
             type="submit" 
             size="lg" 
             className={cn(
-                "w-full bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold text-lg",
+                "w-full bg-gradient-to-r from-primary to-accent text-accent-foreground font-bold text-lg",
                 "hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 transform hover:-translate-y-1"
             )}
             disabled={form.formState.isSubmitting}

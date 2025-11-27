@@ -32,6 +32,7 @@ export default function HeroCarousel() {
                   src={image.url}
                   alt={image.alt}
                   fill
+                  priority={index === 0}
                   className="object-cover animate-ken-burns"
                   sizes="100vw"
                 />

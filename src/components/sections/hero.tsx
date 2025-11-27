@@ -10,7 +10,7 @@ export default function HeroSection() {
       <div 
         className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
         style={{
-          background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 50%)'
+          background: 'linear-gradient(to top, hsl(var(--background)) 0%, hsla(var(--background), 0) 50%)'
         }}
       />
       <div className="relative z-10 flex flex-col items-center p-4 pb-24 md:pb-32 w-full">
