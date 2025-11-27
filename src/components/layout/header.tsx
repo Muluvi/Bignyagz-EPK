@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { Music, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useScrollSpy } from '@/hooks/use-scroll-spy';
-import { useIsMobile } from '@/hooks/use-mobile';
 import { Button } from '@/components/ui/button';
 
 const NAV_LINKS = [
@@ -18,32 +17,13 @@ const NAV_LINKS = [
 ];
 
 function ScrollProgressBar() {
-  const [scroll, setScroll] = useState(0);
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-    const handleScroll = () => {
-        const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-        if (scrollHeight === clientHeight) {
-            setScroll(0);
-            return;
-        }
-        const scrollPercent = (scrollTop / (scrollHeight - clientHeight)) * 100;
-        setScroll(scrollPercent);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-
-  if (!isMounted) return null;
-
   return (
     <div
-      className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-primary to-accent"
-      style={{ width: `${scroll}%` }}
+      className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-primary to-accent origin-left"
+      style={{
+        animation: 'scroll-progress auto linear',
+        animationTimeline: 'scroll(root)',
+      }}
     />
   );
 }
@@ -124,18 +104,8 @@ function MobileMenu({
 }
 
 export default function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const activeId = useScrollSpy(NAV_LINKS.map((link) => link.id));
-  const isMobile = useIsMobile();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const handleMenuToggle = () => {
     setMobileMenuOpen(!mobileMenuOpen);
@@ -152,12 +122,12 @@ export default function Header() {
   return (
     <>
       <header
-        className={cn(
-          'fixed top-0 left-0 w-full z-40 transition-all duration-300',
-          isScrolled
-            ? 'bg-background/80 backdrop-blur-lg shadow-lg'
-            : 'bg-transparent'
-        )}
+        className='fixed top-0 left-0 w-full z-40'
+        style={{
+          animation: 'scroll-header-background auto linear',
+          animationTimeline: 'scroll(root)',
+          animationRange: '0 50px',
+        }}
       >
         <div className="container mx-auto px-4">
           <div className="relative flex h-20 items-center justify-between">

@@ -126,6 +126,24 @@
   }
 }
 
+@keyframes scroll-header-background {
+  from {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+    box-shadow: none;
+  }
+  to {
+    background-color: hsl(var(--background) / 0.8);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+}
+
+@keyframes scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 @keyframes ken-burns {
   0% {
     transform: scale(1) rotate(0deg);
