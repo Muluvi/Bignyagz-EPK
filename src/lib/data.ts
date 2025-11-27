@@ -31,7 +31,7 @@ export const BIOGRAPHY = {
     "As a co-founder of Masshouse, Big Nyagz has been instrumental in shaping Nairobi's electronic music culture. He has created platforms for emerging artists and brought world-class electronic music to the heart of Kenya. His sets are known for their infectious energy, taking listeners on a journey through the rich and diverse sounds of the African continent, reimagined through a modern, electronic lens.",
     "His work extends beyond the DJ booth; he is a producer, event curator, and a cultural ambassador for Afro-Electronic House. Big Nyagz's music is a celebration of heritage and innovation, a sound that is both deeply rooted and forward-thinking. He continues to push boundaries, inspiring a new generation of artists and music lovers in Nairobi and beyond."
   ],
-  pullQuote: "Shaping the future of electronic music from the heart of Kenya.",
+  pullQuote: "Euphoric peaks and intense rhythms woven into a captivating sonic tapestry.",
   artistImage: findImage('artist-photo') || { id: 'artist-photo', imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764271010/Big_Nyagz-41_copy_fziegs.jpg', imageHint: 'musician portrait', description: '' }
 };
 
