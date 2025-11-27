@@ -28,6 +28,30 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { name: 'Facebook', url: '#', Icon: Facebook },
 ];
 
+export const VENUES: string[] = [
+  "Masshouse",
+  "Kaleidoscope",
+  "Beneath the Baobabs",
+  "Kilifi New Year",
+  "The Alchemist",
+  "Gondwana KE",
+  "Muze Club",
+];
+
+export const COLLABORATORS: string[] = [
+    "Nes Mburu",
+    "DJ Mura KE",
+    "Zippie Nyumu",
+    "Tina Ardor",
+    "Afro-Soul",
+    "Focalistic",
+    "Musa Keys",
+    "DBN Gogo",
+    "Dlala Thukzin",
+    "Oscar Mbo",
+];
+
+
 export const BIOGRAPHY = {
   paragraphs: [
     "Big Nyagz is a pioneering force in the Afro-Electronic House scene, hailing from the vibrant city of Nairobi, Kenya. With a unique sound that blends traditional African rhythms with cutting-edge electronic beats, he has carved out a distinct niche in the global music landscape. His journey began in the underground clubs of Nairobi, where he honed his skills and developed a deep connection with the energy of the dance floor.",
