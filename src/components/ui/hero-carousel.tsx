@@ -34,7 +34,7 @@ export default function HeroCarousel() {
                   alt={image.alt}
                   fill
                   priority={index === 0}
-                  className={cn("object-cover", index === 0 && "ken-burns-animation")}
+                  className="object-cover"
                   sizes="100vw"
                 />
               </div>
