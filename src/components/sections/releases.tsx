@@ -38,15 +38,6 @@ function ReleaseCard({ release, isFeatured }: { release: Release; isFeatured?: b
           release.status === 'Upcoming' && 'bg-amber-500/80 text-white border-amber-400',
           release.status === 'In Production' && 'bg-blue-500/80 text-white border-blue-400'
         )}
-        style={{
-            // @ts-ignore
-           '--tw-shadow': `0 0 10px ${
-                release.status === 'Released' ? 'rgba(74, 222, 128, 0.7)' :
-                release.status === 'Upcoming' ? 'rgba(245, 158, 11, 0.7)' :
-                'rgba(59, 130, 246, 0.7)'
-            }`,
-            boxShadow: 'var(--tw-shadow)'
-        }}
       >
         {release.status}
       </Badge>

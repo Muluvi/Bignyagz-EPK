@@ -11,27 +11,17 @@ function StatCard({
 }: {
   stat: (typeof STREAMING_STATS)[0];
 }) {
-  const { Icon, value, label, gradient, iconColor } = stat;
+  const { Icon, value, label } = stat;
   return (
     <div
-      className="relative w-full overflow-hidden rounded-lg border border-white/10 bg-black/30 p-6 shadow-xl backdrop-blur-md"
-      style={{
-        aspectRatio: '300 / 185',
-      }}
+      className="relative w-full overflow-hidden rounded-lg border border-white/10 bg-card p-6 shadow-xl"
     >
-      <div
-        className="absolute inset-x-0 top-0 h-1/2 w-full opacity-30"
-        style={{ background: gradient }}
-      />
-
       <Icon
-        className="absolute -top-2 -left-2 h-20 w-20 opacity-20"
-        style={{ color: iconColor }}
+        className="absolute -top-2 -left-2 h-20 w-20 text-primary/10"
       />
       <div className="relative z-10 flex h-full flex-col justify-end">
         <span
-          className="text-6xl font-bold text-transparent bg-clip-text"
-          style={{ backgroundImage: gradient }}
+          className="text-6xl font-bold text-primary"
         >
           {value.toLocaleString()}
         </span>
@@ -49,7 +39,6 @@ function PlaylistCard({ playlist }: { playlist: (typeof FEATURED_PLAYLISTS)[0] }
       rel="noopener noreferrer"
       className="group relative h-60 w-60 flex-shrink-0 overflow-hidden rounded-lg shadow-lg"
     >
-      <div className="absolute top-0 z-10 h-1 w-full bg-green-500" />
       <Image
         src={playlist.artwork}
         alt={playlist.name}

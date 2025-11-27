@@ -6,22 +6,16 @@ export const STREAMING_STATS = [
     Icon: SpotifyIcon,
     value: 125847,
     label: 'Monthly Listeners',
-    gradient: 'linear-gradient(to top right, #1DB954, #1ED760)',
-    iconColor: '#1DB954',
   },
   {
     Icon: AppleMusicIcon,
     value: 12400000,
     label: 'Total Streams',
-    gradient: 'linear-gradient(to top right, #FA586A, #FB2A43)',
-    iconColor: '#FA586A',
   },
   {
     Icon: SoundcloudWave,
     value: 53,
     label: 'Playlist Features',
-    gradient: 'linear-gradient(to top right, #FF5500, #FF7700)',
-    iconColor: '#FF5500',
   },
 ];
 

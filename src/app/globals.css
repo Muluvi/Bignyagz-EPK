@@ -94,33 +94,6 @@
   }
 }
 
-@keyframes scroll-header-background {
-  from {
-    background-color: transparent;
-    backdrop-filter: blur(0);
-    box-shadow: none;
-  }
-  to {
-    background-color: hsl(var(--background) / 0.8);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  }
-}
-
-@keyframes scroll-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-.event-card-glow {
-  transition: box-shadow 0.3s ease-in-out;
-}
-
-.event-card:hover .event-card-glow {
-  box-shadow: 0 0 25px -5px hsla(var(--primary), 0.6), 0 0 15px -10px hsla(var(--accent), 0.8);
-}
-
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
