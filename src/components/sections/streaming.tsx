@@ -18,7 +18,7 @@ function StatCard({
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-lg border border-white/10 bg-card p-6 shadow-xl"
+      className="relative w-full overflow-hidden rounded-lg p-6 glass-card"
     >
       <Icon
         className="absolute -top-2 -left-2 h-20 w-20 text-primary/10"

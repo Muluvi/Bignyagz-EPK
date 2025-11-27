@@ -3,17 +3,17 @@ import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
 import { Progress } from '@/components/ui/progress';
 import { ScrollReveal } from '../ui/scroll-reveal';
 
-function TrackPerformanceBar({ track }: { track: (typeof PERFORMANCE_HIGHLIGHTS)[0] }) {
+function TrackPerformanceCard({ track }: { track: (typeof PERFORMANCE_HIGHLIGHTS)[0] }) {
     return (
-        <div className="mb-6">
-            <div className="flex justify-between items-end mb-2">
-                <div className="truncate">
-                    <p className="font-semibold text-white truncate">{track.title}</p>
+        <div className="glass-card p-6 rounded-lg">
+            <div className="flex justify-between items-start mb-2">
+                <div className="truncate pr-4">
+                    <p className="font-semibold text-white truncate text-lg">{track.title}</p>
                     {track.artists && <p className="text-sm text-muted-foreground truncate">{track.artists}</p>}
                 </div>
-                <p className="text-lg font-bold text-primary">{track.performanceIndex}%</p>
+                <p className="text-2xl font-bold text-primary flex-shrink-0">{track.performanceIndex}%</p>
             </div>
-            <Progress value={track.performanceIndex} className="h-2" />
+            <Progress value={track.performanceIndex} className="h-2 mt-4" />
         </div>
     );
 }
@@ -27,16 +27,16 @@ export default function PerformanceSection() {
                         Performance Highlights
                     </h2>
                 </ScrollReveal>
-                <div className="max-w-4xl mx-auto">
+                <div className="max-w-6xl mx-auto">
                     <ScrollReveal>
                         <p className="text-center text-muted-foreground mb-12">
                             A snapshot of the artist’s strongest performing tracks, based on a weighted index of streams, saves, and audience retention.
                         </p>
                     </ScrollReveal>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {PERFORMANCE_HIGHLIGHTS.map((track, index) => (
                             <ScrollReveal key={track.title} style={{ animationDelay: `${index * 100}ms` }}>
-                                <TrackPerformanceBar track={track} />
+                                <TrackPerformanceCard track={track} />
                             </ScrollReveal>
                         ))}
                     </div>
