@@ -5,20 +5,20 @@
 
 @layer base {
   :root {
-    --background: 222 22% 13%; /* #222222 */
+    --background: 225 35% 8%;    /* Deep Space Blue */
     --foreground: 210 40% 98%;
-    --card: 222 22% 15%;
+    --card: 225 35% 12%;
     --card-foreground: 210 40% 98%;
-    --popover: 222 22% 13%;
+    --popover: 225 35% 8%;
     --popover-foreground: 210 40% 98%;
-    --primary: 183 98% 74%; /* #7DF9FF */
-    --primary-foreground: 222 22% 13%;
+    --primary: 325 100% 70%;  /* Electric Pink */
+    --primary-foreground: 225 35% 8%;
     --secondary: 215 28% 47%;
     --secondary-foreground: 220 14% 96%;
     --muted: 215 28% 47%;
     --muted-foreground: 215 20% 65%;
-    --accent: 23 100% 62%; /* #FF8B3D */
-    --accent-foreground: 222 22% 13%;
+    --accent: 183 98% 74%;      /* Bright Cyan */
+    --accent-foreground: 225 35% 8%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 220 14% 96%;
     --border: 215 28% 47%;
@@ -28,20 +28,20 @@
   }
 
   .dark {
-    --background: 222 22% 13%; /* #222222 */
+    --background: 225 35% 8%;    /* Deep Space Blue */
     --foreground: 210 40% 98%;
-    --card: 222 22% 15%;
+    --card: 225 35% 12%;
     --card-foreground: 210 40% 98%;
-    --popover: 222 22% 13%;
+    --popover: 225 35% 8%;
     --popover-foreground: 210 40% 98%;
-    --primary: 183 98% 74%; /* #7DF9FF */
-    --primary-foreground: 222 22% 13%;
+    --primary: 325 100% 70%;  /* Electric Pink */
+    --primary-foreground: 225 35% 8%;
     --secondary: 215 28% 47%;
     --secondary-foreground: 220 14% 96%;
     --muted: 215 28% 47%;
     --muted-foreground: 215 20% 65%;
-    --accent: 23 100% 62%; /* #FF8B3D */
-    --accent-foreground: 222 22% 13%;
+    --accent: 183 98% 74%;      /* Bright Cyan */
+    --accent-foreground: 225 35% 8%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 220 14% 96%;
     --border: 215 28% 47%;
@@ -121,22 +121,15 @@
     }
   }
 
-  @keyframes reveal {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
   .animate-reveal {
-    animation: reveal 0.8s ease-out both;
-    animation-timeline: view();
-    animation-range-start: entry 10%;
-    animation-range-end: entry 40%;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  
+  .is-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
   
   @keyframes ken-burns {
