@@ -1,4 +1,5 @@
-import { Instagram, Music, Twitter, Youtube } from 'lucide-react';
+
+import { Instagram, Music, Twitter, Youtube, Facebook, Rss } from 'lucide-react';
 import { AppleMusicIcon, SoundcloudIcon, SpotifyIcon } from '@/components/icons';
 import type { NavLink, Performance, Release, NotableEvent, SocialLink, Playlist } from './types';
 import { PlaceHolderImages } from './placeholder-images';
@@ -15,12 +16,11 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { name: 'Spotify', url: '#', Icon: SpotifyIcon },
-  { name: 'Apple Music', url: '#', Icon: AppleMusicIcon },
-  { name: 'SoundCloud', url: '#', Icon: SoundcloudIcon },
   { name: 'Instagram', url: '#', Icon: Instagram },
-  { name: 'Twitter', url: '#', Icon: Twitter },
+  { name: 'SoundCloud', url: '#', Icon: SoundcloudIcon },
+  { name: 'Spotify', url: '#', Icon: SpotifyIcon },
   { name: 'YouTube', url: '#', Icon: Youtube },
+  { name: 'Facebook', url: '#', Icon: Facebook },
 ];
 
 export const BIOGRAPHY = {
@@ -30,7 +30,7 @@ export const BIOGRAPHY = {
     "His work extends beyond the DJ booth; he is a producer, event curator, and a cultural ambassador for Afro-Electronic House. Big Nyagz's music is a celebration of heritage and innovation, a sound that is both deeply rooted and forward-thinking. He continues to push boundaries, inspiring a new generation of artists and music lovers in Nairobi and beyond."
   ],
   pullQuote: "Shaping the future of electronic music from the heart of Kenya.",
-  artistImage: findImage('artist-photo') || { id: 'artist-photo', imageUrl: 'https://picsum.photos/seed/bignyagz-portrait/800/1000', imageHint: 'musician portrait', description: '' }
+  artistImage: findImage('artist-photo') || { id: 'artist-photo', imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764271010/Big_Nyagz-41_copy_fziegs.jpg', imageHint: 'musician portrait', description: '' }
 };
 
 export const PERFORMANCES: Performance[] = [
