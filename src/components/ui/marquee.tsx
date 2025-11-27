@@ -31,17 +31,18 @@ export function Marquee({
         ref={marqueeRef}
         className={cn(
           "flex w-max animate-marquee items-center gap-8",
-          {
-            "marquee": !reverse,
-            "marquee-reverse": reverse,
-            "group-hover/marquee:pause": pauseOnHover,
-          }
+          reverse && "marquee-reverse",
+          pauseOnHover && "group-hover/marquee:pause"
         )}
         style={{ "--duration": duration, "--gap": "2rem" } as React.CSSProperties}
       >
-        {children}
+        {React.Children.map(children, (child) => (
+          <div className="flex-shrink-0">{child}</div>
+        ))}
         <div aria-hidden="true" className="flex w-max items-center gap-8">
-          {children}
+          {React.Children.map(children, (child) => (
+            <div className="flex-shrink-0">{child}</div>
+          ))}
         </div>
       </div>
     </div>

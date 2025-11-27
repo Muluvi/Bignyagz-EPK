@@ -13,8 +13,8 @@
     --popover-foreground: 210 40% 98%;
     --primary: 183 96% 74%;
     --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
     --accent: 25 95% 61%;
@@ -36,8 +36,8 @@
     --popover-foreground: 210 40% 98%;
     --primary: 183 96% 74%;
     --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
     --accent: 25 95% 61%;
@@ -210,7 +210,7 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(calc(-50% - var(--gap, 2rem) / 2));
+    transform: translateX(calc(-100% - var(--gap, 2rem)));
   }
 }
 
@@ -229,4 +229,8 @@
   .marquee-reverse {
     animation: none;
   }
+}
+
+.glass-card {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
 }
