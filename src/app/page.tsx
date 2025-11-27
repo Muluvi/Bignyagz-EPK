@@ -1,6 +1,5 @@
 import Header from '@/components/layout/header';
 import HeroSection from '@/components/sections/hero';
-import LiveMomentsSection from '@/components/sections/live-moments';
 import ReleasesSection from '@/components/sections/releases';
 import EventsSection from '@/components/sections/events';
 import StreamingSection from '@/components/sections/streaming';
@@ -14,7 +13,6 @@ export default function Home() {
       <main className="flex-grow">
         <HeroSection />
         <BiographySection />
-        <LiveMomentsSection />
         <ReleasesSection />
         <EventsSection />
         <StreamingSection />
