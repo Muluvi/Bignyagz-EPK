@@ -60,12 +60,6 @@
   html {
     scroll-behavior: smooth;
   }
-  #home { view-timeline-name: --section-home; }
-  #biography { view-timeline-name: --section-biography; }
-  #releases { view-timeline-name: --section-releases; }
-  #events { view-timeline-name: --section-events; }
-  #streaming { view-timeline-name: --section-streaming; }
-  #contact { view-timeline-name: --section-contact; }
 }
 
 @layer utilities {
@@ -129,13 +123,6 @@
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-  }
-
-  .nav-link-with-view-timeline {
-    animation: nav-link-active linear both;
-    animation-timeline: view();
-    animation-range-start: contain 49%;
-    animation-range-end: contain 51%;
   }
 }
 
