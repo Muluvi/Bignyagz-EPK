@@ -1,7 +1,7 @@
 
 import { Instagram, Music, Twitter, Youtube, Facebook, Rss } from 'lucide-react';
-import { AppleMusicIcon, SoundcloudIcon, SpotifyIcon } from '@/components/icons';
-import type { NavLink, Performance, Release, NotableEvent, SocialLink, Playlist } from './types';
+import { AppleMusicIcon, SoundcloudIcon, SpotifyIcon, TikTokIcon, XIcon } from '@/components/icons';
+import type { NavLink, Performance, Release, NotableEvent, SocialLink, Playlist, BrandPartner } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const findImage = (id: string) => PlaceHolderImages.find(img => img.id === id);
@@ -14,11 +14,14 @@ export const NAV_LINKS: NavLink[] = [
   { id: 'releases', label: 'Releases' },
   { id: 'streaming', label: 'Streams' },
   { id: 'events', label: 'Events' },
+  { id: 'partners', label: 'Partners' },
   { id: 'contact', label: 'Contact' },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
   { name: 'Instagram', url: '#', Icon: Instagram },
+  { name: 'TikTok', url: '#', Icon: TikTokIcon },
+  { name: 'X', url: '#', Icon: XIcon },
   { name: 'SoundCloud', url: '#', Icon: SoundcloudIcon },
   { name: 'Spotify', url: '#', Icon: SpotifyIcon },
   { name: 'YouTube', url: '#', Icon: Youtube },
@@ -90,6 +93,12 @@ export const NOTABLE_EVENTS: NotableEvent[] = [
     description: 'We brought the soulful sounds of Oscar Mbo to Nairobi for an intimate and immersive live experience. The event was a testament to our ability to create curated, high-quality music events that cater to discerning audiences.',
     image: { id: oscarImg?.id || '', url: oscarImg?.imageUrl || '', hint: oscarImg?.imageHint || '' }
   }
+];
+
+export const BRAND_PARTNERS: BrandPartner[] = [
+  { name: 'Capital FM', logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588378/capital-fm-kenya-seeklogo_sdttin.png', websiteUrl: '#' },
+  { name: 'Red Bull', logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/Red_Bull_idhciyiwM8_0_avklx4.png', websiteUrl: '#' },
+  { name: 'East African Breweries Limited', logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/East_African_Breweries_EABL_2022_Logo_m2kbx9.png', websiteUrl: '#' },
 ];
 
 export const PRESS_ASSETS = {

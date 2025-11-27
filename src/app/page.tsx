@@ -8,6 +8,7 @@ import ReleasesSection from '@/components/sections/releases';
 import StreamingSection from '@/components/sections/streaming';
 import EventsSection from '@/components/sections/events';
 import PressSection from '@/components/sections/press';
+import PartnersSection from '@/components/sections/partners';
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
         <ReleasesSection />
         <StreamingSection />
         <EventsSection />
+        <PartnersSection />
         <PressSection />
       </main>
       <Footer />

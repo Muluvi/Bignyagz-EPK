@@ -49,3 +49,9 @@ export interface NotableEvent {
     hint: string;
   };
 }
+
+export interface BrandPartner {
+  name: string;
+  logoUrl: string;
+  websiteUrl: string;
+}
