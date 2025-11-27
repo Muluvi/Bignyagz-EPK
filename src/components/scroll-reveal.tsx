@@ -11,9 +11,16 @@ interface ScrollRevealProps {
 
 export function ScrollReveal({ children, className, delay = 0, threshold = 0.1 }: ScrollRevealProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hasMounted) return;
+
     const currentRef = ref.current;
     if (!currentRef) return;
 
@@ -30,16 +37,18 @@ export function ScrollReveal({ children, className, delay = 0, threshold = 0.1 }
     observer.observe(currentRef);
 
     return () => {
-      observer.unobserve(currentRef);
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
     };
-  }, [threshold]);
+  }, [threshold, hasMounted]);
 
   return (
     <div
       ref={ref}
       className={cn(
         'transition-all duration-700 ease-out',
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8',
+        hasMounted && isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8',
         className
       )}
       style={{ transitionDelay: `${delay}ms` }}
