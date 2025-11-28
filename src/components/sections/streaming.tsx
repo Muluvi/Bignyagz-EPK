@@ -6,7 +6,7 @@ import { STREAMING_STATS } from '@/lib/streaming';
 import { SOCIAL_MEDIA_LINKS, MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { AnimatedCounter } from '../ui/animated-counter';
-import { AudienceChart } from '../ui/audience-chart';
+import { AudienceList } from '../ui/audience-list';
 import { SpotifyIcon, AppleMusicIcon, SoundcloudIcon } from '@/components/icons';
 import { Youtube } from 'lucide-react';
 import { SocialLink } from '@/lib/types';
@@ -101,13 +101,11 @@ export default function StreamingSection() {
             <div className="lg:col-span-1">
                  <ScrollReveal style={{ animationDelay: '300ms' }}>
                     <h3 className="text-2xl md:text-3xl font-headline font-semibold text-white mb-6">Global Audience</h3>
-                    <div className="glass-card p-2 md:p-4 rounded-lg">
+                    <div className="glass-card p-4 md:p-6 rounded-lg">
                         <p className="text-center text-muted-foreground mb-4 text-xs md:text-sm px-4">
                             Audience concentration by country, based on streaming and social media data.
                         </p>
-                        <div className="h-[300px] md:h-[350px]">
-                            <AudienceChart />
-                        </div>
+                        <AudienceList />
                     </div>
                 </ScrollReveal>
             </div>

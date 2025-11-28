@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useRef } from 'react';
@@ -7,21 +8,24 @@ interface AnimatedCounterProps {
   to: number;
   duration?: number;
   delay?: number;
+  format?: 'default' | 'short';
 }
 
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
-const formatNumber = (num: number): string => {
-    if (num >= 1e6) {
-      return (num / 1e6).toFixed(1) + 'M';
+const formatNumber = (num: number, format: 'default' | 'short'): string => {
+    if (format === 'short') {
+        if (num >= 1e6) {
+          return (num / 1e6).toFixed(1) + 'M';
+        }
+        if (num >= 1e3) {
+          return (num / 1e3).toFixed(1) + 'K';
+        }
     }
-    if (num >= 1e3) {
-      return (num / 1e3).toFixed(1) + 'K';
-    }
-    return num.toLocaleString();
+    return Math.round(num).toLocaleString();
 };
 
-export function AnimatedCounter({ from, to, duration = 1500, delay = 0 }: AnimatedCounterProps) {
+export function AnimatedCounter({ from, to, duration = 1500, delay = 0, format = 'short' }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -46,12 +50,12 @@ export function AnimatedCounter({ from, to, duration = 1500, delay = 0 }: Animat
             const easedProgress = easeOutCubic(relativeProgress);
             const currentValue = from + (to - from) * easedProgress;
 
-            node.textContent = formatNumber(currentValue);
+            node.textContent = formatNumber(currentValue, format);
 
             if (elapsed < duration) {
               requestAnimationFrame(animate);
             } else {
-              node.textContent = formatNumber(to);
+              node.textContent = formatNumber(to, format);
             }
           };
 
@@ -65,7 +69,7 @@ export function AnimatedCounter({ from, to, duration = 1500, delay = 0 }: Animat
     observer.observe(node);
 
     return () => observer.disconnect();
-  }, [from, to, duration, delay]);
+  }, [from, to, duration, delay, format]);
 
-  return <span ref={ref}>{formatNumber(from)}</span>;
+  return <span ref={ref}>{formatNumber(from, format)}</span>;
 }
