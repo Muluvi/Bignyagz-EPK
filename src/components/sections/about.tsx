@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
+import { Ticket } from 'lucide-react';
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
 
@@ -37,10 +38,12 @@ function PerformanceMarquee() {
       <div className="flex w-max animate-marquee">
         {marqueeItems.map((item, index) => (
           <div key={index} className="mx-8 flex-shrink-0 h-12 flex items-center justify-center">
-               <p className="text-sm font-semibold text-foreground/80 whitespace-nowrap">
-                {item.title}
-                <span className="text-primary mx-4">&bull;</span>
-               </p>
+               <div className="flex items-center gap-3">
+                <Ticket className="w-5 h-5 text-primary/80" />
+                <p className="text-sm font-semibold text-foreground/80 whitespace-nowrap">
+                  {item.title}
+                </p>
+               </div>
           </div>
         ))}
       </div>
@@ -67,7 +70,12 @@ export default function AboutSection() {
         </ScrollReveal>
       </div>
 
-      <PerformanceMarquee />
+      <div className="space-y-8">
+        <ScrollReveal>
+            <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">PERFORMANCE HIGHLIGHTS</h3>
+        </ScrollReveal>
+        <PerformanceMarquee />
+      </div>
 
     </section>
   );
