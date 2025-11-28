@@ -41,10 +41,9 @@ function SocialIcon({ link }: { link: (typeof SOCIAL_LINKS)[0] }) {
       target="_blank"
       rel="noopener noreferrer"
       className="group relative"
-      style={{ '--glow-color': link.color } as React.CSSProperties}
     >
       <div
-        className="absolute -inset-2 rounded-full bg-[var(--glow-color)] opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-50"
+        className="absolute -inset-2 rounded-full bg-primary opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-50"
         aria-hidden="true"
       />
       <div className="relative transform rounded-full bg-secondary/80 p-5 text-foreground backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-110">
@@ -71,7 +70,8 @@ export default function StreamingSection() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div className='lg:col-span-2'>
                 <ScrollReveal>
-                    <h3 className="text-3xl font-headline font-semibold text-white mb-6">Key Metrics</h3>
+                    <h3 className="text-3xl font-headline font-semibold text-white mb-2">Key Metrics</h3>
+                    <p className="text-muted-foreground mb-6 text-sm">A snapshot of Big Nyagz's reach across major platforms.</p>
                 </ScrollReveal>
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {STREAMING_STATS.map((stat, index) => (
@@ -88,7 +88,7 @@ export default function StreamingSection() {
                     <h3 className="text-3xl font-headline font-semibold text-white mb-6">Socials</h3>
                     <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8 glass-card p-8 rounded-lg">
                         {SOCIAL_LINKS.map((link) => (
-                        <SocialIcon key={link.name} link={link} />
+                          <SocialIcon key={link.name} link={link} />
                         ))}
                     </div>
                 </ScrollReveal>

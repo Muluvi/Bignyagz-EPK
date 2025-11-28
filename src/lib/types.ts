@@ -5,5 +5,4 @@ export interface SocialLink {
   name: string;
   url: string;
   Icon: LucideIcon | React.ComponentType<{ className?: string }>;
-  color?: string;
 }

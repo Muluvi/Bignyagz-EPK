@@ -1,27 +1,28 @@
 
-import { Instagram, Youtube, Facebook, Linkedin, LucideProps } from 'lucide-react';
+import { Instagram, Youtube, Facebook, Linkedin } from 'lucide-react';
 import { SoundcloudIcon, SpotifyIcon, TikTokIcon, XIcon, AppleMusicIcon } from '@/components/icons';
 import type { SocialLink } from './types';
 import { MixcloudIcon } from '@/components/icons';
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { name: 'Instagram', url: '#', Icon: Instagram, color: '#E4405F' },
-  { name: 'TikTok', url: 'https://tr.ee/3LcSJQ3MNr', Icon: TikTokIcon, color: '#00F2EA' },
-  { name: 'X', url: 'https://tr.ee/yv2d1b4B7c', Icon: XIcon, color: '#FFFFFF' },
-  { name: 'SoundCloud', url: 'https://tr.ee/QeRqbWqT0a', Icon: SoundcloudIcon, color: '#FF5500' },
-  { name: 'Spotify', url: 'https://tr.ee/BOTGt4CXqO', Icon: SpotifyIcon, color: '#1DB954' },
-  { name: 'AppleMusic', url: 'https://tr.ee/9EdFMRCk0Q', Icon: AppleMusicIcon, color: '#FA586A' },
-  { name: 'YouTube', url: '#', Icon: Youtube, color: '#FF0000' },
-  { name: 'Facebook', url: '#', Icon: Facebook, color: '#1877F2' },
-  { name: 'LinkedIn', url: 'https://tr.ee/tMPK55nZvL', Icon: Linkedin, color: '#0A66C2' },
-  { name: 'Mixcloud', url: 'https://tr.ee/kjZsePxdGc', Icon: MixcloudIcon, color: '#52AAD8' },
+  { name: 'Instagram', url: 'https://www.instagram.com/bignyagz/', Icon: Instagram },
+  { name: 'TikTok', url: 'https://tr.ee/3LcSJQ3MNr', Icon: TikTokIcon },
+  { name: 'X', url: 'https://tr.ee/yv2d1b4B7c', Icon: XIcon },
+  { name: 'SoundCloud', url: 'https://tr.ee/QeRqbWqT0a', Icon: SoundcloudIcon },
+  { name: 'Spotify', url: 'https://tr.ee/BOTGt4CXqO', Icon: SpotifyIcon },
+  { name: 'AppleMusic', url: 'https://tr.ee/9EdFMRCk0Q', Icon: AppleMusicIcon },
+  { name: 'YouTube', url: 'https://www.youtube.com/@BigNyagz', Icon: Youtube },
+  { name: 'Facebook', url: 'https://web.facebook.com/bignyagz', Icon: Facebook },
+  { name: 'LinkedIn', url: 'https://tr.ee/tMPK55nZvL', Icon: Linkedin },
+  { name: 'Mixcloud', url: 'https://tr.ee/kjZsePxdGc', Icon: MixcloudIcon },
 ];
 
 export const NAV_LINKS = [
   { id: 'home', name: 'Home' },
   { id: 'biography', name: 'Biography' },
-  { id: 'live-moments', name: 'Live' },
+  { id: 'figures', name: 'Figures' },
   { id: 'releases', name: 'Music' },
+  { id: 'affiliations', name: 'Affiliations' },
   { id: 'events', name: 'Events' },
-  { id: 'streaming', name: 'Streaming' },
+  { id: 'contact', name: 'Contact' },
 ];
