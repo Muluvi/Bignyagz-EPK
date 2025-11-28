@@ -66,22 +66,18 @@ function PlaylistCard({ playlist }: { playlist: (typeof FEATURED_PLAYLISTS)[0] }
 function PlaylistMarquee() {
   const marqueePlaylists = [...FEATURED_PLAYLISTS, ...FEATURED_PLAYLISTS, ...FEATURED_PLAYLISTS];
   return (
-    <div className="relative w-full overflow-hidden">
-      <div className="flex animate-marquee group-hover:pause-animation">
-        {marqueePlaylists.map((playlist, index) => (
-          <div key={`marquee-1-${index}`} className="mx-4">
-            <PlaylistCard playlist={playlist} />
-          </div>
-        ))}
+    <div className="relative w-full overflow-hidden group/marquee">
+      <div className="group-hover/marquee:[animation-play-state:paused]">
+        <div className="flex animate-marquee">
+            {marqueePlaylists.map((playlist, index) => (
+            <div key={`marquee-1-${index}`} className="mx-4">
+                <PlaylistCard playlist={playlist} />
+            </div>
+            ))}
+        </div>
       </div>
-      <div className="absolute top-0 flex animate-marquee-reverse group-hover:pause-animation">
-        {marqueePlaylists.map((playlist, index) => (
-          <div key={`marquee-2-${index}`} className="mx-4">
-            <PlaylistCard playlist={playlist} />
-          </div>
-        ))}
-      </div>
-       <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background" />
+       <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-background to-transparent" />
+       <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-background to-transparent" />
     </div>
   );
 }
