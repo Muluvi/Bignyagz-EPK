@@ -123,7 +123,7 @@ export function ContactForm() {
             disabled={status !== 'idle'}
         >
           {status === 'submitting' && <Loader2 className="mr-2 h-5 w-5 animate-spin-fast" />}
-          {status === 'success' && <Check className="mr-2 h-5 w-5" />}
+          {status === 'success' && <Check className="mr-2 h-5 w-5 animate-checkmark" />}
           {status === 'idle' && <Send className="mr-2 h-5 w-5" />}
           {status === 'submitting' ? "Sending..." : status === 'success' ? "Sent!" : "Send Inquiry"}
         </Button>

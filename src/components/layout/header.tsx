@@ -170,7 +170,6 @@ export default function Header() {
                     <Menu className="h-8 w-8" />
                 </Button>
             </div>
-            {/* Desktop Nav can go here if needed in future */}
           </div>
         </div>
         {isScrolled && <ScrollProgressBar />}
