@@ -16,8 +16,8 @@ export default function Home() {
         <HeroSection />
         <AboutSection />
         <ConnectSection />
-        <MusicSection />
         <ImpactSection />
+        <MusicSection />
         <EventsContactSection />
       </main>
       <Footer />
