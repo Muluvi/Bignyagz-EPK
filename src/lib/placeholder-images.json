@@ -29,6 +29,30 @@
       "description": "Editorial portrait of Big Nyagz with dramatic lighting.",
       "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764277005/DSC01131_xpem6c.jpg",
       "imageHint": "editorial portrait"
+    },
+    {
+      "id": "bio-gallery-1",
+      "description": "DJ at the decks, from behind",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764276842/IG-6203_ckkrcs.jpg",
+      "imageHint": "DJ decks"
+    },
+    {
+      "id": "bio-gallery-2",
+      "description": "Big Nyagz performing live at a festival",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764277009/DSC_5592-Enhanced-NR_nh4klv.jpg",
+      "imageHint": "DJ performing"
+    },
+    {
+      "id": "bio-gallery-3",
+      "description": "Close up shot of DJ mixer",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764276841/IG-6193_cd1zih.jpg",
+      "imageHint": "DJ mixer"
+    },
+    {
+      "id": "bio-gallery-4",
+      "description": "Candid shot of Big Nyagz",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764276834/IMG_0880_ghkrlk.jpg",
+      "imageHint": "artist candid"
     }
   ]
 }
