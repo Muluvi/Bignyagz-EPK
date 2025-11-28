@@ -8,6 +8,7 @@ import BiographySection from '@/components/sections/biography';
 import Footer from '@/components/layout/footer';
 import AffiliationsSection from '@/components/sections/affiliations';
 import ConnectSection from '@/components/sections/connect';
+import ProfileSection from '@/components/sections/profile';
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <HeroSection />
         <BiographySection />
         <ConnectSection />
+        <ProfileSection />
         <StreamingSection />
         <ReleasesSection />
         <AffiliationsSection />

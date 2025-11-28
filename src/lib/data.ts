@@ -21,6 +21,7 @@ export const NAV_LINKS = [
   { id: 'home', name: 'Home' },
   { id: 'biography', name: 'Biography' },
   { id: 'connect', name: 'Connect' },
+  { id: 'profile', name: 'Profile'},
   { id: 'figures', name: 'Figures' },
   { id: 'releases', name: 'Music' },
   { id: 'affiliations', name: 'Affiliations' },
