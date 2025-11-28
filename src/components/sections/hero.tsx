@@ -17,11 +17,7 @@ function SwipeUpIndicator() {
 }
 
 export default function HeroSection() {
-    const [textVisible, setTextVisible] = useState(false);
-
     useEffect(() => {
-        const timer = setTimeout(() => setTextVisible(true), 300);
-        
         const handleScroll = () => {
             if (window.scrollY > 10) {
                 if (navigator.vibrate) {
@@ -34,7 +30,6 @@ export default function HeroSection() {
         window.addEventListener('scroll', handleScroll, { passive: true });
 
         return () => {
-            clearTimeout(timer);
             window.removeEventListener('scroll', handleScroll);
         };
     }, []);
@@ -53,10 +48,8 @@ export default function HeroSection() {
 
             <div className="relative z-10 w-full p-4 pb-32">
                 <h1 
-                    className={cn(
-                        "font-headline text-5xl font-bold uppercase text-white tracking-widest text-shadow transition-all duration-1000 ease-out",
-                        textVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-                    )}
+                    className="font-headline text-5xl font-bold uppercase text-white tracking-widest text-shadow animate-slide-up-fade-in"
+                    style={{ animationDelay: '500ms' }}
                 >
                     BIG NYAGZ
                 </h1>
