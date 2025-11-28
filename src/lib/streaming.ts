@@ -11,7 +11,7 @@ export const STREAMING_STATS = [
     label: 'Total Streams',
   },
   {
-    iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Apple_Music_icon.svg/1024px-Apple_Music_icon.svg.png',
+    iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Icon_13_ci6kxs.jpg',
     value: '29',
     label: 'Playlist Features',
   },
