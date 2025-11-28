@@ -17,7 +17,7 @@ export default function HeroCarousel() {
         className="w-full h-full"
         plugins={[
           Autoplay({
-            delay: 800,
+            delay: 5000,
             stopOnInteraction: false,
           }),
         ]}
@@ -28,7 +28,7 @@ export default function HeroCarousel() {
         <CarouselContent className="h-full">
           {ASSETS.images.hero.map((image, index) => (
             <CarouselItem key={index} className="h-full">
-              <div className="relative w-full h-full overflow-hidden">
+              <div className={cn("relative w-full h-full overflow-hidden", index === 0 && 'ken-burns-animation')}>
                 <Image
                   src={image.url}
                   alt={image.alt}

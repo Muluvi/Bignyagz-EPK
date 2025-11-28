@@ -5,90 +5,117 @@ import { placeholderImages } from '@/lib/placeholder-images';
 import { Blockquote } from '@/components/ui/blockquote';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { cn } from '@/lib/utils';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+
+function Keyword({ children, tooltipText, tooltipImage }: { children: React.ReactNode, tooltipText?: string, tooltipImage?: string }) {
+    return (
+        <TooltipProvider delayDuration={100}>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <span className="text-accent font-bold cursor-pointer transition-all duration-300 border-b-2 border-accent/50 hover:bg-accent/10 py-1">
+                        {children}
+                    </span>
+                </TooltipTrigger>
+                <TooltipContent className="max-w-xs text-center p-0 overflow-hidden">
+                    {tooltipImage && (
+                         <div className="relative h-32 w-full">
+                            <Image src={tooltipImage} alt={tooltipText || ''} layout="fill" objectFit="cover" />
+                        </div>
+                    )}
+                    {tooltipText && <p className="p-3">{tooltipText}</p>}
+                </TooltipContent>
+            </Tooltip>
+        </TooltipProvider>
+    );
+}
+
 
 export default function BiographySection() {
   const bioPortrait = placeholderImages.find(img => img.id === 'biography-portrait');
-  const galleryImages = placeholderImages.filter(img => img.id.startsWith('bio-gallery-'));
+  const masshouseLogo = "https://res.cloudinary.com/da5j0zjok/image/upload/v1764281124/14d12c_85615abeb9ab4307ac5ddde2718228c4_mv2_2_rvyylr.png";
+  const nairobiSkyline = "https://res.cloudinary.com/da5j0zjok/image/upload/v1764276930/IG-6112_sc3wmx.jpg";
+
+  const backgroundHero = placeholderImages.find(img => img.id === 'event-hero');
+
 
   return (
     <section 
       id="biography" 
-      className="relative bg-background text-foreground overflow-hidden py-24 sm:py-32"
+      className="relative text-foreground overflow-hidden py-24 sm:py-32"
     >
-      <div className="container mx-auto px-4">
+      {backgroundHero && (
+         <div 
+            className="absolute inset-0 parallax-bg ken-burns-animation"
+            style={{ 
+                backgroundImage: `url(${backgroundHero.imageUrl})`,
+            }}
+        />
+      )}
+      <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
+
+
+      <div className="container mx-auto px-4 relative z-10">
         <ScrollReveal>
           <h2 className="section-header-underline text-4xl md:text-5xl font-headline text-center font-bold text-white mb-20">
-            Biography
+            The Architect of Sound
           </h2>
         </ScrollReveal>
         
-        <div className="grid lg:grid-cols-5 gap-12 items-start">
-            {/* Main Content */}
-            <div className="lg:col-span-3">
+        <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-start">
+            <div className="space-y-8">
                 <ScrollReveal>
-                    <div className="space-y-6 text-lg text-foreground/80 max-w-prose" style={{ lineHeight: 1.9, letterSpacing: '0.02em' }}>
-                        <p>
-                          From the heart of Nairobi's vibrant music scene, Big Nyagz is pioneering a unique Afro-Electronic House sound that bridges continents. With a fast-growing digital footprint, he commands a loyal following, backed by significant streaming numbers and prominent playlist placements.
-                        </p>
-                        <p>
-                          As a producer, his signature style is a complex blend of deep, soulful house and the raw energy of African percussion. As a DJ, his sets are legendary—a pilgrimage into sound that commands dance floors from intimate gatherings to festival main stages. Recent releases like "Kanaje," featuring Kelvin K, showcase his evolving and captivating sonic direction.
-                        </p>
+                    <div className="p-8 rounded-lg glass-card">
+                        <h3 className="text-3xl font-headline text-white mb-4">Pioneering a Movement</h3>
+                        <div className="space-y-6 text-lg text-foreground/80" style={{ lineHeight: 1.9, letterSpacing: '0.02em' }}>
+                            <p>
+                              From the heart of <Keyword tooltipText="Nairobi, Kenya - A hub of cultural and musical innovation." tooltipImage={nairobiSkyline}>Nairobi's</Keyword> vibrant music scene, Big Nyagz is pioneering a unique <Keyword tooltipText="A fusion of deep house, techno, and traditional African rhythms.">Afro-Electronic House</Keyword> sound that bridges continents. With a fast-growing digital footprint, he commands a loyal following, backed by significant streaming numbers and prominent playlist placements.
+                            </p>
+                            <p>
+                              As a producer, his signature style is a complex blend of deep, soulful house and the raw energy of African percussion. As a DJ, his sets are legendary—a pilgrimage into sound that commands dance floors from intimate gatherings to festival main stages.
+                            </p>
+                        </div>
                     </div>
                 </ScrollReveal>
                 
                 <ScrollReveal>
-                    <Blockquote className="my-12">
+                    <Blockquote className="my-12 glass-card p-8 rounded-lg border-l-4 border-accent">
                         <p className="text-2xl md:text-3xl font-headline italic text-primary">
                             "Euphoric peaks and intense rhythms woven into a captivating sonic tapestry."
                         </p>
                     </Blockquote>
                 </ScrollReveal>
-              
-                <ScrollReveal>
-                    <div className="space-y-6 text-lg text-foreground/80 max-w-prose" style={{ lineHeight: 1.9, letterSpacing: '0.02em' }}>
-                        <h3 className="text-2xl font-headline text-white mb-4">Curator and Visionary</h3>
-                        <p>
-                            Beyond his personal artistry, Big Nyagz is a central figure in East Africa's electronic music community. As the Head of Events for the influential Masshouse collective, he has been instrumental in curating experiences that have put Nairobi on the global dance map, bringing international icons like Themba and Oscar Mbo to the city while championing local talent.
-                        </p>
-                    </div>
-              </ScrollReveal>
             </div>
 
-            {/* Visuals Column */}
-            <div className="lg:col-span-2 space-y-8 lg:sticky lg:top-24">
+            <div className="space-y-8 lg:mt-24">
                 {bioPortrait && (
                     <ScrollReveal>
-                        <div className="relative aspect-[4/5] w-full rounded-lg overflow-hidden artwork-breathing-glow">
+                        <div className="relative aspect-square w-full rounded-lg overflow-hidden artwork-breathing-glow">
                             <Image 
                                 src={bioPortrait.imageUrl} 
                                 alt={bioPortrait.description}
                                 fill
                                 className="object-cover"
-                                sizes="(max-width: 1024px) 100vw, 40vw"
+                                sizes="(max-width: 1024px) 100vw, 50vw"
                             />
                         </div>
                     </ScrollReveal>
                 )}
-
+                
                 <ScrollReveal>
-                    <div className="grid grid-cols-2 gap-4">
-                        {galleryImages.map((image, index) => (
-                            <div 
-                                key={image.id}
-                                className="relative aspect-square w-full rounded-lg overflow-hidden group"
-                            >
-                                <Image 
-                                    src={image.imageUrl} 
-                                    alt={image.description}
-                                    fill
-                                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                    sizes="(max-width: 768px) 50vw, 20vw"
-                                />
-                                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
-                            </div>
-                        ))}
+                    <div className="p-8 rounded-lg glass-card">
+                        <h3 className="text-3xl font-headline text-white mb-4">Curator and Visionary</h3>
+                        <div className="space-y-6 text-lg text-foreground/80" style={{ lineHeight: 1.9, letterSpacing: '0.02em' }}>
+                            <p>
+                                Beyond his personal artistry, Big Nyagz is a central figure in East Africa's electronic music community. As the Head of Events for the influential <Keyword tooltipText="A Nairobi-based collective dedicated to pushing electronic music culture." tooltipImage={masshouseLogo}>Masshouse</Keyword> collective, he has been instrumental in curating experiences that have put Nairobi on the global dance map.
+                            </p>
+                        </div>
                     </div>
-                </ScrollReveal>
+              </ScrollReveal>
             </div>
         </div>
       </div>
