@@ -1,22 +1,8 @@
 
 import type {Metadata} from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
-
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-space-grotesk',
-});
-
 
 export const metadata: Metadata = {
   title: 'Nyagz EPK | The Architect of Sound',
@@ -25,8 +11,10 @@ export const metadata: Metadata = {
     width: 'device-width',
     initialScale: 1,
     maximumScale: 1,
+    userScalable: false,
+    viewportFit: 'cover'
   },
-  themeColor: '#111111',
+  themeColor: '#000000',
 };
 
 export default function RootLayout({
@@ -35,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("dark", inter.variable, spaceGrotesk.variable)}>
+    <html lang="en" className="dark">
       <body className="font-body antialiased bg-background text-foreground">
         {children}
         <Toaster />

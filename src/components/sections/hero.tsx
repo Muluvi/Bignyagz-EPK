@@ -20,20 +20,26 @@ function SwipeUpIndicator() {
 export default function HeroSection() {
     const heroImage = ASSETS.images.hero[0];
     const logoImage = 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764281124/14d12c_85615abeb9ab4307ac5ddde2718228c4_mv2_2_rvyylr.png';
+    const [logoVisible, setLogoVisible] = useState(false);
 
     useEffect(() => {
+        const timer = setTimeout(() => setLogoVisible(true), 300);
+        
         const handleScroll = () => {
             if (window.scrollY > 10) {
                 if (navigator.vibrate) {
                     navigator.vibrate(50);
                 }
-                // We only want to vibrate once at the beginning of the scroll.
                 window.removeEventListener('scroll', handleScroll);
             }
         };
 
         window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
+
+        return () => {
+            clearTimeout(timer);
+            window.removeEventListener('scroll', handleScroll);
+        };
     }, []);
 
     return (
@@ -60,7 +66,10 @@ export default function HeroSection() {
 
             <div className="relative z-10 flex flex-col items-center justify-center h-full w-full p-4">
                 <div 
-                    className="animate-slide-up-fade-in"
+                    className={cn(
+                        "transition-all duration-1000 ease-out",
+                        logoVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                    )}
                 >
                     <div className="relative w-48 h-24 mb-4">
                         <Image
@@ -71,10 +80,10 @@ export default function HeroSection() {
                             priority
                         />
                     </div>
-                    <h1 className="font-headline text-2xl font-bold uppercase text-white" style={{ letterSpacing: '0.1em', textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
+                    <h1 className="font-headline text-2xl font-bold uppercase text-white tracking-wider text-shadow">
                         The Architect of Sound
                     </h1>
-                    <p className="mt-2 text-sm text-white/80 uppercase font-light" style={{ letterSpacing: '0.15em', textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+                    <p className="mt-2 text-sm text-white/80 uppercase font-light tracking-widest text-shadow">
                         Afro-Electronic House • Nairobi
                     </p>
                 </div>
