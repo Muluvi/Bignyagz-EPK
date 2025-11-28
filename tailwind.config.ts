@@ -81,8 +81,8 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        marquee: 'marquee 10s linear infinite',
-        'marquee-reverse': 'marquee-reverse 10s linear infinite',
+        marquee: 'marquee 5s linear infinite',
+        'marquee-reverse': 'marquee-reverse 5s linear infinite',
       },
     },
   },
