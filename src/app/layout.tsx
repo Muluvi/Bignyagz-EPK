@@ -1,7 +1,20 @@
 
 import type {Metadata} from 'next';
+import { Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
+import { cn } from '@/lib/utils';
+
+const fontInter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+});
+
+const fontSpaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  weight: ['300', '400', '500', '600', '700'],
+});
 
 export const metadata: Metadata = {
   title: 'Nyagz EPK | The Architect of Sound',
@@ -23,7 +36,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="antialiased bg-background text-foreground">
+      <body className={cn(
+          "antialiased bg-background text-foreground",
+          fontInter.variable,
+          fontSpaceGrotesk.variable,
+        )}>
         {children}
         <Toaster />
       </body>
