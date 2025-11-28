@@ -2,10 +2,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
-import { ASSETS } from '@/lib/assets';
 import { ChevronUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import HeroCarousel from '@/components/ui/hero-carousel';
 
 function SwipeUpIndicator() {
     return (
@@ -18,7 +17,6 @@ function SwipeUpIndicator() {
 }
 
 export default function HeroSection() {
-    const heroImage = ASSETS.images.hero[0];
     const [textVisible, setTextVisible] = useState(false);
 
     useEffect(() => {
@@ -48,17 +46,7 @@ export default function HeroSection() {
             aria-label="Hero Section"
         >
             <div className="absolute inset-0 w-full h-full parallax-bg">
-                <div className="relative w-full h-full animate-blur-in">
-                    <Image
-                        src={heroImage.url}
-                        alt={heroImage.alt}
-                        fill
-                        className="object-cover"
-                        style={{ objectPosition: 'center 30%'}}
-                        priority
-                        sizes="100vw"
-                    />
-                </div>
+                <HeroCarousel />
             </div>
             
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
