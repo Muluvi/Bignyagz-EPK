@@ -1,3 +1,4 @@
+
 import type { FC, SVGProps } from 'react';
 
 export type LogoData = {
@@ -23,13 +24,49 @@ export const LOGO_DATA: LogoData[] = [
     Icon: (props) => <PlaceholderLogo {...props} text="Masshouse" />,
     imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764281124/14d12c_85615abeb9ab4307ac5ddde2718228c4_mv2_2_rvyylr.png'
   },
-  { name: 'Kaleidoscope', Icon: (props) => <PlaceholderLogo {...props} text="Kaleidoscope" /> },
-  { name: 'Beneath the Baobabs', Icon: (props) => <PlaceholderLogo {...props} text="Baobabs" /> },
-  { name: 'Seven Islands', Icon: (props) => <PlaceholderLogo {...props} text="Seven Islands" /> },
-  { name: 'Gondwana KE', Icon: (props) => <PlaceholderLogo {...props} text="Gondwana KE" /> },
-  { name: 'ADUMA', Icon: (props) => <PlaceholderLogo {...props} text="ADUMA" /> },
-  { name: 'Mixmag', Icon: (props) => <PlaceholderLogo {...props} text="Mixmag" /> },
-  { name: 'Capital FM', Icon: (props) => <PlaceholderLogo {...props} text="Capital FM" /> },
-  { name: 'Red Bull', Icon: (props) => <PlaceholderLogo {...props} text="Red Bull" /> },
-  { name: 'EABL', Icon: (props) => <PlaceholderLogo {...props} text="EABL" /> },
+  { 
+    name: 'Capital FM', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Capital FM" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588378/capital-fm-kenya-seeklogo_sdttin.png'
+  },
+  { 
+    name: 'Red Bull', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Red Bull" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/Red_Bull_idhciyiwM8_0_avklx4.png'
+  },
+  { 
+    name: 'EABL', 
+    Icon: (props) => <PlaceholderLogo {...props} text="EABL" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/East_African_Breweries_EABL_2022_Logo_m2kbx9.png'
+  },
+  { 
+    name: 'NTV', 
+    Icon: (props) => <PlaceholderLogo {...props} text="NTV" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588323/NTV_Kenya_idIsitgckX_1_n5sful.png'
+  },
+  { 
+    name: 'Homeboyz Radio', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Homeboyz" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588323/img_2_1763587997117_dnvptc.jpg'
+  },
+  { 
+    name: 'Trace FM', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Trace FM" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588322/Trace_FM_yln6l1.png'
+  },
+  { 
+    name: 'Trace TV', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Trace TV" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/Trace_Urban_logo_2010.svg_hszyin.png'
+  },
+  { 
+    name: 'Coca-Cola', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Coca-Cola" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/Coca-Cola_Logo_1_mgnpjp.png'
+  },
+  { 
+    name: 'Pernod Ricard', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Pernod Ricard" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587401/pernod-ricard-logo-png_seeklogo-107736_mzbpsp.png'
+  },
 ];

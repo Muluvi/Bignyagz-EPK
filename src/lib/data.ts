@@ -1,23 +1,20 @@
 
-import { Instagram, Youtube, Facebook, Linkedin } from 'lucide-react';
-import { SoundcloudIcon, SpotifyIcon, TikTokIcon, XIcon, AppleMusicIcon } from '@/components/icons';
 import type { SocialLink } from './types';
-import { MixcloudIcon } from '@/components/icons';
 
 export const SOCIAL_MEDIA_LINKS: SocialLink[] = [
-  { name: 'Instagram', url: 'https://www.instagram.com/bignyagz/', Icon: Instagram },
-  { name: 'TikTok', url: 'https://tr.ee/3LcSJQ3MNr', Icon: TikTokIcon },
-  { name: 'X', url: 'https://tr.ee/yv2d1b4B7c', Icon: XIcon },
-  { name: 'YouTube', url: 'https://www.youtube.com/@BigNyagz', Icon: Youtube },
-  { name: 'Facebook', url: 'https://web.facebook.com/bignyagz', Icon: Facebook },
-  { name: 'LinkedIn', url: 'https://tr.ee/tMPK55nZvL', Icon: Linkedin },
+  { name: 'Instagram', url: 'https://www.instagram.com/bignyagz/', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590396/Instagram_Symbol_Alternative_16_bgnyld.png' },
+  { name: 'TikTok', url: 'https://tr.ee/3LcSJQ3MNr', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657294/TikTok-logo-CMYK-Tag_ddny1w.png' },
+  { name: 'X', url: 'https://tr.ee/yv2d1b4B7c', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@BigNyagz', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590521/YouTube_Logo_7_thummi.png' },
+  { name: 'Facebook', url: 'https://web.facebook.com/bignyagz', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590460/Facebook_Symbol_0_ifpgy9.png' },
+  { name: 'LinkedIn', url: 'https://tr.ee/tMPK55nZvL', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590055/Linktree_idsevu_-un_5_fy1iwa.png' }, // Using Linktree for LinkedIn as no direct logo was provided
 ];
 
 export const MUSIC_PLATFORM_LINKS: SocialLink[] = [
-  { name: 'SoundCloud', url: 'https://tr.ee/QeRqbWqT0a', Icon: SoundcloudIcon },
-  { name: 'Spotify', url: 'https://tr.ee/BOTGt4CXqO', Icon: SpotifyIcon },
-  { name: 'AppleMusic', url: 'https://tr.ee/9EdFMRCk0Q', Icon: AppleMusicIcon },
-  { name: 'Mixcloud', url: 'https://tr.ee/kjZsePxdGc', Icon: MixcloudIcon },
+  { name: 'SoundCloud', url: 'https://tr.ee/QeRqbWqT0a', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657618/6862469207e5d6b29127bc31_791ac3ab0dddebdbe93c67a87e9cdd28_cloudmark-white-transparent_fs4zcw.png' },
+  { name: 'Spotify', url: 'https://tr.ee/BOTGt4CXqO', iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Spotify_logo_without_text.svg/2048px-Spotify_logo_without_text.svg.png' },
+  { name: 'AppleMusic', url: 'https://tr.ee/9EdFMRCk0Q', iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Apple_Music_icon.svg/1024px-Apple_Music_icon.svg.png' },
+  { name: 'Mixcloud', url: 'https://tr.ee/kjZsePxdGc', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590483/Mixcloud_id4qW2-I7h_0_qokvrp.png' },
 ];
 
 export const NAV_LINKS = [

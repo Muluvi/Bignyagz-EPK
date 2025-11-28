@@ -3,29 +3,33 @@
 
 import Image from 'next/image';
 import { STREAMING_STATS } from '@/lib/streaming';
-import { SOCIAL_MEDIA_LINKS, MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { AnimatedCounter } from '../ui/animated-counter';
 import { AudienceList } from '../ui/audience-list';
 import { SpotifyIcon, AppleMusicIcon, SoundcloudIcon } from '@/components/icons';
 import { Youtube } from 'lucide-react';
-import { SocialLink } from '@/lib/types';
+import type { SocialLink } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { MUSIC_PLATFORM_LINKS } from '@/lib/data';
 
 function StatCard({
   stat,
 }: {
   stat: (typeof STREAMING_STATS)[0];
 }) {
-  const { Icon, value, label } = stat;
+  const { iconUrl, value, label } = stat;
   const numericValue = parseFloat(value.replace('K', 'e3').replace('M', 'e6'));
 
   return (
     <div
       className="relative w-full overflow-hidden rounded-lg p-4 md:p-6 glass-card"
     >
-      <Icon
-        className="absolute -top-2 -left-2 h-20 w-20 text-primary/10"
+      <Image
+        src={iconUrl}
+        alt={`${label} logo`}
+        width={80}
+        height={80}
+        className="absolute -top-2 -left-2 h-20 w-20 text-primary/10 opacity-10"
       />
       <div className="relative z-10 flex h-full flex-col justify-end">
         <span
@@ -39,28 +43,14 @@ function StatCard({
   );
 }
 
-function SocialIcon({ link }: { link: SocialLink }) {
-  return (
-    <a
-      href={link.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group relative"
-    >
-      <div
-        className="absolute -inset-2 rounded-full bg-primary opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-50"
-        aria-hidden="true"
-      />
-      <div className="relative transform rounded-full bg-secondary/80 p-4 md:p-5 text-foreground backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-110">
-        <link.Icon className="h-6 w-6 md:h-8 md:w-8" />
-      </div>
-    </a>
-  );
-}
-
-
 export default function StreamingSection() {
-  const allSocials = [...SOCIAL_MEDIA_LINKS, ...MUSIC_PLATFORM_LINKS];
+  const platformLogos = [
+    { name: 'Spotify', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Spotify_logo_without_text.svg/2048px-Spotify_logo_without_text.svg.png'},
+    { name: 'Apple Music', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Apple_Music_icon.svg/1024px-Apple_Music_icon.svg.png'},
+    { name: 'SoundCloud', url: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657618/6862469207e5d6b29127bc31_791ac3ab0dddebdbe93c67a87e9cdd28_cloudmark-white-transparent_fs4zcw.png'},
+    { name: 'YouTube', url: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590521/YouTube_Logo_7_thummi.png'},
+  ];
+
   return (
     <section 
       id="figures" 
@@ -80,10 +70,9 @@ export default function StreamingSection() {
                     <div className="text-muted-foreground mb-6 text-sm flex items-center gap-2 flex-wrap">
                       <span>A snapshot of Big Nyagz's reach across platforms like</span>
                       <div className="flex items-center gap-2">
-                        <SpotifyIcon className="h-5 w-5 text-green-500" />
-                        <AppleMusicIcon className="h-5 w-5 text-red-500" />
-                        <SoundcloudIcon className="h-5 w-5 text-orange-500" />
-                        <Youtube className="h-5 w-5 text-red-600" />
+                        {platformLogos.map(logo => (
+                          <Image key={logo.name} src={logo.url} alt={`${logo.name} logo`} width={20} height={20} className="h-5 w-5 object-contain" />
+                        ))}
                       </div>
                     </div>
                 </ScrollReveal>

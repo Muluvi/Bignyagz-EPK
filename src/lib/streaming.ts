@@ -1,30 +1,27 @@
-import { Instagram, ListMusic, Youtube } from 'lucide-react';
-import { SoundcloudIcon, SpotifyIcon, AppleMusicIcon } from '@/components/icons';
-
 
 export const STREAMING_STATS = [
   {
-    Icon: Instagram,
+    iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590396/Instagram_Symbol_Alternative_16_bgnyld.png',
     value: '8.8K',
     label: 'Total Followers',
   },
   {
-    Icon: SpotifyIcon,
+    iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Spotify_logo_without_text.svg/2048px-Spotify_logo_without_text.svg.png',
     value: '171K',
     label: 'Total Streams',
   },
   {
-    Icon: AppleMusicIcon,
+    iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Apple_Music_icon.svg/1024px-Apple_Music_icon.svg.png',
     value: '29',
     label: 'Playlist Features',
   },
   {
-    Icon: SoundcloudIcon,
+    iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657618/6862469207e5d6b29127bc31_791ac3ab0dddebdbe93c67a87e9cdd28_cloudmark-white-transparent_fs4zcw.png',
     value: '306K',
     label: 'Radio Spins',
   },
   {
-    Icon: Youtube,
+    iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590521/YouTube_Logo_7_thummi.png',
     value: '4.9M',
     label: 'Video Views',
   },

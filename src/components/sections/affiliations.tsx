@@ -13,7 +13,7 @@ function LogoCard({ logo }: { logo: LogoData }) {
             src={logo.imageUrl}
             alt={`${logo.name} logo`}
             fill
-            className="object-contain transition-transform duration-300 group-hover:scale-110"
+            className="object-contain transition-transform duration-300 group-hover:scale-110 invert-0 dark:invert"
             sizes="180px"
           />
         </div>

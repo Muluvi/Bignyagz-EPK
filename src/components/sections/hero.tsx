@@ -2,6 +2,7 @@ import { SOCIAL_MEDIA_LINKS } from '@/lib/data';
 import HeroCarousel from '@/components/ui/hero-carousel';
 import { ChevronDown } from 'lucide-react';
 import { ScrollReveal } from '../ui/scroll-reveal';
+import Image from 'next/image';
 
 function ScrollIndicator() {
     return (
@@ -50,7 +51,7 @@ export default function HeroSection() {
           </p>
         </ScrollReveal>
         <ScrollReveal className="mt-8 flex space-x-6" style={{animationDelay: '400ms'}}>
-          {SOCIAL_MEDIA_LINKS.map(({ name, url, Icon }) => (
+          {SOCIAL_MEDIA_LINKS.map(({ name, url, iconUrl }) => (
             <a
               key={name}
               href={url}
@@ -59,7 +60,7 @@ export default function HeroSection() {
               aria-label={name}
               className="text-white/80 hover:text-white hover:scale-110 transition-all duration-300"
             >
-              <Icon className="h-6 w-6" />
+              <Image src={iconUrl} alt={`${name} logo`} width={24} height={24} className="h-6 w-6 object-contain" />
             </a>
           ))}
         </ScrollReveal>

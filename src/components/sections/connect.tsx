@@ -5,6 +5,7 @@ import { SOCIAL_MEDIA_LINKS, MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import type { SocialLink } from '@/lib/types';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 const LogoCarousel = ({ links, title, reverse = false }: { links: SocialLink[], title: string, reverse?: boolean }) => {
   const extendedLinks = [...links, ...links, ...links]; // Duplicate for seamless looping
@@ -27,7 +28,7 @@ const LogoCarousel = ({ links, title, reverse = false }: { links: SocialLink[], 
                         className="flex-shrink-0 mx-4"
                     >
                         <div className="group/item relative flex h-24 w-24 md:h-32 md:w-32 items-center justify-center rounded-lg glass-card p-4 transition-all duration-300 ease-in-out hover:scale-110 hover:border-primary/50 border border-transparent">
-                            <link.Icon className="h-12 w-12 md:h-16 md:w-16 text-white/80 transition-colors duration-300 group-hover/item:text-white" />
+                            <Image src={link.iconUrl} alt={`${link.name} logo`} width={80} height={80} className="h-12 w-12 md:h-16 md:w-16 object-contain text-white/80 transition-colors duration-300 group-hover/item:text-white" />
                             <div className="absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 group-hover/item:opacity-100"
                                 style={{
                                     backgroundImage: 'radial-gradient(circle at center, hsl(var(--primary) / 0.15), transparent 70%)',
