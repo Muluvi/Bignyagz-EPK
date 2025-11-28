@@ -3,7 +3,6 @@ import Header from '@/components/layout/header';
 import HeroSection from '@/components/sections/hero';
 import AboutSection from '@/components/sections/about';
 import ConnectSection from '@/components/sections/connect';
-import ImpactSection from '@/components/sections/impact';
 import MusicSection from '@/components/sections/music';
 import EventsContactSection from '@/components/sections/events-contact';
 import Footer from '@/components/layout/footer';
@@ -16,7 +15,6 @@ export default function Home() {
         <HeroSection />
         <AboutSection />
         <ConnectSection />
-        <ImpactSection />
         <MusicSection />
         <EventsContactSection />
       </main>
