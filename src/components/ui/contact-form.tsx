@@ -1,29 +1,23 @@
+
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { Send } from "lucide-react";
+import { Send, Loader2, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-  } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -32,14 +26,16 @@ const formSchema = z.object({
   email: z.string().email({
     message: "Please enter a valid email address.",
   }),
-  inquiryType: z.enum(["festival", "club", "private", "other"]).optional(),
   message: z.string().min(10, {
     message: "Message must be at least 10 characters.",
   }),
 });
 
+type FormStatus = "idle" | "submitting" | "success";
+
 export function ContactForm() {
   const { toast } = useToast();
+  const [status, setStatus] = useState<FormStatus>("idle");
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -51,90 +47,67 @@ export function ContactForm() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    // This is where you would handle form submission, e.g., send an email or API request.
-    // For this demo, we'll just show a success toast.
+    setStatus("submitting");
+
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
     console.log(values);
     
-    // Simulate API delay
-    await new Promise(resolve => setTimeout(resolve, 1000));
-
+    setStatus("success");
     toast({
       title: "Message Sent!",
       description: "Thanks for reaching out. We'll get back to you shortly.",
     });
-    form.reset();
+
+    setTimeout(() => {
+        form.reset();
+        setStatus("idle");
+    }, 2000);
   }
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 glass-card p-8 rounded-lg">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <FormField
-            control={form.control}
-            name="name"
-            render={({ field }) => (
-                <FormItem>
-                <FormLabel>Full Name</FormLabel>
-                <FormControl>
-                    <Input placeholder="Jane Doe" {...field} />
-                </FormControl>
-                <FormMessage />
-                </FormItem>
-            )}
-            />
-            <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-                <FormItem>
-                <FormLabel>Email Address</FormLabel>
-                <FormControl>
-                    <Input placeholder="jane.doe@example.com" {...field} />
-                </FormControl>
-                <FormMessage />
-                </FormItem>
-            )}
-            />
-        </div>
-        
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 glass-card p-6 rounded-lg">
         <FormField
-            control={form.control}
-            name="inquiryType"
-            render={({ field }) => (
-            <FormItem>
-                <FormLabel>Inquiry Type (Optional)</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                    <SelectTrigger>
-                    <SelectValue placeholder="Select the nature of your inquiry" />
-                    </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                    <SelectItem value="festival">Festival Booking</SelectItem>
-                    <SelectItem value="club">Club Night</SelectItem>
-                    <SelectItem value="private">Private Event</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
-                </SelectContent>
-                </Select>
-                <FormMessage />
+          control={form.control}
+          name="name"
+          render={({ field }) => (
+            <FormItem className="form-group">
+              <FormControl>
+                <Input placeholder=" " {...field} className="form-input peer" />
+              </FormControl>
+              <label className="form-label peer-focus:-translate-y-2.5 peer-focus:scale-75 peer-focus:text-primary peer-focus:bg-card peer-focus:px-1 peer-[:not(:placeholder-shown)]:-translate-y-2.5 peer-[:not(:placeholder-shown)]:scale-75 peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:bg-card peer-[:not(:placeholder-shown)]:px-1">Full Name</label>
+              <FormMessage />
             </FormItem>
-            )}
+          )}
         />
-
+        <FormField
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+            <FormItem className="form-group">
+              <FormControl>
+                <Input placeholder=" " {...field} className="form-input peer" />
+              </FormControl>
+              <label className="form-label peer-focus:-translate-y-2.5 peer-focus:scale-75 peer-focus:text-primary peer-focus:bg-card peer-focus:px-1 peer-[:not(:placeholder-shown)]:-translate-y-2.5 peer-[:not(:placeholder-shown)]:scale-75 peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:bg-card peer-[:not(:placeholder-shown)]:px-1">Email Address</label>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <FormField
           control={form.control}
           name="message"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel>Message</FormLabel>
+            <FormItem className="form-group">
               <FormControl>
                 <Textarea
-                  placeholder="Tell us a little bit about your event or inquiry"
-                  className="resize-none"
-                  rows={6}
+                  placeholder=" "
+                  className="form-input peer"
+                  rows={5}
                   {...field}
                 />
               </FormControl>
+              <label className="form-label peer-focus:-translate-y-2.5 peer-focus:scale-75 peer-focus:text-primary peer-focus:bg-card peer-focus:px-1 peer-[:not(:placeholder-shown)]:-translate-y-2.5 peer-[:not(:placeholder-shown)]:scale-75 peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:bg-card peer-[:not(:placeholder-shown)]:px-1">Your Message</label>
               <FormMessage />
             </FormItem>
           )}
@@ -144,16 +117,15 @@ export function ContactForm() {
             size="lg" 
             className={cn(
                 "w-full bg-gradient-to-r from-primary to-accent text-accent-foreground font-bold text-lg",
-                "hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 transform hover:-translate-y-1"
+                "hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 transform hover:-translate-y-1",
+                status === "success" && "bg-green-500/80 hover:bg-green-500"
             )}
-            disabled={form.formState.isSubmitting}
+            disabled={status !== 'idle'}
         >
-          {form.formState.isSubmitting ? "Sending..." : (
-            <>
-                <Send className="mr-2 h-5 w-5" />
-                Send Inquiry
-            </>
-          )}
+          {status === 'submitting' && <Loader2 className="mr-2 h-5 w-5 animate-spin-fast" />}
+          {status === 'success' && <Check className="mr-2 h-5 w-5" />}
+          {status === 'idle' && <Send className="mr-2 h-5 w-5" />}
+          {status === 'submitting' ? "Sending..." : status === 'success' ? "Sent!" : "Send Inquiry"}
         </Button>
       </form>
     </Form>

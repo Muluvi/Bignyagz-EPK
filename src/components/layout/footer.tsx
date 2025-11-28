@@ -2,6 +2,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { SOCIAL_MEDIA_LINKS } from '@/lib/data';
+import Image from 'next/image';
 
 export default function Footer() {
   const [currentYear, setCurrentYear] = useState('');
@@ -13,9 +15,35 @@ export default function Footer() {
   return (
     <footer
       id="footer"
-      className="bg-background"
+      className="bg-background/80 backdrop-blur-lg"
     >
-      <div className="mx-auto max-w-screen-xl px-4 py-8">
+      <div className="mx-auto max-w-screen-xl px-4 py-12 space-y-8">
+        <div className="flex justify-center items-center gap-4 flex-wrap">
+          {SOCIAL_MEDIA_LINKS.map((social) => (
+            <a
+              key={social.name}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative w-12 h-12 bg-card/50 border border-white/10 backdrop-blur-sm rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110"
+              aria-label={social.name}
+            >
+              <Image
+                src={social.iconUrl}
+                alt={`${social.name} icon`}
+                width={24}
+                height={24}
+                className="object-contain transition-transform duration-300 group-hover:scale-110"
+              />
+               <div 
+                className="absolute inset-0 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
+                style={{
+                  boxShadow: `0 0 15px 3px ${social.color || 'hsl(var(--primary))'}`
+                }} 
+              />
+            </a>
+          ))}
+        </div>
         <div className="border-t border-white/10 pt-8 text-center text-xs text-muted-foreground">
           <p>&copy; {currentYear} BIG NYAGZ. All Rights Reserved.</p>
           <p className="mt-2">
