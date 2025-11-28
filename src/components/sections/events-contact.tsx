@@ -1,36 +1,11 @@
 
 'use client';
-import Image from 'next/image';
 import { CURATED_EVENTS } from '@/lib/events';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { ContactForm } from '@/components/ui/contact-form';
 import { Mail, MapPin, Copy } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-
-function EventCard({ event, index }: { event: (typeof CURATED_EVENTS)[0], index: number }) {
-  return (
-    <ScrollReveal
-      className="glass-card rounded-xl overflow-hidden animate-border-glow"
-      style={{ animationDelay: `${index * 100}ms` }}
-    >
-      <div className="relative aspect-[4/3] w-full">
-        <Image
-          src={event.imageUrl}
-          alt={`Artwork for ${event.name}`}
-          fill
-          className="object-cover"
-          sizes="90vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-      </div>
-      <div className="p-4 space-y-2">
-        <h3 className="font-headline text-lg font-bold text-white">{event.name}</h3>
-        <p className="text-sm text-muted-foreground">{event.headliners}</p>
-        <p className="text-xs text-primary/80">{event.dateAndVenue}</p>
-      </div>
-    </ScrollReveal>
-  );
-}
+import EventCard from '../ui/event-card';
 
 export default function EventsContactSection() {
     const { toast } = useToast();
@@ -57,9 +32,11 @@ export default function EventsContactSection() {
         </p>
       </ScrollReveal>
 
-      <div className="space-y-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
         {CURATED_EVENTS.map((event, index) => (
-          <EventCard key={event.id} event={event} index={index} />
+           <ScrollReveal key={event.id} style={{ animationDelay: `${index * 150}ms`}}>
+             <EventCard event={event} />
+           </ScrollReveal>
         ))}
       </div>
 
