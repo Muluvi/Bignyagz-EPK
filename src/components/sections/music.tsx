@@ -25,11 +25,13 @@ function ReleaseCard({ release, index }: { release: (typeof RELEASES)[0], index:
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
       </div>
-      <div className="p-4">
-        <h3 className="font-headline text-lg font-bold text-white">{release.title}</h3>
-        <p className="text-sm text-muted-foreground">{release.artist}</p>
-        <p className="text-xs text-primary/80 mt-1">{release.releaseDate}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
+      <div className="p-4 space-y-4">
+        <div>
+          <h3 className="font-headline text-lg font-bold text-white">{release.title}</h3>
+          <p className="text-sm text-muted-foreground">{release.artist}</p>
+          <p className="text-xs text-primary/80 mt-1">{release.releaseDate}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
           {MUSIC_PLATFORM_LINKS.map(platform => (
             <Button
               key={platform.name}

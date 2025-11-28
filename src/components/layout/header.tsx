@@ -38,6 +38,9 @@ function BackToTopButton() {
     }, []);
 
     const scrollToTop = () => {
+        if (navigator.vibrate) {
+            navigator.vibrate(50);
+        }
         window.scrollTo({
             top: 0,
             behavior: 'smooth',
@@ -50,7 +53,7 @@ function BackToTopButton() {
             onClick={scrollToTop}
             aria-label="Scroll to top"
             className={cn(
-                'fixed bottom-4 right-4 z-50 rounded-full bg-primary/80 text-primary-foreground backdrop-blur-sm transition-all duration-300 hover:bg-primary',
+                'fixed bottom-4 right-4 z-50 rounded-full w-12 h-12 bg-primary/80 text-primary-foreground backdrop-blur-sm transition-all duration-300 hover:bg-primary',
                 isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
             )}
         >
@@ -69,7 +72,7 @@ function NavDots() {
                 <a 
                     key={link.id} 
                     href={`#${link.id}`} 
-                    className="relative flex items-center group"
+                    className="relative flex items-center group p-2"
                     aria-label={`Scroll to ${link.name} section`}
                 >
                     <div className={cn(

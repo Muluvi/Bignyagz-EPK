@@ -1,3 +1,4 @@
+
 'use client';
 
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
@@ -18,6 +19,7 @@ function StatCard({ stat }: { stat: (typeof STREAMING_STATS)[0] }) {
           alt={`${stat.label} icon`}
           fill
           className="object-contain"
+          sizes="10vw"
         />
       </div>
       <span className="text-3xl font-bold font-headline text-primary">

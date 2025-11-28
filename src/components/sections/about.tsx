@@ -60,18 +60,20 @@ export default function AboutSection() {
     }, []);
 
   return (
-    <section id="about" className="relative w-full py-12 px-4 bg-background">
+    <section id="about" className="relative w-full py-16 px-4 bg-background space-y-12">
       <GalleryMarquee />
       
-      <div className="mt-12 space-y-10">
+      <div className="space-y-10">
         <ScrollReveal className="space-y-4 text-center">
             <h2 className="font-headline text-3xl font-bold text-white">BIOGRAPHY</h2>
-            <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">
-                Kelvin Murage, professionally known as Big Nyagz, is an Afro-Electronic House DJ & Producer from Nairobi, Kenya. He is also the founder of Masshouse Events, a distinguished event curation brand known for its exceptional experiences.
-            </p>
-            <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">
-                Big Nyagz’s musical style is deeply rooted in African rhythms, seamlessly blending them with modern electronic beats. His mission is to amplify and celebrate African culture and its rich ethnic diversity through his unique sound. He has established himself as a prominent figure in the Afro-house scene, captivating audiences both locally and internationally with his dynamic performances.
-            </p>
+            <div className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto space-y-4">
+                <p>
+                    Kelvin Murage, professionally known as Big Nyagz, is an Afro-Electronic House DJ & Producer from Nairobi, Kenya. He is also the founder of Masshouse Events, a distinguished event curation brand known for its exceptional experiences.
+                </p>
+                <p>
+                    Big Nyagz’s musical style is deeply rooted in African rhythms, seamlessly blending them with modern electronic beats. His mission is to amplify and celebrate African culture and its rich ethnic diversity through his unique sound. He has established himself as a prominent figure in the Afro-house scene, captivating audiences both locally and internationally with his dynamic performances.
+                </p>
+            </div>
         </ScrollReveal>
 
         <div className="relative">

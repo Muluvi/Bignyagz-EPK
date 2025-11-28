@@ -47,6 +47,9 @@ export function ContactForm() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (navigator.vibrate) {
+      navigator.vibrate([100, 50, 100]);
+    }
     setStatus("submitting");
 
     await new Promise(resolve => setTimeout(resolve, 1500));
@@ -54,6 +57,9 @@ export function ContactForm() {
     console.log(values);
     
     setStatus("success");
+     if (navigator.vibrate) {
+      navigator.vibrate(50);
+    }
 
     setTimeout(() => {
         form.reset();
@@ -70,7 +76,7 @@ export function ContactForm() {
           render={({ field }) => (
             <FormItem className="relative">
               <FormControl>
-                <Input placeholder=" " {...field} className="peer form-input" />
+                <Input placeholder=" " {...field} className="peer" />
               </FormControl>
                <label className="absolute pointer-events-none text-muted-foreground bg-transparent left-4 top-3 transition-all duration-300 peer-focus:-translate-y-[1.1rem] peer-focus:scale-[0.8] peer-focus:text-primary peer-focus:bg-card peer-focus:px-2 peer-[:not(:placeholder-shown)]:-translate-y-[1.1rem] peer-[:not(:placeholder-shown)]:scale-[0.8] peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:bg-card peer-[:not(:placeholder-shown)]:px-2">Full Name</label>
               <FormMessage />
@@ -83,7 +89,7 @@ export function ContactForm() {
           render={({ field }) => (
             <FormItem className="relative">
               <FormControl>
-                <Input placeholder=" " {...field} className="peer form-input" />
+                <Input placeholder=" " {...field} className="peer" />
               </FormControl>
               <label className="absolute pointer-events-none text-muted-foreground bg-transparent left-4 top-3 transition-all duration-300 peer-focus:-translate-y-[1.1rem] peer-focus:scale-[0.8] peer-focus:text-primary peer-focus:bg-card peer-focus:px-2 peer-[:not(:placeholder-shown)]:-translate-y-[1.1rem] peer-[:not(:placeholder-shown)]:scale-[0.8] peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:bg-card peer-[:not(:placeholder-shown)]:px-2">Email Address</label>
               <FormMessage />
@@ -98,7 +104,7 @@ export function ContactForm() {
               <FormControl>
                 <Textarea
                   placeholder=" "
-                  className="peer form-input"
+                  className="peer"
                   rows={5}
                   {...field}
                 />
@@ -112,7 +118,7 @@ export function ContactForm() {
             type="submit" 
             size="lg" 
             className={cn(
-                "w-full bg-gradient-to-r from-primary to-accent text-accent-foreground font-bold text-lg",
+                "w-full bg-gradient-to-r from-primary to-accent text-accent-foreground font-bold text-lg h-12",
                 "hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 transform hover:-translate-y-1",
                 status === "success" && "bg-green-500/80 hover:bg-green-500"
             )}
@@ -121,7 +127,7 @@ export function ContactForm() {
           {status === 'submitting' && <Loader2 className="mr-2 h-5 w-5 animate-spin-fast" />}
           {status === 'success' && (
              <div className="relative h-5 w-5 mr-2">
-                <CheckCircle2 className="w-full h-full text-white animate-checkmark-circle" style={{ strokeDasharray: 48, strokeDashoffset: 48 }} />
+                <CheckCircle2 className="w-full h-full text-white" />
              </div>
           )}
           {status === 'idle' && <Send className="mr-2 h-5 w-5" />}

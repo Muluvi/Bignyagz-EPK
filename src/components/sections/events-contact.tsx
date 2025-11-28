@@ -23,10 +23,10 @@ function EventCard({ event, index }: { event: (typeof CURATED_EVENTS)[0], index:
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
       </div>
-      <div className="p-4">
+      <div className="p-4 space-y-2">
         <h3 className="font-headline text-lg font-bold text-white">{event.name}</h3>
-        <p className="text-sm text-muted-foreground mt-1">{event.headliners}</p>
-        <p className="text-xs text-primary/80 mt-2">{event.dateAndVenue}</p>
+        <p className="text-sm text-muted-foreground">{event.headliners}</p>
+        <p className="text-xs text-primary/80">{event.dateAndVenue}</p>
       </div>
     </ScrollReveal>
   );
@@ -39,6 +39,9 @@ export default function EventsContactSection() {
   
     const handleCopy = (text: string) => {
       navigator.clipboard.writeText(text);
+      if (navigator.vibrate) {
+        navigator.vibrate(50);
+      }
       toast({
         title: "Copied to clipboard!",
         description: text,
