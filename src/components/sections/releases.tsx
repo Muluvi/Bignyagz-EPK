@@ -28,15 +28,15 @@ function ReleaseCard({ release, isFeatured }: { release: Release; isFeatured?: b
         className="absolute inset-0 bg-black/20 backdrop-blur-0 group-hover:bg-black/50 group-hover:backdrop-blur-sm transition-all duration-300"
       />
       <div className={cn(
-        "absolute inset-0 p-6 flex flex-col justify-end transition-all duration-500 transform-gpu",
+        "absolute inset-0 p-4 md:p-6 flex flex-col justify-end transition-all duration-500 transform-gpu",
         "opacity-0 group-hover:opacity-100 translate-y-8 group-hover:translate-y-0"
       )}>
-        <h3 className="text-xl font-bold text-white drop-shadow-lg">{release.title}</h3>
-        {release.artist && <p className="text-base italic text-white/90 drop-shadow-md">{release.artist}</p>}
+        <h3 className="text-lg md:text-xl font-bold text-white drop-shadow-lg">{release.title}</h3>
+        {release.artist && <p className="text-sm md:text-base italic text-white/90 drop-shadow-md">{release.artist}</p>}
         <p className="mt-2 text-xs uppercase tracking-widest text-white/80">{release.releaseDate}</p>
       </div>
       <Badge
-        className={cn("absolute top-4 right-4 text-xs font-bold",
+        className={cn("absolute top-3 right-3 md:top-4 md:right-4 text-xs font-bold",
           release.status === 'Released' && 'bg-green-500/80 text-white border-green-400',
           release.status === 'Upcoming' && 'bg-amber-500/80 text-white border-amber-400',
           release.status === 'In Production' && 'bg-blue-500/80 text-white border-blue-400'
@@ -54,8 +54,8 @@ function FeaturedTrackSpotlight() {
   if (!featuredRelease) return null;
 
   return (
-    <div className="grid md:grid-cols-10 gap-0 md:gap-12 items-center">
-      <ScrollReveal className="md:col-span-6 w-full aspect-[4/5] md:aspect-square relative overflow-hidden rounded-2xl">
+    <div className="grid md:grid-cols-10 gap-8 md:gap-12 items-center">
+      <ScrollReveal className="md:col-span-6 w-full aspect-square relative overflow-hidden rounded-2xl">
         <Image
           src={featuredRelease.artwork}
           alt={`Album art for ${featuredRelease.title}`}
@@ -64,9 +64,9 @@ function FeaturedTrackSpotlight() {
           sizes="(max-width: 768px) 100vw, 60vw"
         />
       </ScrollReveal>
-      <ScrollReveal className="md:col-span-4 mt-8 md:mt-0 p-8 rounded-2xl bg-card/40 backdrop-blur-xl border border-white/10 shadow-2xl">
-        <h3 className="text-4xl font-headline font-bold">{featuredRelease.title}</h3>
-        <p className="text-2xl font-light text-foreground/80 italic mt-1">{featuredRelease.artist}</p>
+      <ScrollReveal className="md:col-span-4 p-6 md:p-8 rounded-2xl bg-card/40 backdrop-blur-xl border border-white/10 shadow-2xl" style={{ animationDelay: '200ms' }}>
+        <h3 className="text-3xl md:text-4xl font-headline font-bold">{featuredRelease.title}</h3>
+        <p className="text-xl md:text-2xl font-light text-foreground/80 italic mt-1">{featuredRelease.artist}</p>
         <p className="text-sm uppercase tracking-widest text-muted-foreground mt-4">{featuredRelease.releaseDate}</p>
 
         <div className="mt-8 flex flex-col items-start gap-4">
@@ -78,11 +78,11 @@ function FeaturedTrackSpotlight() {
               rel="noopener noreferrer"
               aria-label={`Listen on ${name}`}
               className={cn(
-                "w-full max-w-[200px] flex items-center justify-center gap-3 px-4 py-3 rounded-lg text-lg font-semibold transition-all duration-300 ease-in-out transform hover:scale-105",
+                "w-full max-w-[200px] flex items-center justify-center gap-3 px-4 py-3 rounded-lg text-base md:text-lg font-semibold transition-all duration-300 ease-in-out transform hover:scale-105",
                 className
               )}
             >
-              <Icon className="h-6 w-6" />
+              <Icon className="h-5 w-5 md:h-6 md:w-6" />
               <span>{name}</span>
             </a>
           ))}
@@ -98,13 +98,13 @@ function FeaturedTrackSpotlight() {
 
 function TrackPerformanceCard({ track }: { track: (typeof PERFORMANCE_HIGHLIGHTS)[0] }) {
     return (
-        <div className="glass-card p-6 rounded-lg">
+        <div className="glass-card p-4 md:p-6 rounded-lg">
             <div className="flex justify-between items-start mb-2">
                 <div className="truncate pr-4">
-                    <p className="font-semibold text-white truncate text-lg">{track.title}</p>
-                    {track.artists && <p className="text-sm text-muted-foreground truncate">{track.artists}</p>}
+                    <p className="font-semibold text-white truncate text-base md:text-lg">{track.title}</p>
+                    {track.artists && <p className="text-xs md:text-sm text-muted-foreground truncate">{track.artists}</p>}
                 </div>
-                <p className="text-2xl font-bold text-primary flex-shrink-0">{track.performanceIndex}%</p>
+                <p className="text-xl md:text-2xl font-bold text-primary flex-shrink-0">{track.performanceIndex}%</p>
             </div>
             <Progress value={track.performanceIndex} className="h-2 mt-4" />
         </div>
@@ -122,25 +122,25 @@ export default function ReleasesSection() {
     >
       <div className="container mx-auto px-4">
         <ScrollReveal>
-          <h2 className="section-header-underline text-4xl md:text-5xl font-headline text-center font-bold text-white mb-20">
+          <h2 className="section-header-underline text-4xl md:text-5xl font-headline text-center font-bold text-white mb-12 md:mb-20">
             Music &amp; Performance
           </h2>
         </ScrollReveal>
 
         {featuredRelease && <FeaturedTrackSpotlight />}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-24">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-16 md:mt-24">
             <ScrollReveal className="lg:col-span-2">
-                <h3 className="text-3xl font-headline font-semibold text-white mb-6">Discography</h3>
-                <div className="flex snap-x snap-mandatory overflow-x-auto pb-8 gap-8 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-primary/50">
+                <h3 className="text-2xl md:text-3xl font-headline font-semibold text-white mb-6">Discography</h3>
+                <div className="flex snap-x snap-mandatory overflow-x-auto pb-8 gap-4 md:gap-8 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-primary/50">
                     {otherReleases.map(release => (
                     <ReleaseCard key={release.id} release={release} />
                     ))}
                 </div>
             </ScrollReveal>
 
-            <ScrollReveal className="lg:col-span-1">
-                 <h3 className="text-3xl font-headline font-semibold text-white mb-6">Track Highlights</h3>
+            <ScrollReveal className="lg:col-span-1" style={{ animationDelay: '200ms' }}>
+                 <h3 className="text-2xl md:text-3xl font-headline font-semibold text-white mb-6">Track Highlights</h3>
                  <p className="text-muted-foreground mb-6 text-sm">
                     A weighted index of streams, saves, and audience retention.
                 </p>

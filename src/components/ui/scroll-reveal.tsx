@@ -1,14 +1,15 @@
 'use client';
 
-import { useRef, useEffect, HTMLAttributes } from 'react';
+import { useRef, useEffect, HTMLAttributes, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 interface ScrollRevealProps extends HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
 
-export function ScrollReveal({ children, className, ...props }: ScrollRevealProps) {
+export function ScrollReveal({ children, className, style, ...props }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
@@ -17,7 +18,8 @@ export function ScrollReveal({ children, className, ...props }: ScrollRevealProp
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          element.classList.add('is-visible');
+          setIsVisible(true);
+          observer.unobserve(element);
         }
       },
       {
@@ -38,10 +40,11 @@ export function ScrollReveal({ children, className, ...props }: ScrollRevealProp
     <div
       ref={ref}
       className={cn(
-        'transition-all duration-1000 ease-out opacity-0 translate-y-5',
-        '[&.is-visible]:opacity-100 [&.is-visible]:translate-y-0',
+        'transition-all duration-1000 ease-out',
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5',
         className
       )}
+      style={style}
       {...props}
     >
       {children}

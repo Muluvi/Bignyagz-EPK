@@ -29,15 +29,15 @@ export default function AffiliationsSection() {
     <section id="affiliations" className="py-24 sm:py-32 bg-background/90">
       <div className="container mx-auto px-4">
         <ScrollReveal>
-          <h2 className="section-header-underline mb-20 text-center text-4xl font-bold text-white md:text-5xl">
+          <h2 className="section-header-underline mb-12 md:mb-20 text-center text-4xl font-bold text-white md:text-5xl">
             Affiliations & Social Proof
           </h2>
         </ScrollReveal>
 
-        <ScrollReveal>
+        <ScrollReveal style={{ animationDelay: '200ms' }}>
           <div className="relative mx-auto max-w-5xl">
-            <div className="flex flex-wrap justify-center gap-8">
-              {LOGO_DATA.map((logo, index) => (
+            <div className="flex flex-wrap justify-center gap-4 md:gap-8">
+              {LOGO_DATA.map((logo) => (
                   <LogoCard key={logo.name} logo={logo} />
               ))}
             </div>

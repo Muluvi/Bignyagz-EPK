@@ -19,18 +19,18 @@ function StatCard({
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-lg p-6 glass-card"
+      className="relative w-full overflow-hidden rounded-lg p-4 md:p-6 glass-card"
     >
       <Icon
         className="absolute -top-2 -left-2 h-20 w-20 text-primary/10"
       />
       <div className="relative z-10 flex h-full flex-col justify-end">
         <span
-          className="text-5xl font-bold text-primary"
+          className="text-4xl md:text-5xl font-bold text-primary"
         >
           <AnimatedCounter from={0} to={numericValue} />
         </span>
-        <p className="mt-1 text-sm font-medium text-foreground/70">{label}</p>
+        <p className="mt-1 text-xs md:text-sm font-medium text-foreground/70">{label}</p>
       </div>
     </div>
   );
@@ -48,8 +48,8 @@ function SocialIcon({ link }: { link: (typeof SOCIAL_LINKS)[0] }) {
         className="absolute -inset-2 rounded-full bg-primary opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-50"
         aria-hidden="true"
       />
-      <div className="relative transform rounded-full bg-secondary/80 p-5 text-foreground backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-110">
-        <link.Icon className="h-8 w-8" />
+      <div className="relative transform rounded-full bg-secondary/80 p-4 md:p-5 text-foreground backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-110">
+        <link.Icon className="h-6 w-6 md:h-8 md:w-8" />
       </div>
     </a>
   );
@@ -64,7 +64,7 @@ export default function StreamingSection() {
     >
       <div className="container mx-auto px-4">
         <ScrollReveal>
-          <h2 className="section-header-underline text-4xl md:text-5xl font-headline text-center font-bold text-white mb-20">
+          <h2 className="section-header-underline text-4xl md:text-5xl font-headline text-center font-bold text-white mb-12 md:mb-20">
             Digital Footprint
           </h2>
         </ScrollReveal>
@@ -72,7 +72,7 @@ export default function StreamingSection() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div className='lg:col-span-2'>
                 <ScrollReveal>
-                    <h3 className="text-3xl font-headline font-semibold text-white mb-2">Key Metrics</h3>
+                    <h3 className="text-2xl md:text-3xl font-headline font-semibold text-white mb-2">Key Metrics</h3>
                     <div className="text-muted-foreground mb-6 text-sm flex items-center gap-2 flex-wrap">
                       <span>A snapshot of Big Nyagz's reach across platforms like</span>
                       <div className="flex items-center gap-2">
@@ -83,20 +83,19 @@ export default function StreamingSection() {
                       </div>
                     </div>
                 </ScrollReveal>
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 md:gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {STREAMING_STATS.map((stat, index) => (
                         <ScrollReveal 
                         key={stat.label}
-                        className="animate-reveal"
                         style={{ animationDelay: `${index * 150}ms` }}
                         >
                         <StatCard stat={stat} />
                         </ScrollReveal>
                     ))}
                 </div>
-                 <ScrollReveal className="mt-12">
-                    <h3 className="text-3xl font-headline font-semibold text-white mb-6">Socials</h3>
-                    <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8 glass-card p-8 rounded-lg">
+                 <ScrollReveal className="mt-12" style={{ animationDelay: '200ms' }}>
+                    <h3 className="text-2xl md:text-3xl font-headline font-semibold text-white mb-6">Socials</h3>
+                    <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-8 md:gap-x-10 glass-card p-8 rounded-lg">
                         {SOCIAL_LINKS.map((link) => (
                           <SocialIcon key={link.name} link={link} />
                         ))}
@@ -104,13 +103,13 @@ export default function StreamingSection() {
                 </ScrollReveal>
             </div>
             <div className="lg:col-span-1">
-                 <ScrollReveal>
-                    <h3 className="text-3xl font-headline font-semibold text-white mb-6">Global Audience</h3>
-                    <div className="glass-card p-4 rounded-lg">
-                        <p className="text-center text-muted-foreground mb-4 text-sm px-4">
+                 <ScrollReveal style={{ animationDelay: '300ms' }}>
+                    <h3 className="text-2xl md:text-3xl font-headline font-semibold text-white mb-6">Global Audience</h3>
+                    <div className="glass-card p-2 md:p-4 rounded-lg">
+                        <p className="text-center text-muted-foreground mb-4 text-xs md:text-sm px-4">
                             Audience concentration by country, based on streaming and social media data.
                         </p>
-                        <div className="h-[350px]">
+                        <div className="h-[300px] md:h-[350px]">
                             <AudienceChart />
                         </div>
                     </div>

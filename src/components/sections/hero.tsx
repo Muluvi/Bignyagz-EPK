@@ -1,6 +1,7 @@
 import { SOCIAL_LINKS } from '@/lib/data';
 import HeroCarousel from '@/components/ui/hero-carousel';
 import { ChevronDown } from 'lucide-react';
+import { ScrollReveal } from '../ui/scroll-reveal';
 
 function ScrollIndicator() {
     return (
@@ -26,26 +27,29 @@ export default function HeroSection() {
         }}
       />
       <div className="relative z-10 flex flex-col items-center p-4 pb-24 md:pb-32 w-full">
-        <h1 
-          className="font-headline text-6xl md:text-8xl font-bold uppercase text-white animate-reveal"
-          style={{
-            letterSpacing: '0.05em',
-            textShadow: '0px 2px 10px rgba(0, 0, 0, 0.5)'
-          }}
-        >
-          BIG NYAGZ
-        </h1>
-        <p 
-          className="mt-2 text-lg md:text-xl text-white/90 uppercase font-light animate-reveal"
-          style={{
-            letterSpacing: '0.15em',
-            textShadow: '0px 2px 8px rgba(0, 0, 0, 0.5)',
-            animationDelay: '0.3s'
-          }}
-        >
-          Afro-Electronic House • Nairobi
-        </p>
-        <div className="mt-8 flex space-x-6 animate-reveal" style={{animationDelay: '0.6s'}}>
+        <ScrollReveal>
+          <h1 
+            className="font-headline text-5xl md:text-8xl font-bold uppercase text-white"
+            style={{
+              letterSpacing: '0.05em',
+              textShadow: '0px 4px 20px rgba(0, 0, 0, 0.7)'
+            }}
+          >
+            BIG NYAGZ
+          </h1>
+        </ScrollReveal>
+        <ScrollReveal style={{ animationDelay: '200ms' }}>
+          <p 
+            className="mt-2 text-base md:text-xl text-white/90 uppercase font-light"
+            style={{
+              letterSpacing: '0.15em',
+              textShadow: '0px 2px 8px rgba(0, 0, 0, 0.5)'
+            }}
+          >
+            Afro-Electronic House • Nairobi
+          </p>
+        </ScrollReveal>
+        <ScrollReveal className="mt-8 flex space-x-6" style={{animationDelay: '400ms'}}>
           {SOCIAL_LINKS.map(({ name, url, Icon }) => (
             <a
               key={name}
@@ -58,7 +62,7 @@ export default function HeroSection() {
               <Icon className="h-6 w-6" />
             </a>
           ))}
-        </div>
+        </ScrollReveal>
       </div>
       <ScrollIndicator />
     </section>

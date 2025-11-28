@@ -133,13 +133,13 @@ export default function Header() {
         }}
       >
         <div className="container mx-auto px-4">
-          <div className="relative flex h-20 items-center justify-between">
+          <div className="relative flex h-16 md:h-20 items-center justify-between">
             <a
               href="#home"
               className="flex items-center gap-2 text-white/80 transition-opacity hover:text-white"
             >
-              <Music className="h-8 w-8" />
-              <span className="font-headline text-xl font-bold">BIG NYAGZ</span>
+              <Music className="h-6 w-6 md:h-8 md:w-8" />
+              <span className="font-headline text-lg md:text-xl font-bold">BIG NYAGZ</span>
             </a>
             <nav className="hidden md:flex items-center gap-2">
               {NAV_LINKS.map((link) => (
