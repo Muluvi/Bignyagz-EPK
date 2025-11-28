@@ -6,7 +6,7 @@ export const STREAMING_STATS = [
     label: 'Total Followers',
   },
   {
-    iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Spotify_logo_without_text.svg/2048px-Spotify_logo_without_text.svg.png',
+    iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Primary_Logo_RGB_White_gusckl.png',
     value: '171K',
     label: 'Total Streams',
   },
