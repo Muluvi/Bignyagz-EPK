@@ -1,13 +1,16 @@
+
 'use client';
 
 import Image from 'next/image';
 import { STREAMING_STATS } from '@/lib/streaming';
-import { SOCIAL_LINKS } from '@/lib/data';
+import { SOCIAL_MEDIA_LINKS, MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { AnimatedCounter } from '../ui/animated-counter';
 import { AudienceChart } from '../ui/audience-chart';
 import { SpotifyIcon, AppleMusicIcon, SoundcloudIcon } from '@/components/icons';
 import { Youtube } from 'lucide-react';
+import { SocialLink } from '@/lib/types';
+import { cn } from '@/lib/utils';
 
 function StatCard({
   stat,
@@ -36,7 +39,7 @@ function StatCard({
   );
 }
 
-function SocialIcon({ link }: { link: (typeof SOCIAL_LINKS)[0] }) {
+function SocialIcon({ link }: { link: SocialLink }) {
   return (
     <a
       href={link.url}
@@ -57,6 +60,7 @@ function SocialIcon({ link }: { link: (typeof SOCIAL_LINKS)[0] }) {
 
 
 export default function StreamingSection() {
+  const allSocials = [...SOCIAL_MEDIA_LINKS, ...MUSIC_PLATFORM_LINKS];
   return (
     <section 
       id="figures" 
@@ -93,14 +97,6 @@ export default function StreamingSection() {
                         </ScrollReveal>
                     ))}
                 </div>
-                 <ScrollReveal className="mt-12" style={{ animationDelay: '200ms' }}>
-                    <h3 className="text-2xl md:text-3xl font-headline font-semibold text-white mb-6">Socials</h3>
-                    <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-8 md:gap-x-10 glass-card p-8 rounded-lg">
-                        {SOCIAL_LINKS.map((link) => (
-                          <SocialIcon key={link.name} link={link} />
-                        ))}
-                    </div>
-                </ScrollReveal>
             </div>
             <div className="lg:col-span-1">
                  <ScrollReveal style={{ animationDelay: '300ms' }}>

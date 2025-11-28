@@ -6,16 +6,7 @@ import { Music, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useScrollSpy } from '@/hooks/use-scroll-spy';
-
-const NAV_LINKS = [
-  { id: 'home', name: 'Home' },
-  { id: 'biography', name: 'Biography' },
-  { id: 'figures', name: 'Figures' },
-  { id: 'releases', name: 'Music' },
-  { id: 'affiliations', name: 'Affiliations' },
-  { id: 'events', name: 'Events' },
-  { id: 'contact', name: 'Contact' },
-];
+import { NAV_LINKS } from '@/lib/data';
 
 function ScrollProgressBar() {
   return (

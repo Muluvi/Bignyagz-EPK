@@ -157,6 +157,24 @@
   .artwork-breathing-glow {
     animation: artwork-glow 5s ease-in-out infinite;
   }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-33.3333%); }
+  }
+
+  @keyframes marquee-reverse {
+    from { transform: translateX(-33.3333%); }
+    to { transform: translateX(0); }
+  }
+
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+  
+  .animate-marquee-reverse {
+    animation: marquee-reverse 40s linear infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -7,6 +7,7 @@ import StreamingSection from '@/components/sections/streaming';
 import BiographySection from '@/components/sections/biography';
 import Footer from '@/components/layout/footer';
 import AffiliationsSection from '@/components/sections/affiliations';
+import ConnectSection from '@/components/sections/connect';
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <main className="flex-grow">
         <HeroSection />
         <BiographySection />
+        <ConnectSection />
         <StreamingSection />
         <ReleasesSection />
         <AffiliationsSection />
