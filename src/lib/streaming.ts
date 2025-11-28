@@ -21,7 +21,7 @@ export const STREAMING_STATS = [
     label: 'Radio Spins',
   },
   {
-    iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590521/YouTube_Logo_7_thummi.png',
+    iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_7_cnvfk0.png',
     value: '4.9M',
     label: 'Video Views',
   },

@@ -5,7 +5,7 @@ export const SOCIAL_MEDIA_LINKS: SocialLink[] = [
   { name: 'Instagram', url: 'https://www.instagram.com/bignyagz/', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590396/Instagram_Symbol_Alternative_16_bgnyld.png', color: '#E4405F' },
   { name: 'TikTok', url: 'https://www.tiktok.com/@bignyagz', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657294/TikTok-logo-CMYK-Tag_ddny1w.png', color: '#00F2EA' },
   { name: 'X', url: 'https://x.com/bignyagz?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAOWppMBpp8fzeL_XjI90QJUc-j2Wk_CMS7Qhct6x8tBmWiMpU7jVMBJNpVPiYuYtw', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png', color: '#FFFFFF' },
-  { name: 'YouTube', url: 'https://www.youtube.com/@BigNyagz', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590521/YouTube_Logo_7_thummi.png', color: '#FF0000' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@BigNyagz', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_7_cnvfk0.png', color: '#FF0000' },
   { name: 'Facebook', url: 'https://web.facebook.com/bignyagz', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590460/Facebook_Symbol_0_ifpgy9.png', color: '#1877F2' },
 ];
 
@@ -16,7 +16,7 @@ export const MUSIC_PLATFORM_LINKS: SocialLink[] = [
   { name: 'Mixcloud', url: 'https://www.mixcloud.com/Bignyagz/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAOWprMBpp8fzeL_XjI90QJUc-j2Wk_CMS7Qhct6x8tBmWiMpU7jVMBJNpVPiYuYtw', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590483/Mixcloud_id4qW2-I7h_0_qokvrp.png', color: '#52AAD8' },
 ];
 
-export const ALL_PLATFORM_LINKS: SocialLink[] = [...SOCIAL_MEDIA_LINKS, ...MUSIC_PLATFORM_LINKS].sort(() => Math.random() - 0.5);
+export const ALL_PLATFORM_LINKS: SocialLink[] = [...SOCIAL_MEDIA_LINKS, ...MUSIC_PLATFORM_LINKS];
 
 
 export const NAV_LINKS = [
