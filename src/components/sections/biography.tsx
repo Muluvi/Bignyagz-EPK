@@ -12,6 +12,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { useState } from 'react';
+import { DJ_INFO, RELEASE_SPOTLIGHT, NOTABLE_PERFORMANCES } from '@/lib/profile';
+import { Disc3, Calendar, Mic2 } from 'lucide-react';
 
 export default function BiographySection() {
   const bioPortrait = placeholderImages.find(img => img.id === 'biography-portrait');
@@ -34,8 +36,9 @@ export default function BiographySection() {
         
         <ScrollReveal style={{ animationDelay: '200ms' }}>
             <Tabs defaultValue="bio" className="w-full glass-card rounded-xl p-2 md:p-4">
-                <TabsList className="grid w-full grid-cols-3 bg-white/5">
+                <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 bg-white/5">
                     <TabsTrigger value="bio">Biography</TabsTrigger>
+                    <TabsTrigger value="profile">Profile</TabsTrigger>
                     <TabsTrigger value="vision">Vision</TabsTrigger>
                     <TabsTrigger value="gallery">Gallery</TabsTrigger>
                 </TabsList>
@@ -62,6 +65,62 @@ export default function BiographySection() {
                             </p>
                         </div>
                     </div>
+                </TabsContent>
+                <TabsContent value="profile" className="mt-4 p-4 md:p-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
+                    <div className="lg:col-span-1 space-y-8">
+                      <div className="glass-card p-6 rounded-lg bg-background/20">
+                        <h3 className="text-2xl font-headline font-semibold text-white mb-4 flex items-center gap-2">
+                          <Disc3 className="text-primary" />
+                          DJ Info
+                        </h3>
+                        <ul className="space-y-3 text-foreground/80">
+                          {DJ_INFO.map((item) => (
+                            <li key={item.label} className="flex justify-between">
+                              <span className="font-semibold text-foreground/60">{item.label}:</span>
+                              <span className="text-right">{item.value}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="glass-card p-6 rounded-lg bg-background/20">
+                        <h3 className="text-2xl font-headline font-semibold text-white mb-6 flex items-center gap-2">
+                          <Calendar className="text-primary" />
+                          Release Spotlight
+                        </h3>
+                        <div className="relative space-y-6">
+                          <div className="absolute left-3 top-2 bottom-2 w-0.5 bg-border"></div>
+                          
+                          {RELEASE_SPOTLIGHT.map((release, index) => (
+                            <div key={index} className="relative pl-8">
+                              <div className="absolute left-0 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary/30">
+                                <div className="h-2 w-2 rounded-full bg-primary" />
+                              </div>
+                              <p className="font-semibold text-white">{release.title}</p>
+                              <p className="text-sm text-muted-foreground">{release.releaseDate}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-2">
+                      <div className="glass-card p-6 rounded-lg h-full bg-background/20">
+                        <h3 className="text-2xl font-headline font-semibold text-white mb-4 flex items-center gap-2">
+                          <Mic2 className="text-primary" />
+                          Notable Live Performances
+                        </h3>
+                        <ul className="columns-1 md:columns-2 gap-x-8 space-y-3 text-foreground/80">
+                          {NOTABLE_PERFORMANCES.map((perf, index) => (
+                            <li key={index} className="break-inside-avoid">
+                              <span className="text-primary mr-2">•</span>{perf}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
                 </TabsContent>
                 <TabsContent value="vision" className="mt-4 p-4 md:p-6 space-y-8">
                      <Blockquote className="my-8 glass-card p-6 rounded-lg border-l-4 border-accent bg-background/20">
