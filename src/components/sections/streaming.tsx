@@ -6,6 +6,8 @@ import { SOCIAL_LINKS } from '@/lib/data';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { AnimatedCounter } from '../ui/animated-counter';
 import { AudienceChart } from '../ui/audience-chart';
+import { SpotifyIcon, AppleMusicIcon, SoundcloudIcon } from '@/components/icons';
+import { Youtube } from 'lucide-react';
 
 function StatCard({
   stat,
@@ -71,7 +73,15 @@ export default function StreamingSection() {
             <div className='lg:col-span-2'>
                 <ScrollReveal>
                     <h3 className="text-3xl font-headline font-semibold text-white mb-2">Key Metrics</h3>
-                    <p className="text-muted-foreground mb-6 text-sm">A snapshot of Big Nyagz's reach across platforms like Spotify, Apple Music, SoundCloud, and YouTube.</p>
+                    <div className="text-muted-foreground mb-6 text-sm flex items-center gap-2 flex-wrap">
+                      <span>A snapshot of Big Nyagz's reach across platforms like</span>
+                      <div className="flex items-center gap-2">
+                        <SpotifyIcon className="h-5 w-5 text-green-500" />
+                        <AppleMusicIcon className="h-5 w-5 text-red-500" />
+                        <SoundcloudIcon className="h-5 w-5 text-orange-500" />
+                        <Youtube className="h-5 w-5 text-red-600" />
+                      </div>
+                    </div>
                 </ScrollReveal>
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {STREAMING_STATS.map((stat, index) => (
