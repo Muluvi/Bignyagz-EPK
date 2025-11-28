@@ -7,7 +7,7 @@ export const SOCIAL_MEDIA_LINKS: SocialLink[] = [
   { name: 'X', url: 'https://tr.ee/yv2d1b4B7c', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png' },
   { name: 'YouTube', url: 'https://www.youtube.com/@BigNyagz', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590521/YouTube_Logo_7_thummi.png' },
   { name: 'Facebook', url: 'https://web.facebook.com/bignyagz', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590460/Facebook_Symbol_0_ifpgy9.png' },
-  { name: 'LinkedIn', url: 'https://tr.ee/tMPK55nZvL', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590055/Linktree_idsevu_-un_5_fy1iwa.png' }, // Using Linktree for LinkedIn as no direct logo was provided
+  { name: 'LinkedIn', url: 'https://tr.ee/tMPK55nZvL', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590055/Linktree_idsevu_-un_5_fy1iwa.png' },
 ];
 
 export const MUSIC_PLATFORM_LINKS: SocialLink[] = [

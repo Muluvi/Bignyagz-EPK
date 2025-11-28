@@ -6,8 +6,6 @@ import { STREAMING_STATS } from '@/lib/streaming';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { AnimatedCounter } from '../ui/animated-counter';
 import { AudienceList } from '../ui/audience-list';
-import { SpotifyIcon, AppleMusicIcon, SoundcloudIcon } from '@/components/icons';
-import { Youtube } from 'lucide-react';
 import type { SocialLink } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { MUSIC_PLATFORM_LINKS } from '@/lib/data';
