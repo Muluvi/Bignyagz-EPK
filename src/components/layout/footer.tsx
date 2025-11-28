@@ -15,7 +15,7 @@ export default function Footer() {
   return (
     <footer
       id="footer"
-      className="bg-background/80 backdrop-blur-lg"
+      className="bg-background/80 backdrop-blur-lg mt-16"
     >
       <div className="mx-auto max-w-screen-xl px-4 py-12 space-y-8">
         <div className="flex justify-center items-center gap-4 flex-wrap">
@@ -25,7 +25,7 @@ export default function Footer() {
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative w-12 h-12 bg-card/50 border border-white/10 backdrop-blur-sm rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110"
+              className="relative w-12 h-12 bg-card/50 border border-white/10 backdrop-blur-sm rounded-full flex items-center justify-center group transition-all duration-300 ease-in-out hover:scale-110 active:scale-95"
               aria-label={social.name}
             >
               <Image
@@ -38,7 +38,7 @@ export default function Footer() {
                <div 
                 className="absolute inset-0 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
                 style={{
-                  boxShadow: `0 0 15px 3px ${social.color || 'hsl(var(--primary))'}`
+                  boxShadow: `0 0 20px 3px ${social.color || 'hsl(var(--primary))'}`
                 }} 
               />
             </a>
@@ -52,7 +52,7 @@ export default function Footer() {
               href="https://firebase.google.com/docs/studio"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary/80 hover:text-primary"
+              className="text-primary/80 hover:text-primary transition-colors"
             >
               Firebase Studio
             </a>

@@ -12,7 +12,7 @@ import { useEffect, useState } from 'react';
 function ReleaseCard({ release, index }: { release: (typeof RELEASES)[0], index: number }) {
   return (
     <ScrollReveal
-      className="glass-card rounded-xl overflow-hidden"
+      className="glass-card rounded-xl overflow-hidden animate-border-glow"
       style={{ animationDelay: `${index * 100}ms` }}
     >
       <div className="relative aspect-square w-full">
@@ -39,7 +39,7 @@ function ReleaseCard({ release, index }: { release: (typeof RELEASES)[0], index:
               className="bg-white/5 border-white/10 hover:bg-white/10"
             >
               <a href={platform.url} target="_blank" rel="noopener noreferrer">
-                <Image src={platform.iconUrl} alt={platform.name} width={16} height={16} className="grayscale brightness-200 group-hover:grayscale-0" />
+                <Image src={platform.iconUrl} alt={platform.name} width={16} height={16} className="grayscale brightness-200 group-hover:grayscale-0 transition-all" />
                 <span className="ml-2">{platform.name}</span>
               </a>
             </Button>
@@ -83,13 +83,13 @@ function Waveform() {
 
   return (
     <div className="waveform">
-      {Array.from({ length: 50 }).map((_, i) => (
+      {barStyles.map((style, i) => (
         <div
           key={i}
           className="waveform-bar"
           style={{
             left: `${i * 2}%`,
-            ...(barStyles[i] || {}),
+            ...style,
           }}
         />
       ))}

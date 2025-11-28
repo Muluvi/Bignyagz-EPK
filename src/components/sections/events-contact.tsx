@@ -4,14 +4,13 @@ import Image from 'next/image';
 import { CURATED_EVENTS } from '@/lib/events';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { ContactForm } from '@/components/ui/contact-form';
-import { Button } from '@/components/ui/button';
 import { Mail, MapPin, Copy } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 function EventCard({ event, index }: { event: (typeof CURATED_EVENTS)[0], index: number }) {
   return (
     <ScrollReveal
-      className="glass-card rounded-xl overflow-hidden"
+      className="glass-card rounded-xl overflow-hidden animate-border-glow"
       style={{ animationDelay: `${index * 100}ms` }}
     >
       <div className="relative aspect-[4/3] w-full">
@@ -65,7 +64,7 @@ export default function EventsContactSection() {
         <ScrollReveal className="space-y-4">
           <div
             onClick={() => handleCopy(email)}
-            className="flex items-center gap-4 glass-card p-4 rounded-lg cursor-pointer group"
+            className="flex items-center gap-4 glass-card p-4 rounded-lg cursor-pointer group transition-all duration-300 hover:bg-card/80 active:scale-95"
           >
             <Mail className="w-5 h-5 text-primary" />
             <span className="text-sm text-foreground/80 flex-1">{email}</span>

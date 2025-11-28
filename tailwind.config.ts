@@ -89,13 +89,5 @@ export default {
   },
   plugins: [
     require('tailwindcss-animate'),
-    function ({ addUtilities }: { addUtilities: any }) {
-      addUtilities({
-        '.mask-image-lr': {
-          'mask-image': 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)',
-          '-webkit-mask-image': 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)',
-        },
-      });
-    },
   ],
 } satisfies Config;

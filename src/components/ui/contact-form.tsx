@@ -4,7 +4,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { Send, Loader2, Check } from "lucide-react";
+import { Send, Loader2, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -54,15 +54,11 @@ export function ContactForm() {
     console.log(values);
     
     setStatus("success");
-    toast({
-      title: "Message Sent!",
-      description: "Thanks for reaching out. We'll get back to you shortly.",
-    });
 
     setTimeout(() => {
         form.reset();
         setStatus("idle");
-    }, 2000);
+    }, 3000);
   }
 
   return (
@@ -72,11 +68,11 @@ export function ContactForm() {
           control={form.control}
           name="name"
           render={({ field }) => (
-            <FormItem className="form-group">
+            <FormItem className="relative">
               <FormControl>
-                <Input placeholder=" " {...field} className="form-input peer" />
+                <Input placeholder=" " {...field} className="peer form-input" />
               </FormControl>
-              <label className="form-label peer-focus:-translate-y-2.5 peer-focus:scale-75 peer-focus:text-primary peer-focus:bg-card peer-focus:px-1 peer-[:not(:placeholder-shown)]:-translate-y-2.5 peer-[:not(:placeholder-shown)]:scale-75 peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:bg-card peer-[:not(:placeholder-shown)]:px-1">Full Name</label>
+               <label className="absolute pointer-events-none text-muted-foreground bg-transparent left-4 top-3 transition-all duration-300 peer-focus:-translate-y-[1.1rem] peer-focus:scale-[0.8] peer-focus:text-primary peer-focus:bg-card peer-focus:px-2 peer-[:not(:placeholder-shown)]:-translate-y-[1.1rem] peer-[:not(:placeholder-shown)]:scale-[0.8] peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:bg-card peer-[:not(:placeholder-shown)]:px-2">Full Name</label>
               <FormMessage />
             </FormItem>
           )}
@@ -85,11 +81,11 @@ export function ContactForm() {
           control={form.control}
           name="email"
           render={({ field }) => (
-            <FormItem className="form-group">
+            <FormItem className="relative">
               <FormControl>
-                <Input placeholder=" " {...field} className="form-input peer" />
+                <Input placeholder=" " {...field} className="peer form-input" />
               </FormControl>
-              <label className="form-label peer-focus:-translate-y-2.5 peer-focus:scale-75 peer-focus:text-primary peer-focus:bg-card peer-focus:px-1 peer-[:not(:placeholder-shown)]:-translate-y-2.5 peer-[:not(:placeholder-shown)]:scale-75 peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:bg-card peer-[:not(:placeholder-shown)]:px-1">Email Address</label>
+              <label className="absolute pointer-events-none text-muted-foreground bg-transparent left-4 top-3 transition-all duration-300 peer-focus:-translate-y-[1.1rem] peer-focus:scale-[0.8] peer-focus:text-primary peer-focus:bg-card peer-focus:px-2 peer-[:not(:placeholder-shown)]:-translate-y-[1.1rem] peer-[:not(:placeholder-shown)]:scale-[0.8] peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:bg-card peer-[:not(:placeholder-shown)]:px-2">Email Address</label>
               <FormMessage />
             </FormItem>
           )}
@@ -98,16 +94,16 @@ export function ContactForm() {
           control={form.control}
           name="message"
           render={({ field }) => (
-            <FormItem className="form-group">
+            <FormItem className="relative">
               <FormControl>
                 <Textarea
                   placeholder=" "
-                  className="form-input peer"
+                  className="peer form-input"
                   rows={5}
                   {...field}
                 />
               </FormControl>
-              <label className="form-label peer-focus:-translate-y-2.5 peer-focus:scale-75 peer-focus:text-primary peer-focus:bg-card peer-focus:px-1 peer-[:not(:placeholder-shown)]:-translate-y-2.5 peer-[:not(:placeholder-shown)]:scale-75 peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:bg-card peer-[:not(:placeholder-shown)]:px-1">Your Message</label>
+              <label className="absolute pointer-events-none text-muted-foreground bg-transparent left-4 top-3 transition-all duration-300 peer-focus:-translate-y-[1.1rem] peer-focus:scale-[0.8] peer-focus:text-primary peer-focus:bg-card peer-focus:px-2 peer-[:not(:placeholder-shown)]:-translate-y-[1.1rem] peer-[:not(:placeholder-shown)]:scale-[0.8] peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:bg-card peer-[:not(:placeholder-shown)]:px-2">Your Message</label>
               <FormMessage />
             </FormItem>
           )}
@@ -123,7 +119,11 @@ export function ContactForm() {
             disabled={status !== 'idle'}
         >
           {status === 'submitting' && <Loader2 className="mr-2 h-5 w-5 animate-spin-fast" />}
-          {status === 'success' && <Check className="mr-2 h-5 w-5 animate-checkmark" />}
+          {status === 'success' && (
+             <div className="relative h-5 w-5 mr-2">
+                <CheckCircle2 className="w-full h-full text-white animate-checkmark-circle" style={{ strokeDasharray: 48, strokeDashoffset: 48 }} />
+             </div>
+          )}
           {status === 'idle' && <Send className="mr-2 h-5 w-5" />}
           {status === 'submitting' ? "Sending..." : status === 'success' ? "Sent!" : "Send Inquiry"}
         </Button>
