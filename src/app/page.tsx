@@ -2,6 +2,7 @@
 import Header from '@/components/layout/header';
 import HeroSection from '@/components/sections/hero';
 import AboutSection from '@/components/sections/about';
+import ConnectSection from '@/components/sections/connect';
 import ImpactSection from '@/components/sections/impact';
 import MusicSection from '@/components/sections/music';
 import EventsContactSection from '@/components/sections/events-contact';
@@ -14,6 +15,7 @@ export default function Home() {
       <main className="flex-grow">
         <HeroSection />
         <AboutSection />
+        <ConnectSection />
         <ImpactSection />
         <MusicSection />
         <EventsContactSection />

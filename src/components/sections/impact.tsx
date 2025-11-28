@@ -116,37 +116,6 @@ export default function ImpactSection() {
         <AffiliationsMarquee />
       </div>
 
-      <div className="space-y-6 text-center">
-        <ScrollReveal>
-            <h3 className="font-headline text-xl font-semibold text-white">CONNECT</h3>
-        </ScrollReveal>
-        <ScrollReveal className="flex justify-center items-center gap-4 flex-wrap" style={{ animationDelay: '200ms'}}>
-          {SOCIAL_MEDIA_LINKS.map((social) => (
-            <a
-              key={social.name}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative w-16 h-16 glass-card rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110"
-              aria-label={social.name}
-            >
-              <Image
-                src={social.iconUrl}
-                alt={`${social.name} icon`}
-                width={28}
-                height={28}
-                className="object-contain transition-transform duration-300 group-hover:scale-110"
-              />
-               <div 
-                className="absolute inset-0 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
-                style={{
-                  boxShadow: `0 0 15px 3px ${social.color || 'hsl(var(--primary))'}`
-                }} 
-              />
-            </a>
-          ))}
-        </ScrollReveal>
-      </div>
     </section>
   );
 }
