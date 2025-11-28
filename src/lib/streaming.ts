@@ -1,29 +1,30 @@
-import { UsersIcon, RadioTowerIcon, VideoIcon } from '@/components/icons';
-import { Music2, ListMusic } from 'lucide-react';
+import { Instagram, ListMusic, Youtube } from 'lucide-react';
+import { SoundcloudIcon, SpotifyIcon, AppleMusicIcon } from '@/components/icons';
+
 
 export const STREAMING_STATS = [
   {
-    Icon: UsersIcon,
+    Icon: Instagram,
     value: '8.8K',
     label: 'Total Followers',
   },
   {
-    Icon: Music2,
+    Icon: SpotifyIcon,
     value: '171K',
     label: 'Total Streams',
   },
   {
-    Icon: ListMusic,
+    Icon: AppleMusicIcon,
     value: '29',
     label: 'Playlist Features',
   },
   {
-    Icon: RadioTowerIcon,
+    Icon: SoundcloudIcon,
     value: '306K',
     label: 'Radio Spins',
   },
   {
-    Icon: VideoIcon,
+    Icon: Youtube,
     value: '4.9M',
     label: 'Video Views',
   },
