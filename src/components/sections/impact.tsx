@@ -2,120 +2,85 @@
 'use client';
 
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
-import { AnimatedCounter } from '@/components/ui/animated-counter';
-import { STREAMING_STATS, FEATURED_PLAYLISTS } from '@/lib/streaming';
-import Image from 'next/image';
-import { AudienceList } from '@/components/ui/audience-list';
-import { LOGO_DATA } from '@/lib/logos';
-import { SOCIAL_MEDIA_LINKS } from '@/lib/data';
-import { Button } from '../ui/button';
+import { SpotifyCard } from '../ui/stats/spotify-card';
+import { ShazamCard } from '../ui/stats/shazam-card';
+import { TiktokCard } from '../ui/stats/tiktok-card';
+import { AppleMusicCard } from '../ui/stats/apple-music-card';
+import { RadioCard } from '../ui/stats/radio-card';
+import { SoundcloudCard } from '../ui/stats/soundcloud-card';
+import { MixcloudCard } from '../ui/stats/mixcloud-card';
+import { TwitterCard } from '../ui/stats/twitter-card';
 
-function StatCard({ stat }: { stat: (typeof STREAMING_STATS)[0] }) {
-  return (
-    <div className="flex flex-col items-center justify-center p-4 text-center glass-card rounded-xl">
-      <div className="relative w-12 h-12 mb-3">
-        <Image
-          src={stat.iconUrl}
-          alt={`${stat.label} icon`}
-          fill
-          className="object-contain"
-          sizes="10vw"
-        />
-      </div>
-      <span className="text-3xl font-bold font-headline text-primary">
-        <AnimatedCounter from={0} to={parseInt(stat.value.replace(/K|M/,'')) * (stat.value.includes('K') ? 1000 : stat.value.includes('M') ? 1000000 : 1)} format="short" />
-      </span>
-      <span className="mt-1 text-xs text-muted-foreground uppercase tracking-wider">{stat.label}</span>
-    </div>
-  );
-}
-
-function PlaylistMarquee() {
-  const marqueeLogos = [...FEATURED_PLAYLISTS, ...FEATURED_PLAYLISTS];
-  return (
-    <div className="relative w-full overflow-hidden mask-image-lr">
-      <div className="flex w-max animate-marquee">
-        {marqueeLogos.map((playlist, index) => (
-          <div key={`${playlist.name}-${index}`} className="mx-4 flex flex-col items-center justify-center flex-shrink-0 w-32">
-            <div className='relative w-24 h-24 rounded-lg overflow-hidden glass-card p-2'>
-              <Image
-                src={playlist.artwork}
-                alt={`${playlist.name} playlist artwork`}
-                fill
-                className="object-cover rounded-md"
-                sizes="25vw"
-              />
-            </div>
-            <p className="mt-2 text-xs text-center text-muted-foreground truncate w-full">{playlist.name}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function AffiliationsMarquee() {
-    const marqueeLogos = [...LOGO_DATA, ...LOGO_DATA];
-    return (
-      <div className="relative w-full overflow-hidden mask-image-lr">
-        <div className="flex w-max animate-marquee-reverse">
-          {marqueeLogos.map((logo, index) => (
-            <div key={`${logo.name}-${index}`} className="mx-8 flex-shrink-0 h-20 w-40 flex items-center justify-center">
-                 <Image
-                    src={logo.imageUrl || ''}
-                    alt={`${logo.name} logo`}
-                    width={140}
-                    height={50}
-                    className="object-contain max-h-14 w-auto"
-                />
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
+const AnimatedUnderline = () => (
+    <svg className="w-48 h-2 mt-2" viewBox="0 0 200 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 4 C 50 8, 150 -2, 196 4" stroke="url(#line-gradient)" strokeWidth="4" strokeLinecap="round" />
+        <defs>
+            <linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="hsl(var(--primary))" />
+                <stop offset="100%" stopColor="hsl(var(--accent))" />
+            </linearGradient>
+        </defs>
+    </svg>
+);
 
 export default function ImpactSection() {
-  return (
-    <section id="impact" className="w-full py-16 px-4 space-y-16 bg-background">
-      <ScrollReveal className="space-y-4 text-center">
-        <h2 className="font-headline text-3xl font-bold text-white">IMPACT & REACH</h2>
-        <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">
-          From packed international stages to millions of digital streams, Big Nyagz's sound is making waves across the globe.
-        </p>
-      </ScrollReveal>
-      
-      <div className="grid grid-cols-2 gap-4">
-        {STREAMING_STATS.map((stat, index) => (
-            <ScrollReveal key={stat.label} style={{animationDelay: `${index * 100}ms`}}>
-                <StatCard stat={stat} />
+    return (
+      <section id="impact" className="w-full py-16 px-4 space-y-8 bg-black/50 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[#0A0A0A] z-0"/>
+        <div className="absolute inset-0 z-[-1] parallax-bg" style={{
+          backgroundImage: `
+            radial-gradient(circle at 10% 20%, hsl(var(--primary) / 0.1), transparent 30%),
+            radial-gradient(circle at 90% 80%, hsl(var(--accent) / 0.1), transparent 30%)
+          `,
+          filter: 'blur(60px)',
+          opacity: 0.2,
+        }}/>
+         <div className="absolute inset-0 opacity-[0.02] bg-[url('data:image/svg+xml,<svg_xmlns="http://www.w3.org/2000/svg"_viewBox="0_0_32_32"_width="32"_height="32"_fill="none"><path_d="M0_32_L32_0_M-4_4_L4_-4_M28_36_L36_28"_stroke="white"/></svg>')]"/>
+        
+        <div className="relative z-10 space-y-12">
+            <ScrollReveal className="space-y-2 text-center flex flex-col items-center">
+                <h2 className="text-4xl font-bold text-white text-gradient">
+                    Impact & Reach
+                </h2>
+                <p className="text-lg text-foreground/60 max-w-prose">
+                    Global Streaming & Engagement Metrics
+                </p>
+                <AnimatedUnderline />
             </ScrollReveal>
-        ))}
-      </div>
 
-      <div className="space-y-8">
-        <ScrollReveal>
-            <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">GLOBAL AUDIENCE</h3>
-            <div className="glass-card p-6 rounded-xl">
-                <AudienceList />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-6 animate-stagger-in">
+                <ScrollReveal style={{ animationDelay: '150ms' }} className="md:col-span-2 lg:col-span-3">
+                    <SpotifyCard />
+                </ScrollReveal>
+
+                <ScrollReveal style={{ animationDelay: '300ms' }} className="md:col-span-2 lg:col-span-2">
+                    <ShazamCard />
+                </ScrollReveal>
+
+                <ScrollReveal style={{ animationDelay: '450ms' }} className="lg:row-span-2">
+                    <TiktokCard />
+                </ScrollReveal>
+                
+                <ScrollReveal style={{ animationDelay: '600ms' }}>
+                    <AppleMusicCard />
+                </ScrollReveal>
+
+                <ScrollReveal style={{ animationDelay: '750ms' }}>
+                    <RadioCard />
+                </ScrollReveal>
+                
+                <ScrollReveal style={{ animationDelay: '900ms' }}>
+                    <SoundcloudCard />
+                </ScrollReveal>
+
+                <ScrollReveal style={{ animationDelay: '1050ms' }}>
+                   <MixcloudCard />
+                </ScrollReveal>
+                 <ScrollReveal style={{ animationDelay: '1200ms' }}>
+                   <TwitterCard />
+                </ScrollReveal>
             </div>
-        </ScrollReveal>
-      </div>
-
-      <div className="space-y-8">
-        <ScrollReveal>
-            <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">PLAYLIST FEATURES</h3>
-        </ScrollReveal>
-        <PlaylistMarquee />
-      </div>
-
-      <div className="space-y-8">
-        <ScrollReveal>
-            <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">AFFILIATIONS</h3>
-        </ScrollReveal>
-        <AffiliationsMarquee />
-      </div>
-
-    </section>
-  );
-}
+        </div>
+      </section>
+    );
+  }
