@@ -19,11 +19,10 @@ function SwipeUpIndicator() {
 
 export default function HeroSection() {
     const heroImage = ASSETS.images.hero[0];
-    const logoImage = 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764281124/14d12c_85615abeb9ab4307ac5ddde2718228c4_mv2_2_rvyylr.png';
-    const [logoVisible, setLogoVisible] = useState(false);
+    const [textVisible, setTextVisible] = useState(false);
 
     useEffect(() => {
-        const timer = setTimeout(() => setLogoVisible(true), 300);
+        const timer = setTimeout(() => setTextVisible(true), 300);
         
         const handleScroll = () => {
             if (window.scrollY > 10) {
@@ -45,7 +44,7 @@ export default function HeroSection() {
     return (
         <section 
             id="home" 
-            className="relative h-[100svh] w-full flex flex-col items-center justify-center text-center overflow-hidden"
+            className="relative h-[100svh] w-full flex flex-col items-center justify-end text-center overflow-hidden"
             aria-label="Hero Section"
         >
             <div className="absolute inset-0 w-full h-full parallax-bg">
@@ -64,29 +63,15 @@ export default function HeroSection() {
             
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
 
-            <div className="relative z-10 flex flex-col items-center justify-center h-full w-full p-4">
-                <div 
+            <div className="relative z-10 w-full p-4 pb-32">
+                <h1 
                     className={cn(
-                        "transition-all duration-1000 ease-out",
-                        logoVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                        "font-headline text-5xl font-bold uppercase text-white tracking-widest text-shadow transition-all duration-1000 ease-out",
+                        textVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
                     )}
                 >
-                    <div className="relative w-48 h-24 mb-4">
-                        <Image
-                            src={logoImage}
-                            alt="Big Nyagz Logo"
-                            fill
-                            className="object-contain"
-                            priority
-                        />
-                    </div>
-                    <h1 className="font-headline text-2xl font-bold uppercase text-white tracking-wider text-shadow">
-                        The Architect of Sound
-                    </h1>
-                    <p className="mt-2 text-sm text-white/80 uppercase font-light tracking-widest text-shadow">
-                        Afro-Electronic House • Nairobi
-                    </p>
-                </div>
+                    BIG NYAGZ
+                </h1>
             </div>
             
             <SwipeUpIndicator />
