@@ -71,7 +71,7 @@ export default function StreamingSection() {
             <div className='lg:col-span-2'>
                 <ScrollReveal>
                     <h3 className="text-3xl font-headline font-semibold text-white mb-2">Key Metrics</h3>
-                    <p className="text-muted-foreground mb-6 text-sm">A snapshot of Big Nyagz's reach across major platforms.</p>
+                    <p className="text-muted-foreground mb-6 text-sm">A snapshot of Big Nyagz's reach across platforms like Spotify, Apple Music, SoundCloud, and YouTube.</p>
                 </ScrollReveal>
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {STREAMING_STATS.map((stat, index) => (
