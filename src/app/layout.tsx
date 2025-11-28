@@ -1,3 +1,4 @@
+
 import type {Metadata} from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
@@ -18,8 +19,14 @@ const spaceGrotesk = Space_Grotesk({
 
 
 export const metadata: Metadata = {
-  title: 'Nyagz EPK | Afro-Electronic House Pioneer',
+  title: 'Nyagz EPK | The Architect of Sound',
   description: 'The official Electronic Press Kit for Big Nyagz, an Afro-Electronic House pioneer from Nairobi.',
+  viewport: {
+    width: 'device-width',
+    initialScale: 1,
+    maximumScale: 1,
+  },
+  themeColor: '#111111',
 };
 
 export default function RootLayout({

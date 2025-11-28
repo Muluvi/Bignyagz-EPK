@@ -19,11 +19,8 @@ export const MUSIC_PLATFORM_LINKS: SocialLink[] = [
 
 export const NAV_LINKS = [
   { id: 'home', name: 'Home' },
-  { id: 'biography', name: 'Biography' },
-  { id: 'connect', name: 'Connect' },
-  { id: 'figures', name: 'Figures' },
-  { id: 'releases', name: 'Music' },
-  { id: 'affiliations', name: 'Affiliations' },
-  { id: 'events', name: 'Events' },
+  { id: 'about', name: 'About' },
+  { id: 'impact', name: 'Impact' },
+  { id: 'music', name: 'Music' },
   { id: 'contact', name: 'Contact' },
 ];

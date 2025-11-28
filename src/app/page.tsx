@@ -1,13 +1,11 @@
 
 import Header from '@/components/layout/header';
 import HeroSection from '@/components/sections/hero';
-import ReleasesSection from '@/components/sections/releases';
-import EventsSection from '@/components/sections/events';
-import StreamingSection from '@/components/sections/streaming';
-import BiographySection from '@/components/sections/biography';
+import AboutSection from '@/components/sections/about';
+import ImpactSection from '@/components/sections/impact';
+import MusicSection from '@/components/sections/music';
+import EventsContactSection from '@/components/sections/events-contact';
 import Footer from '@/components/layout/footer';
-import AffiliationsSection from '@/components/sections/affiliations';
-import ConnectSection from '@/components/sections/connect';
 
 export default function Home() {
   return (
@@ -15,12 +13,10 @@ export default function Home() {
       <Header />
       <main className="flex-grow">
         <HeroSection />
-        <BiographySection />
-        <ConnectSection />
-        <StreamingSection />
-        <ReleasesSection />
-        <AffiliationsSection />
-        <EventsSection />
+        <AboutSection />
+        <ImpactSection />
+        <MusicSection />
+        <EventsContactSection />
       </main>
       <Footer />
     </div>
