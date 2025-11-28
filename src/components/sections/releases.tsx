@@ -122,8 +122,8 @@ export default function ReleasesSection() {
     >
       <div className="container mx-auto px-4">
         <ScrollReveal>
-          <h2 className="text-4xl md:text-5xl font-headline text-center font-bold text-white mb-20 section-header-underline">
-            Music & Performance
+          <h2 className="section-header-underline text-4xl md:text-5xl font-headline text-center font-bold text-white mb-20">
+            Music &amp; Performance
           </h2>
         </ScrollReveal>
 
@@ -131,7 +131,7 @@ export default function ReleasesSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-24">
             <ScrollReveal className="lg:col-span-2">
-                <h3 className="text-2xl font-semibold text-white mb-6">Other Releases</h3>
+                <h3 className="text-3xl font-headline font-semibold text-white mb-6">Discography</h3>
                 <div className="flex snap-x snap-mandatory overflow-x-auto pb-8 gap-8 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-primary/50">
                     {otherReleases.map(release => (
                     <ReleaseCard key={release.id} release={release} />
@@ -140,7 +140,7 @@ export default function ReleasesSection() {
             </ScrollReveal>
 
             <ScrollReveal className="lg:col-span-1">
-                 <h3 className="text-2xl font-semibold text-white mb-6">Performance Highlights</h3>
+                 <h3 className="text-3xl font-headline font-semibold text-white mb-6">Track Highlights</h3>
                  <p className="text-muted-foreground mb-6 text-sm">
                     A weighted index of streams, saves, and audience retention.
                 </p>

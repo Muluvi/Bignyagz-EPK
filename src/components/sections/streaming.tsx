@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { STREAMING_STATS, FEATURED_PLAYLISTS } from '@/lib/streaming';
+import { STREAMING_STATS } from '@/lib/streaming';
 import { SOCIAL_LINKS } from '@/lib/data';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { AnimatedCounter } from '../ui/animated-counter';
@@ -63,7 +63,7 @@ export default function StreamingSection() {
     >
       <div className="container mx-auto px-4">
         <ScrollReveal>
-          <h2 className="section-header-underline mb-20 text-center text-4xl font-bold text-white md:text-5xl">
+          <h2 className="section-header-underline text-4xl md:text-5xl font-headline text-center font-bold text-white mb-20">
             Digital Footprint
           </h2>
         </ScrollReveal>
@@ -71,7 +71,7 @@ export default function StreamingSection() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div className='lg:col-span-2'>
                 <ScrollReveal>
-                    <h3 className="text-2xl font-semibold text-white mb-6">Key Metrics</h3>
+                    <h3 className="text-3xl font-headline font-semibold text-white mb-6">Key Metrics</h3>
                 </ScrollReveal>
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {STREAMING_STATS.map((stat, index) => (
@@ -85,7 +85,7 @@ export default function StreamingSection() {
                     ))}
                 </div>
                  <ScrollReveal className="mt-12">
-                    <h3 className="text-2xl font-semibold text-white mb-6">Follow Me</h3>
+                    <h3 className="text-3xl font-headline font-semibold text-white mb-6">Socials</h3>
                     <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8 glass-card p-8 rounded-lg">
                         {SOCIAL_LINKS.map((link) => (
                         <SocialIcon key={link.name} link={link} />
@@ -95,7 +95,7 @@ export default function StreamingSection() {
             </div>
             <div className="lg:col-span-1">
                  <ScrollReveal>
-                    <h3 className="text-2xl font-semibold text-white mb-6">Global Audience</h3>
+                    <h3 className="text-3xl font-headline font-semibold text-white mb-6">Global Audience</h3>
                     <div className="glass-card p-4 rounded-lg">
                         <p className="text-center text-muted-foreground mb-4 text-sm px-4">
                             Audience concentration by country, based on streaming and social media data.

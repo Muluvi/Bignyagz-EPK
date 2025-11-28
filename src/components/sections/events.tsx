@@ -36,7 +36,7 @@ export default function EventsSection() {
             <ParallaxHero />
             <div className="relative z-10 w-full md:w-1/2 lg:w-1/3 p-8 md:p-12">
                 <h2 className="text-4xl font-headline font-bold text-white mb-6">
-                  Head of Events at Masshouse
+                  Curated by Masshouse
                 </h2>
                 <p className="text-foreground/80 leading-relaxed" style={{ lineHeight: 1.8 }}>
                   Beyond the decks, Big Nyagz is a pivotal force in Nairobi's electronic music scene as the Head of Events for Masshouse. He meticulously curates and executes unforgettable experiences, blending international talent with local culture.
@@ -54,7 +54,7 @@ export default function EventsSection() {
         </ScrollReveal>
 
         <ScrollReveal>
-          <h2 className="text-4xl md:text-5xl font-headline text-center font-bold text-white mb-20 section-header-underline">
+          <h2 className="section-header-underline text-4xl md:text-5xl font-headline text-center font-bold text-white mb-20">
             Event Highlights
           </h2>
         </ScrollReveal>

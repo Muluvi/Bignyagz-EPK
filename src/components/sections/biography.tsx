@@ -35,7 +35,7 @@ export default function BiographySection() {
            />
           <div className="relative container mx-auto px-4 md:px-12">
             <ScrollReveal>
-              <h2 className="text-4xl md:text-5xl font-headline font-bold text-white mb-8">
+              <h2 className="section-header-underline text-4xl md:text-5xl font-headline font-bold text-white mb-8">
                 Biography
               </h2>
             </ScrollReveal>
@@ -54,7 +54,7 @@ export default function BiographySection() {
             <ScrollReveal>
               <Blockquote className="my-12 md:my-20">
                   <p className="text-2xl md:text-3xl font-headline italic text-primary">
-                      Euphoric peaks and intense rhythms woven into a captivating sonic tapestry.
+                      "Euphoric peaks and intense rhythms woven into a captivating sonic tapestry."
                   </p>
               </Blockquote>
             </ScrollReveal>
