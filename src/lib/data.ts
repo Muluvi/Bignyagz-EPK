@@ -12,10 +12,11 @@ export const SOCIAL_MEDIA_LINKS: SocialLink[] = [
 
 export const MUSIC_PLATFORM_LINKS: SocialLink[] = [
   { name: 'SoundCloud', url: 'https://tr.ee/QeRqbWqT0a', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657618/6862469207e5d6b29127bc31_791ac3ab0dddebdbe93c67a87e9cdd28_cloudmark-white-transparent_fs4zcw.png', color: '#FF5500' },
-  { name: 'Spotify', url: 'https://tr.ee/BOTGt4CXqO', iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Spotify_logo_without_text.svg/2048px-Spotify_logo_without_text.svg.png', color: '#1DB954' },
-  { name: 'AppleMusic', url: 'https://tr.ee/9EdFMRCk0Q', iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Apple_Music_icon.svg/1024px-Apple_Music_icon.svg.png', color: '#FA586A' },
+  { name: 'Spotify', url: 'https://tr.ee/BOTGt4CXqO', iconUrl: 'https://storage.googleapis.com/pr-newsroom-wp/1/2023/05/Spotify_Logo_RGB_White.png', color: '#1DB954' },
+  { name: 'Apple Music', url: 'https://tr.ee/9EdFMRCk0Q', iconUrl: 'https://www.apple.com/v/apple-music/s/images/shared/og_image.png?202407221331', color: '#FA586A' },
   { name: 'Mixcloud', url: 'https://tr.ee/kjZsePxdGc', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590483/Mixcloud_id4qW2-I7h_0_qokvrp.png', color: '#52AAD8' },
 ];
+
 
 export const NAV_LINKS = [
   { id: 'home', name: 'Home' },
