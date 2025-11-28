@@ -117,17 +117,21 @@ function MobileMenu({
         >
             <div 
                 className={cn(
-                    "fixed top-0 right-0 h-full w-full max-w-xs bg-background/95 shadow-2xl transition-transform duration-300 ease-in-out",
+                    "fixed top-0 right-0 h-full w-full max-w-xs bg-background/95 shadow-2xl transition-transform duration-300 ease-in-out flex flex-col",
                     isOpen ? "translate-x-0" : "translate-x-full"
                 )}
                 onClick={(e) => e.stopPropagation()}
             >
-                <div className="flex justify-end items-center p-4 border-b border-white/10">
+                <div className="flex justify-between items-center p-4 border-b border-white/10">
+                     <div className='text-left'>
+                        <h3 className="font-headline text-lg font-bold text-white">BIG NYAGZ</h3>
+                        <p className="text-xs text-muted-foreground">The Architect of Sound</p>
+                    </div>
                     <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close menu">
                         <X className="h-6 w-6" />
                     </Button>
                 </div>
-                <nav className="flex flex-col items-center justify-center h-full -mt-16">
+                <nav className="flex flex-col items-center justify-center flex-1">
                     {NAV_LINKS.map((link) => (
                         <a
                             key={link.id}
