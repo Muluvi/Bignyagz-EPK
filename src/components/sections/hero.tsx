@@ -17,7 +17,10 @@ function SwipeUpIndicator() {
 }
 
 export default function HeroSection() {
+    const [isMounted, setIsMounted] = useState(false);
+    
     useEffect(() => {
+        setIsMounted(true);
         const handleScroll = () => {
             if (window.scrollY > 10) {
                 if (navigator.vibrate) {
@@ -47,9 +50,11 @@ export default function HeroSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
 
             <div className="relative z-10 w-full p-4 pb-32">
-                <h1 
-                    className="font-headline text-5xl font-bold uppercase text-white tracking-widest text-shadow animate-slide-up-fade-in"
-                    style={{ animationDelay: '500ms' }}
+                 <h1 
+                    className={cn(
+                        "font-headline text-5xl font-bold uppercase text-white tracking-widest text-shadow transition-all duration-1000",
+                        isMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+                    )}
                 >
                     BIG NYAGZ
                 </h1>

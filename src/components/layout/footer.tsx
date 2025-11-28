@@ -45,7 +45,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="border-t border-white/10 pt-8 text-center text-xs text-muted-foreground">
-          <p>&copy; {currentYear} BIG NYAGZ. All Rights Reserved.</p>
+          <p>&copy; {currentYear || new Date().getFullYear()} BIG NYAGZ. All Rights Reserved.</p>
           <p className="mt-2">
             Designed & Developed with{' '}
             <a

@@ -10,11 +10,18 @@ import {
 } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
 import { cn } from '@/lib/utils';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
 export default function HeroCarousel() {
   const [api, setApi] = useState<any>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const autoplay = useRef(
+    Autoplay({
+      delay: 1000,
+      stopOnInteraction: false,
+      playOnInit: true,
+    })
+  );
 
   useEffect(() => {
     if (!api) return;
@@ -36,13 +43,7 @@ export default function HeroCarousel() {
       <Carousel
         setApi={setApi}
         className="w-full h-full"
-        plugins={[
-          Autoplay({
-            delay: 1000,
-            stopOnInteraction: false,
-            playOnInit: true,
-          }),
-        ]}
+        plugins={[autoplay.current]}
         opts={{
           loop: true,
           duration: 40,

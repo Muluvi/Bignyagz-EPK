@@ -7,6 +7,11 @@ export function useScrollSpy(
   options?: IntersectionObserverInit
 ) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const optionsWithDefaults = useMemo(
     () => ({
@@ -18,6 +23,8 @@ export function useScrollSpy(
   );
 
   useEffect(() => {
+    if (!isMounted) return;
+
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -55,7 +62,7 @@ export function useScrollSpy(
     return () => {
       elements.forEach((element) => observer.unobserve(element));
     };
-  }, [selectors, optionsWithDefaults]);
+  }, [selectors, optionsWithDefaults, isMounted]);
 
   return activeId;
 }

@@ -9,14 +9,15 @@ import type { SocialLink } from '@/lib/types';
 
 function ConnectMarquee() {
   const [shuffledLinks, setShuffledLinks] = useState<SocialLink[]>([]);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    // Client-side shuffle to avoid hydration mismatch
+    setIsMounted(true);
     const shuffled = [...ALL_PLATFORM_LINKS].sort(() => Math.random() - 0.5);
     setShuffledLinks([...shuffled, ...shuffled]);
   }, []);
 
-  if (shuffledLinks.length === 0) {
+  if (!isMounted) {
     return null; // Or a loading skeleton
   }
 

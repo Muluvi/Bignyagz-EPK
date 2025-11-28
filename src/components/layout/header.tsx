@@ -9,21 +9,34 @@ import { NAV_LINKS } from '@/lib/data';
 import { useScrollSpy } from '@/hooks/use-scroll-spy';
 
 function ScrollProgressBar() {
-  return (
-    <div
-      className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-primary to-accent origin-left"
-      style={{
-        animation: 'scroll-progress auto linear',
-        animationTimeline: 'scroll(root)',
-      }}
-    />
-  );
+    const [progress, setProgress] = useState(0);
+
+    useEffect(() => {
+        const updateScrollProgress = () => {
+            const scrollProgress = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (scrollProgress / docHeight) * 100;
+            setProgress(scrolled);
+        };
+
+        window.addEventListener('scroll', updateScrollProgress);
+        return () => window.removeEventListener('scroll', updateScrollProgress);
+    }, []);
+
+    return (
+        <div
+            className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-primary to-accent origin-left"
+            style={{ width: `${progress}%` }}
+        />
+    );
 }
 
 function BackToTopButton() {
     const [isVisible, setIsVisible] = useState(false);
+    const [isMounted, setIsMounted] = useState(false);
 
     useEffect(() => {
+        setIsMounted(true);
         const toggleVisibility = () => {
             if (window.scrollY > window.innerHeight * 0.8) {
                 setIsVisible(true);
@@ -33,6 +46,7 @@ function BackToTopButton() {
         };
 
         window.addEventListener('scroll', toggleVisibility, { passive: true });
+        toggleVisibility();
 
         return () => window.removeEventListener('scroll', toggleVisibility);
     }, []);
@@ -46,6 +60,8 @@ function BackToTopButton() {
             behavior: 'smooth',
         });
     };
+
+    if (!isMounted) return null;
 
     return (
         <Button
