@@ -14,7 +14,7 @@ const ConnectCard = ({ link }: { link: SocialLink }) => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={link.name}
-      className="group relative flex h-28 w-28 md:h-32 md:w-32 items-center justify-center rounded-xl glass-card p-4 transition-all duration-300 ease-in-out hover:!scale-110 hover:border-primary/50 border border-transparent"
+      className="group relative flex h-28 w-28 flex-shrink-0 items-center justify-center rounded-xl p-4 transition-all duration-300 ease-in-out hover:!scale-110 glass-card"
       style={{'--glow-color': link.color} as React.CSSProperties}
     >
       <div 
@@ -28,15 +28,26 @@ const ConnectCard = ({ link }: { link: SocialLink }) => {
         alt={`${link.name} logo`} 
         width={64} 
         height={64} 
-        className="h-12 w-12 md:h-16 md:w-16 object-contain text-white/80 transition-transform duration-300 group-hover:scale-105" 
+        className="h-12 w-12 object-contain text-white/80 transition-transform duration-300 group-hover:scale-105" 
       />
     </a>
   );
 };
 
-export default function ConnectSection() {
-  const allLinks = [...SOCIAL_MEDIA_LINKS, ...MUSIC_PLATFORM_LINKS];
+const ConnectMarquee = ({ links, reverse = false }: { links: SocialLink[], reverse?: boolean }) => {
+    const marqueeLinks = [...links, ...links, ...links];
+    return (
+        <div className={cn("flex", reverse ? "animate-marquee-reverse" : "animate-marquee")}>
+            {marqueeLinks.map((link, index) => (
+                <div key={`${link.name}-${index}`} className="mx-3">
+                    <ConnectCard link={link} />
+                </div>
+            ))}
+        </div>
+    )
+}
 
+export default function ConnectSection() {
   return (
     <section id="connect" className="relative overflow-hidden py-16 sm:py-24 animate-connect-bg">
       <div className="container mx-auto px-4">
@@ -47,12 +58,15 @@ export default function ConnectSection() {
         </ScrollReveal>
 
         <ScrollReveal style={{ animationDelay: '200ms' }}>
-          <div className="mx-auto max-w-4xl">
-            <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-              {allLinks.map((link, index) => (
-                <ConnectCard key={index} link={link} />
-              ))}
+          <div className="relative w-full overflow-hidden group/marquee space-y-6">
+            <div className="group-hover/marquee:[animation-play-state:paused]">
+                <ConnectMarquee links={SOCIAL_MEDIA_LINKS} />
             </div>
+            <div className="group-hover/marquee:[animation-play-state:paused]">
+                <ConnectMarquee links={MUSIC_PLATFORM_LINKS} reverse />
+            </div>
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-background to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-background to-transparent" />
           </div>
         </ScrollReveal>
       </div>
