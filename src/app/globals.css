@@ -57,6 +57,7 @@
   body {
     @apply bg-background text-foreground;
     -webkit-tap-highlight-color: transparent;
+    background-image: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--card)) 100%);
   }
   html {
     scroll-behavior: smooth;
@@ -203,8 +204,6 @@
     }
   }
   .animate-checkmark-circle {
-    stroke-dasharray: 48;
-    stroke-dashoffset: 48;
     animation: checkmark-circle 0.5s ease-out forwards;
   }
   .animate-checkmark-check {
