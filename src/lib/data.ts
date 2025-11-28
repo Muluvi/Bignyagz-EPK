@@ -16,6 +16,8 @@ export const MUSIC_PLATFORM_LINKS: SocialLink[] = [
   { name: 'Mixcloud', url: 'https://tr.ee/kjZsePxdGc', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590483/Mixcloud_id4qW2-I7h_0_qokvrp.png', color: '#52AAD8' },
 ];
 
+export const ALL_PLATFORM_LINKS: SocialLink[] = [...SOCIAL_MEDIA_LINKS, ...MUSIC_PLATFORM_LINKS];
+
 
 export const NAV_LINKS = [
   { id: 'home', name: 'Home' },

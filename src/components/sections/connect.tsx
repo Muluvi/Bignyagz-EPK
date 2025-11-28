@@ -2,11 +2,11 @@
 'use client';
 
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
-import { SOCIAL_MEDIA_LINKS, MUSIC_PLATFORM_LINKS } from '@/lib/data';
+import { ALL_PLATFORM_LINKS } from '@/lib/data';
 import Image from 'next/image';
 
-function SocialMarquee() {
-  const marqueeItems = [...SOCIAL_MEDIA_LINKS, ...SOCIAL_MEDIA_LINKS];
+function ConnectMarquee() {
+  const marqueeItems = [...ALL_PLATFORM_LINKS, ...ALL_PLATFORM_LINKS];
   return (
     <div className="relative w-full overflow-hidden mask-image-lr py-4">
       <div className="flex w-max animate-marquee">
@@ -22,14 +22,14 @@ function SocialMarquee() {
             <Image
                 src={item.iconUrl || ''}
                 alt={`${item.name} logo`}
-                width={120}
+                width={140}
                 height={50}
                 className="object-contain max-h-12 w-auto transition-transform duration-300 group-hover:scale-110"
             />
             <div 
               className="absolute inset-0 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
               style={{
-                boxShadow: `0 0 30px 6px ${item.color || 'hsl(var(--primary))'}`
+                boxShadow: `0 0 40px 8px ${item.color || 'hsl(var(--primary))'}`
               }} 
             />
           </a>
@@ -39,39 +39,6 @@ function SocialMarquee() {
   );
 }
 
-function MusicMarquee() {
-    const marqueeItems = [...MUSIC_PLATFORM_LINKS, ...MUSIC_PLATFORM_LINKS];
-    return (
-      <div className="relative w-full overflow-hidden mask-image-lr py-4">
-        <div className="flex w-max animate-marquee-reverse">
-          {marqueeItems.map((item, index) => (
-            <a
-              key={`${item.name}-${index}`}
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mx-12 flex-shrink-0 h-20 w-40 flex items-center justify-center group transition-all duration-300"
-              aria-label={item.name}
-            >
-              <Image
-                  src={item.iconUrl || ''}
-                  alt={`${item.name} logo`}
-                  width={140}
-                  height={50}
-                  className="object-contain max-h-12 w-auto transition-transform duration-300 group-hover:scale-110"
-              />
-               <div 
-                className="absolute inset-0 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
-                style={{
-                  boxShadow: `0 0 30px 6px ${item.color || 'hsl(var(--primary))'}`
-                }} 
-              />
-            </a>
-          ))}
-        </div>
-      </div>
-    );
-  }
 
 export default function ConnectSection() {
   return (
@@ -84,17 +51,7 @@ export default function ConnectSection() {
       </ScrollReveal>
 
       <div className="space-y-8">
-        <ScrollReveal>
-            <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">SOCIAL MEDIA</h3>
-        </ScrollReveal>
-        <SocialMarquee />
-      </div>
-
-      <div className="space-y-8">
-        <ScrollReveal>
-            <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">STREAMING PLATFORMS</h3>
-        </ScrollReveal>
-        <MusicMarquee />
+        <ConnectMarquee />
       </div>
     </section>
   );
