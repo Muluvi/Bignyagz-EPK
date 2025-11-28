@@ -2,10 +2,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { NAV_LINKS } from '@/lib/data';
+import { useScrollSpy } from '@/hooks/use-scroll-spy';
 
 function ScrollProgressBar() {
   return (
@@ -17,6 +18,71 @@ function ScrollProgressBar() {
       }}
     />
   );
+}
+
+function BackToTopButton() {
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        const toggleVisibility = () => {
+            if (window.scrollY > window.innerHeight * 0.8) {
+                setIsVisible(true);
+            } else {
+                setIsVisible(false);
+            }
+        };
+
+        window.addEventListener('scroll', toggleVisibility);
+
+        return () => window.removeEventListener('scroll', toggleVisibility);
+    }, []);
+
+    const scrollToTop = () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth',
+        });
+    };
+
+    return (
+        <Button
+            size="icon"
+            onClick={scrollToTop}
+            aria-label="Scroll to top"
+            className={cn(
+                'fixed bottom-4 right-4 z-50 rounded-full bg-primary/80 text-primary-foreground backdrop-blur-sm transition-all duration-300 hover:bg-primary',
+                isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
+            )}
+        >
+            <ArrowUp className="h-6 w-6" />
+        </Button>
+    );
+}
+
+function NavDots() {
+    const sectionIds = NAV_LINKS.map(link => link.id);
+    const activeId = useScrollSpy(sectionIds);
+
+    return (
+        <nav className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-3">
+            {NAV_LINKS.map(link => (
+                <a 
+                    key={link.id} 
+                    href={`#${link.id}`} 
+                    className="relative flex items-center group"
+                    aria-label={`Scroll to ${link.name} section`}
+                >
+                    <div className={cn(
+                        "w-2.5 h-2.5 rounded-full bg-white/50 transition-all duration-300 group-hover:bg-primary group-hover:scale-125",
+                        activeId === link.id && 'scale-150 bg-primary shadow-[0_0_10px_2px] shadow-primary/50'
+                    )} />
+                     <span className="absolute right-full mr-3 px-2 py-1 rounded-md bg-card/80 text-xs text-foreground whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                        {link.name}
+                    </span>
+                </a>
+            ))}
+        </nav>
+    );
 }
 
 function MobileMenu({
@@ -65,6 +131,15 @@ function MobileMenu({
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -77,12 +152,10 @@ export default function Header() {
   return (
     <>
       <header
-        className='fixed top-0 left-0 w-full z-40'
-        style={{
-          animation: 'scroll-header-background auto linear',
-          animationTimeline: 'scroll(root)',
-          animationRange: '0 50px',
-        }}
+        className={cn(
+            'fixed top-0 left-0 w-full z-40 transition-all duration-300',
+            isScrolled ? 'bg-background/80 backdrop-blur-lg' : 'bg-transparent'
+        )}
       >
         <div className="mx-auto px-4 w-full max-w-screen-xl">
           <div className="relative flex h-16 items-center justify-end">
@@ -97,11 +170,14 @@ export default function Header() {
                     <Menu className="h-8 w-8" />
                 </Button>
             </div>
+            {/* Desktop Nav can go here if needed in future */}
           </div>
         </div>
-        <ScrollProgressBar />
+        {isScrolled && <ScrollProgressBar />}
       </header>
       <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
+      <NavDots />
+      <BackToTopButton />
     </>
   );
 }
