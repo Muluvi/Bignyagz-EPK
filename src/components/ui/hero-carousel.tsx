@@ -50,13 +50,13 @@ export default function HeroCarousel() {
       >
         <CarouselContent className="h-full">
           {ASSETS.images.hero.map((image, index) => (
-            <CarouselItem key={index} className="h-full">
+            <CarouselItem key={index} className="h-full will-change-transform">
               <div className={cn("relative w-full h-full overflow-hidden")}>
                 <Image
                   src={image.url}
                   alt={image.alt}
                   fill
-                  priority={index === 0}
+                  priority={true}
                   className={cn(
                     "object-cover transition-all duration-[8s] ease-in-out",
                     activeIndex === index ? 'scale-110' : 'scale-100'
