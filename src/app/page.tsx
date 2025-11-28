@@ -5,10 +5,7 @@ import EventsSection from '@/components/sections/events';
 import StreamingSection from '@/components/sections/streaming';
 import BiographySection from '@/components/sections/biography';
 import Footer from '@/components/layout/footer';
-import PerformanceSection from '@/components/sections/performance';
 import AffiliationsSection from '@/components/sections/affiliations';
-import SocialsSection from '@/components/sections/socials';
-import { AudienceSection } from '@/components/sections/audience';
 
 export default function Home() {
   return (
@@ -18,10 +15,7 @@ export default function Home() {
         <HeroSection />
         <BiographySection />
         <StreamingSection />
-        <AudienceSection />
-        <SocialsSection />
         <ReleasesSection />
-        <PerformanceSection />
         <AffiliationsSection />
         <EventsSection />
       </main>

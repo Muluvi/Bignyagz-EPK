@@ -10,11 +10,8 @@ import { useScrollSpy } from '@/hooks/use-scroll-spy';
 const NAV_LINKS = [
   { id: 'home', name: 'Home' },
   { id: 'biography', name: 'Biography' },
-  { id: 'streaming', name: 'Figures' },
-  { id: 'audience', name: 'Audience' },
-  { id: 'socials', name: 'Socials' },
+  { id: 'figures', name: 'Figures' },
   { id: 'releases', name: 'Music' },
-  { id: 'performance', name: 'Performance' },
   { id: 'affiliations', name: 'Affiliations' },
   { id: 'events', name: 'Events' },
   { id: 'contact', name: 'Contact' },

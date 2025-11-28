@@ -2,10 +2,12 @@
 
 import Image from 'next/image';
 import { RELEASES, STREAMING_PLATFORMS, type Release } from '@/lib/releases';
+import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { SoundcloudWave } from '../icons';
 import { ScrollReveal } from '../ui/scroll-reveal';
+import { Progress } from '@/components/ui/progress';
 
 function ReleaseCard({ release, isFeatured }: { release: Release; isFeatured?: boolean }) {
   return (
@@ -94,6 +96,21 @@ function FeaturedTrackSpotlight() {
   );
 }
 
+function TrackPerformanceCard({ track }: { track: (typeof PERFORMANCE_HIGHLIGHTS)[0] }) {
+    return (
+        <div className="glass-card p-6 rounded-lg">
+            <div className="flex justify-between items-start mb-2">
+                <div className="truncate pr-4">
+                    <p className="font-semibold text-white truncate text-lg">{track.title}</p>
+                    {track.artists && <p className="text-sm text-muted-foreground truncate">{track.artists}</p>}
+                </div>
+                <p className="text-2xl font-bold text-primary flex-shrink-0">{track.performanceIndex}%</p>
+            </div>
+            <Progress value={track.performanceIndex} className="h-2 mt-4" />
+        </div>
+    );
+}
+
 export default function ReleasesSection() {
   const featuredRelease = RELEASES.find(r => r.featured);
   const otherReleases = RELEASES.filter(r => r.id !== featuredRelease?.id);
@@ -106,19 +123,36 @@ export default function ReleasesSection() {
       <div className="container mx-auto px-4">
         <ScrollReveal>
           <h2 className="text-4xl md:text-5xl font-headline text-center font-bold text-white mb-20 section-header-underline">
-            Music & Releases
+            Music & Performance
           </h2>
         </ScrollReveal>
 
         {featuredRelease && <FeaturedTrackSpotlight />}
 
-        <ScrollReveal className="mt-24">
-          <div className="flex snap-x snap-mandatory overflow-x-auto pb-8 gap-8 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-primary/50">
-            {otherReleases.map(release => (
-              <ReleaseCard key={release.id} release={release} />
-            ))}
-          </div>
-        </ScrollReveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-24">
+            <ScrollReveal className="lg:col-span-2">
+                <h3 className="text-2xl font-semibold text-white mb-6">Other Releases</h3>
+                <div className="flex snap-x snap-mandatory overflow-x-auto pb-8 gap-8 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-primary/50">
+                    {otherReleases.map(release => (
+                    <ReleaseCard key={release.id} release={release} />
+                    ))}
+                </div>
+            </ScrollReveal>
+
+            <ScrollReveal className="lg:col-span-1">
+                 <h3 className="text-2xl font-semibold text-white mb-6">Performance Highlights</h3>
+                 <p className="text-muted-foreground mb-6 text-sm">
+                    A weighted index of streams, saves, and audience retention.
+                </p>
+                 <div className="grid grid-cols-1 gap-4">
+                    {PERFORMANCE_HIGHLIGHTS.slice(0, 5).map((track, index) => (
+                        <ScrollReveal key={track.title} style={{ animationDelay: `${index * 100}ms` }}>
+                            <TrackPerformanceCard track={track} />
+                        </ScrollReveal>
+                    ))}
+                </div>
+            </ScrollReveal>
+        </div>
       </div>
     </section>
   );
