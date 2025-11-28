@@ -1,3 +1,4 @@
+
 import { SOCIAL_MEDIA_LINKS } from '@/lib/data';
 import HeroCarousel from '@/components/ui/hero-carousel';
 import { ChevronDown } from 'lucide-react';
@@ -28,6 +29,7 @@ export default function HeroSection() {
         }}
       />
       <div className="relative z-10 flex flex-col items-center p-4 pb-24 md:pb-32 w-full">
+        <div className="flex-grow" />
         <ScrollReveal>
           <h1 
             className="font-headline text-5xl md:text-8xl font-bold uppercase text-white"

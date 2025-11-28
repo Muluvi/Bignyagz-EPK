@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -26,7 +27,7 @@ function LogoCard({ logo }: { logo: LogoData }) {
 
 export default function AffiliationsSection() {
   return (
-    <section id="affiliations" className="py-24 sm:py-32 bg-background/90">
+    <section id="affiliations" className="py-16 sm:py-24 bg-background/90">
       <div className="container mx-auto px-4">
         <ScrollReveal>
           <h2 className="section-header-underline mb-12 md:mb-20 text-center text-4xl font-bold text-white md:text-5xl">

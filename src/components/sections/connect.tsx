@@ -38,7 +38,7 @@ export default function ConnectSection() {
   const allLinks = [...SOCIAL_MEDIA_LINKS, ...MUSIC_PLATFORM_LINKS];
 
   return (
-    <section id="connect" className="relative overflow-hidden py-24 sm:py-32 animate-connect-bg">
+    <section id="connect" className="relative overflow-hidden py-16 sm:py-24 animate-connect-bg">
       <div className="container mx-auto px-4">
         <ScrollReveal>
           <h2 className="section-header-underline mb-16 text-center text-4xl font-bold text-white md:text-5xl">

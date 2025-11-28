@@ -21,7 +21,7 @@ export default function BiographySection() {
   return (
     <section 
       id="biography" 
-      className="relative text-foreground overflow-hidden py-24 sm:py-32"
+      className="relative text-foreground overflow-hidden py-16 sm:py-24"
     >
       <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
 

@@ -130,7 +130,6 @@ export default function Header() {
               className="flex items-center gap-2 text-white/80 transition-opacity hover:text-white"
             >
               <Music className="h-6 w-6 md:h-8 md:w-8" />
-              <span className="font-headline text-lg md:text-xl font-bold">BIG NYAGZ</span>
             </a>
             <nav className="hidden md:flex items-center gap-2">
               {NAV_LINKS.map((link) => (

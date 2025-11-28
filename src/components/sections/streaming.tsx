@@ -52,7 +52,7 @@ export default function StreamingSection() {
   return (
     <section 
       id="figures" 
-      className="py-24 sm:py-32 bg-background/90"
+      className="py-16 sm:py-24 bg-background/90"
     >
       <div className="container mx-auto px-4">
         <ScrollReveal>

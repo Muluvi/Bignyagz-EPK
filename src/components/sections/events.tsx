@@ -1,3 +1,4 @@
+
 'use client';
 
 import { placeholderImages } from '@/lib/placeholder-images';
@@ -28,7 +29,7 @@ export default function EventsSection() {
   return (
     <section 
       id="events" 
-      className="py-24 sm:py-32 bg-background"
+      className="py-16 sm:py-24 bg-background"
     >
       <div className="container mx-auto px-4">
         <ScrollReveal>

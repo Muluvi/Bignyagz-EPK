@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -118,7 +119,7 @@ export default function ReleasesSection() {
   return (
     <section 
       id="releases" 
-      className="py-24 sm:py-32 bg-background/80"
+      className="py-16 sm:py-24 bg-background/80"
     >
       <div className="container mx-auto px-4">
         <ScrollReveal>
