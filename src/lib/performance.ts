@@ -7,44 +7,43 @@ export type TrackHighlight = {
 
 export const PERFORMANCE_HIGHLIGHTS: TrackHighlight[] = [
     {
-        title: 'Falaa',
-        artists: 'Big L.K + S.E (Shifuna) & Victor Ghambi',
-        performanceIndex: 37,
+        title: 'VIRINGO by Masshouse Live',
+        performanceIndex: 95,
     },
     {
-        title: 'Lisusu',
-        performanceIndex: 35,
+        title: 'DWANA IN THE WILD by Gondwana KE',
+        performanceIndex: 92,
     },
     {
-        title: 'SAY MY NAME',
-        performanceIndex: 33,
+        title: 'ADUMA PRESENTS by ADUMA',
+        performanceIndex: 88,
     },
     {
-        title: 'Rusinga',
-        performanceIndex: 31,
+        title: 'KALEIDOSCOPE FESTIVAL - Watamu, Kenya',
+        performanceIndex: 85,
     },
     {
-        title: 'Hakuna Matata',
-        performanceIndex: 30,
+        title: 'BENEATH THE BAOBABS FESTIVAL - Kilifi, Kenya',
+        performanceIndex: 82,
     },
     {
-        title: 'Hii MPOF',
-        performanceIndex: 29,
+        title: 'GONDWANA x KOMPLEX x MIXMAG',
+        performanceIndex: 78,
     },
     {
-        title: 'Tuhiteki',
-        performanceIndex: 28,
+        title: 'SEVEN ISLANDS FESTIVAL - Watamu, Kenya',
+        performanceIndex: 75,
     },
     {
-        title: 'Project Love – Rido',
-        performanceIndex: 23,
+        title: 'TEMPO by WeOutside.',
+        performanceIndex: 70,
     },
     {
-        title: 'Popa',
-        performanceIndex: 21,
+        title: 'KENYA NIGHTS pres• DA MIKE',
+        performanceIndex: 68,
     },
     {
-        title: 'Kilonova Instrumental Mix',
-        performanceIndex: 19,
+        title: 'KENYA NIGHTS pres• HIGHGROUND with Nitefreak and Diplo',
+        performanceIndex: 65,
     },
 ];

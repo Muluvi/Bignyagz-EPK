@@ -6,9 +6,10 @@ import { cn } from '@/lib/utils';
 
 interface ScrollRevealProps extends HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
+  onViewportEnter?: () => void;
 }
 
-export function ScrollReveal({ children, className, style, ...props }: ScrollRevealProps) {
+export function ScrollReveal({ children, className, style, onViewportEnter, ...props }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -19,8 +20,12 @@ export function ScrollReveal({ children, className, style, ...props }: ScrollRev
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(element);
+          if (!isVisible) {
+            setIsVisible(true);
+            if (onViewportEnter) {
+              onViewportEnter();
+            }
+          }
         }
       },
       {
@@ -35,7 +40,7 @@ export function ScrollReveal({ children, className, style, ...props }: ScrollRev
         observer.unobserve(element);
       }
     };
-  }, []);
+  }, [isVisible, onViewportEnter]);
 
   return (
     <div

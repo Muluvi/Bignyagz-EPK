@@ -21,16 +21,3 @@ export const RELEASE_SPOTLIGHT: ReleaseSpotlightItem[] = [
     { title: 'Big Nyagz & Zippie Nyumu - ID', releaseDate: 'Out 2025' },
     { title: 'Big Nyagz & Tina Ardor - ID', releaseDate: 'Out 2025' },
 ];
-
-export const NOTABLE_PERFORMANCES: string[] = [
-    'VIRINGO by Masshouse Live',
-    'DWANA IN THE WILD by Gondwana KE',
-    'ADUMA PRESENTS by ADUMA',
-    'KALEIDOSCOPE FESTIVAL - Watamu, Kenya',
-    'BENEATH THE BAOBABS FESTIVAL - Kilifi, Kenya',
-    'GONDWANA x KOMPLEX x MIXMAG by Gondwana and Komplex',
-    'SEVEN ISLANDS FESTIVAL - Watamu, Kenya',
-    'TEMPO by WeOutside.',
-    'KENYA NIGHTS pres• DA MIKE by Kenya Nights',
-    'KENYA NIGHTS pres• HIGHGROUND with Nitefreak and Diplo',
-];

@@ -3,11 +3,7 @@
 
 import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
-import { NOTABLE_PERFORMANCES } from '@/lib/profile';
 import { ScrollReveal } from '../ui/scroll-reveal';
-import { cn } from '@/lib/utils';
-import { CheckCircle2 } from 'lucide-react';
-import { useEffect, useRef } from 'react';
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
 
@@ -33,32 +29,7 @@ function GalleryMarquee() {
   );
 }
 
-function MilestoneCard({ milestone, index, children }: { milestone: string; index: number; children: React.ReactNode }) {
-    return (
-      <div className="relative flex items-start gap-4 p-4 rounded-lg bg-card/50 border border-white/10">
-        <div className="absolute -left-2.5 top-1/2 -translate-y-1/2">
-          <CheckCircle2 className="w-5 h-5 text-primary bg-background rounded-full" />
-        </div>
-        <p className="text-sm text-foreground/80">{children}</p>
-      </div>
-    );
-  }
-
 export default function AboutSection() {
-    const milestonesRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const milestones = milestonesRef.current;
-        if (milestones) {
-            const items = milestones.querySelectorAll(':scope > div');
-            items.forEach((item, index) => {
-                if (item instanceof HTMLElement) {
-                    item.style.animationDelay = `${index * 80}ms`;
-                }
-            });
-        }
-    }, []);
-
   return (
     <section id="about" className="relative w-full py-16 px-4 bg-background space-y-12">
       <GalleryMarquee />
@@ -75,22 +46,7 @@ export default function AboutSection() {
                 </p>
             </div>
         </ScrollReveal>
-
-        <div className="relative">
-             <div className="absolute left-[13px] top-0 h-full w-0.5 bg-border/50" />
-            <div ref={milestonesRef} className="space-y-6 animate-stagger-in">
-                {NOTABLE_PERFORMANCES.map((item, index) => (
-                    <ScrollReveal key={index}>
-                      <MilestoneCard milestone={item} index={index}>
-                          {item}
-                      </MilestoneCard>
-                    </ScrollReveal>
-                ))}
-            </div>
-        </div>
-
       </div>
     </section>
   );
 }
-

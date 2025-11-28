@@ -21,7 +21,7 @@ function ReleaseCard({ release, index }: { release: (typeof RELEASES)[0], index:
           alt={`Artwork for ${release.title}`}
           fill
           className="object-cover"
-          sizes="90vw"
+          sizes="(max-width: 768px) 90vw, 45vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
       </div>
@@ -53,19 +53,22 @@ function ReleaseCard({ release, index }: { release: (typeof RELEASES)[0], index:
 }
 
 function PerformanceBar({ item, index }: { item: (typeof PERFORMANCE_HIGHLIGHTS)[0], index: number }) {
+  const [isAnimated, setIsAnimated] = useState(false);
+
   return (
     <ScrollReveal 
         className="space-y-1"
         style={{ animationDelay: `${index * 75}ms` }}
+        onViewportEnter={() => setIsAnimated(true)}
     >
       <div className="flex justify-between items-baseline">
         <h4 className="text-sm font-medium text-foreground/90 truncate pr-4">{item.title}</h4>
         <p className="text-xs font-mono text-primary">{item.performanceIndex}%</p>
       </div>
       <div className="w-full h-2 rounded-full bg-card overflow-hidden">
-        <ScrollReveal
+        <div
           className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-1000 ease-out"
-          style={{ width: `${item.performanceIndex}%` }}
+          style={{ width: isAnimated ? `${item.performanceIndex}%` : '0%' }}
         />
       </div>
     </ScrollReveal>
