@@ -60,7 +60,7 @@ export default function HeroSection() {
                 </h1>
             </div>
             
-            <SwipeUpIndicator />
+            {isMounted && <SwipeUpIndicator />}
         </section>
     );
 }

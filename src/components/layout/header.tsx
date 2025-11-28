@@ -15,7 +15,7 @@ function ScrollProgressBar() {
         const updateScrollProgress = () => {
             const scrollProgress = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (scrollProgress / docHeight) * 100;
+            const scrolled = (docHeight > 0) ? (scrollProgress / docHeight) * 100 : 0;
             setProgress(scrolled);
         };
 
@@ -33,10 +33,8 @@ function ScrollProgressBar() {
 
 function BackToTopButton() {
     const [isVisible, setIsVisible] = useState(false);
-    const [isMounted, setIsMounted] = useState(false);
-
+    
     useEffect(() => {
-        setIsMounted(true);
         const toggleVisibility = () => {
             if (window.scrollY > window.innerHeight * 0.8) {
                 setIsVisible(true);
@@ -60,8 +58,6 @@ function BackToTopButton() {
             behavior: 'smooth',
         });
     };
-
-    if (!isMounted) return null;
 
     return (
         <Button
@@ -151,12 +147,15 @@ function MobileMenu({
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -193,9 +192,13 @@ export default function Header() {
         </div>
         {isScrolled && <ScrollProgressBar />}
       </header>
-      <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
-      <NavDots />
-      <BackToTopButton />
+      {isMounted && (
+        <>
+            <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
+            <NavDots />
+            <BackToTopButton />
+        </>
+      )}
     </>
   );
 }

@@ -59,7 +59,8 @@ export default function HeroCarousel() {
                   fill
                   priority={index === 0}
                   className={cn(
-                    "object-cover animate-ken-burns"
+                    "object-cover",
+                    activeIndex === index && "animate-ken-burns"
                   )}
                   style={{ objectPosition: image.position || 'center 30%'}}
                   sizes="100vw"
