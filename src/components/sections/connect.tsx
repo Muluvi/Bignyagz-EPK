@@ -16,20 +16,20 @@ function SocialMarquee() {
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mx-8 flex-shrink-0 h-16 w-32 flex items-center justify-center group transition-all duration-300"
+            className="mx-12 flex-shrink-0 h-20 w-40 flex items-center justify-center group transition-all duration-300"
             aria-label={item.name}
           >
             <Image
                 src={item.iconUrl || ''}
                 alt={`${item.name} logo`}
-                width={100}
-                height={40}
-                className="object-contain max-h-10 w-auto transition-transform duration-300 group-hover:scale-110"
+                width={120}
+                height={50}
+                className="object-contain max-h-12 w-auto transition-transform duration-300 group-hover:scale-110"
             />
             <div 
               className="absolute inset-0 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
               style={{
-                boxShadow: `0 0 25px 5px ${item.color || 'hsl(var(--primary))'}`
+                boxShadow: `0 0 30px 6px ${item.color || 'hsl(var(--primary))'}`
               }} 
             />
           </a>
@@ -50,20 +50,20 @@ function MusicMarquee() {
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mx-8 flex-shrink-0 h-16 w-32 flex items-center justify-center group transition-all duration-300"
+              className="mx-12 flex-shrink-0 h-20 w-40 flex items-center justify-center group transition-all duration-300"
               aria-label={item.name}
             >
               <Image
                   src={item.iconUrl || ''}
                   alt={`${item.name} logo`}
-                  width={120}
-                  height={40}
-                  className="object-contain max-h-10 w-auto transition-transform duration-300 group-hover:scale-110"
+                  width={140}
+                  height={50}
+                  className="object-contain max-h-12 w-auto transition-transform duration-300 group-hover:scale-110"
               />
                <div 
                 className="absolute inset-0 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
                 style={{
-                  boxShadow: `0 0 25px 5px ${item.color || 'hsl(var(--primary))'}`
+                  boxShadow: `0 0 30px 6px ${item.color || 'hsl(var(--primary))'}`
                 }} 
               />
             </a>
