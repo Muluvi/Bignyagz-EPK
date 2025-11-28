@@ -7,8 +7,7 @@ import { MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { Button } from '../ui/button';
-import { Music2, Play } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { useEffect, useState } from 'react';
 
 function ReleaseCard({ release, index }: { release: (typeof RELEASES)[0], index: number }) {
   return (
@@ -72,17 +71,25 @@ function PerformanceBar({ item, index }: { item: (typeof PERFORMANCE_HIGHLIGHTS)
 }
 
 function Waveform() {
-  const bars = Array.from({ length: 50 });
+  const [barStyles, setBarStyles] = useState<React.CSSProperties[]>([]);
+
+  useEffect(() => {
+    const styles = Array.from({ length: 50 }).map(() => ({
+      animationDelay: `${Math.random() * 2}s`,
+      animationDuration: `${1 + Math.random() * 1.5}s`,
+    }));
+    setBarStyles(styles);
+  }, []);
+
   return (
     <div className="waveform">
-      {bars.map((_, i) => (
+      {Array.from({ length: 50 }).map((_, i) => (
         <div
           key={i}
           className="waveform-bar"
           style={{
             left: `${i * 2}%`,
-            animationDelay: `${Math.random() * 2}s`,
-            animationDuration: `${1 + Math.random() * 1.5}s`
+            ...(barStyles[i] || {}),
           }}
         />
       ))}
