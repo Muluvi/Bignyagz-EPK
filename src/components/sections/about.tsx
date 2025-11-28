@@ -4,6 +4,7 @@
 import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
 import { ScrollReveal } from '../ui/scroll-reveal';
+import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
 
@@ -29,6 +30,24 @@ function GalleryMarquee() {
   );
 }
 
+function PerformanceMarquee() {
+  const marqueeItems = [...PERFORMANCE_HIGHLIGHTS, ...PERFORMANCE_HIGHLIGHTS];
+  return (
+    <div className="relative w-full overflow-hidden mask-image-lr py-4 bg-card/50">
+      <div className="flex w-max animate-marquee">
+        {marqueeItems.map((item, index) => (
+          <div key={index} className="mx-8 flex-shrink-0 h-12 flex items-center justify-center">
+               <p className="text-sm font-semibold text-foreground/80 whitespace-nowrap">
+                {item.title}
+                <span className="text-primary mx-4">&bull;</span>
+               </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function AboutSection() {
   return (
     <section id="about" className="relative w-full py-16 px-4 bg-background space-y-12">
@@ -47,6 +66,9 @@ export default function AboutSection() {
             </div>
         </ScrollReveal>
       </div>
+
+      <PerformanceMarquee />
+
     </section>
   );
 }

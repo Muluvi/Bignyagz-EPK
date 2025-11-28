@@ -4,7 +4,6 @@
 import Image from 'next/image';
 import { RELEASES } from '@/lib/releases';
 import { MUSIC_PLATFORM_LINKS } from '@/lib/data';
-import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { Button } from '../ui/button';
 import { useEffect, useState } from 'react';
@@ -52,28 +51,6 @@ function ReleaseCard({ release, index }: { release: (typeof RELEASES)[0], index:
   );
 }
 
-function PerformanceBar({ item, index }: { item: (typeof PERFORMANCE_HIGHLIGHTS)[0], index: number }) {
-  const [isAnimated, setIsAnimated] = useState(false);
-
-  return (
-    <ScrollReveal 
-        className="space-y-1"
-        style={{ animationDelay: `${index * 75}ms` }}
-        onViewportEnter={() => setIsAnimated(true)}
-    >
-      <div className="flex justify-between items-baseline">
-        <h4 className="text-sm font-medium text-foreground/90 truncate pr-4">{item.title}</h4>
-        <p className="text-xs font-mono text-primary">{item.performanceIndex}%</p>
-      </div>
-      <div className="w-full h-2 rounded-full bg-card overflow-hidden">
-        <div
-          className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-1000 ease-out"
-          style={{ width: isAnimated ? `${item.performanceIndex}%` : '0%' }}
-        />
-      </div>
-    </ScrollReveal>
-  );
-}
 
 function Waveform() {
   const [barStyles, setBarStyles] = useState<React.CSSProperties[]>([]);
@@ -118,18 +95,6 @@ export default function MusicSection() {
         {RELEASES.map((release, index) => (
           <ReleaseCard key={release.id} release={release} index={index} />
         ))}
-      </div>
-
-      <div className="space-y-8 relative z-10">
-        <ScrollReveal>
-          <h3 className="text-center font-headline text-xl font-semibold text-white">PERFORMANCE HIGHLIGHTS</h3>
-          <p className="text-center text-sm text-muted-foreground mt-2">Fan favorites from live sets and mixes.</p>
-        </ScrollReveal>
-        <div className="space-y-4 glass-card p-6 rounded-xl">
-          {PERFORMANCE_HIGHLIGHTS.map((item, index) => (
-            <PerformanceBar key={index} item={item} index={index} />
-          ))}
-        </div>
       </div>
     </section>
   );
