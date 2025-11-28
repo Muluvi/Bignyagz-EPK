@@ -43,7 +43,7 @@ export default function HeroSection() {
             className="relative h-[100svh] w-full flex flex-col items-center justify-end text-center overflow-hidden"
             aria-label="Hero Section"
         >
-            <div className="absolute inset-0 w-full h-full parallax-bg">
+            <div className="absolute inset-0 w-full h-full">
                 <HeroCarousel />
             </div>
             

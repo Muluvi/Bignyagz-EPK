@@ -17,7 +17,7 @@ export default function HeroCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const autoplay = useRef(
     Autoplay({
-      delay: 1000,
+      delay: 8000,
       stopOnInteraction: false,
       playOnInit: true,
     })
@@ -46,7 +46,7 @@ export default function HeroCarousel() {
         plugins={[autoplay.current]}
         opts={{
           loop: true,
-          duration: 40,
+          duration: 80,
         }}
       >
         <CarouselContent className="h-full">
@@ -57,10 +57,9 @@ export default function HeroCarousel() {
                   src={image.url}
                   alt={image.alt}
                   fill
-                  priority={true}
+                  priority={index === 0}
                   className={cn(
-                    "object-cover transition-all duration-[8s] ease-in-out",
-                    activeIndex === index ? 'scale-110' : 'scale-100'
+                    "object-cover animate-ken-burns"
                   )}
                   style={{ objectPosition: image.position || 'center 30%'}}
                   sizes="100vw"
