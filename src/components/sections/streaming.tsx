@@ -2,7 +2,7 @@
 'use client';
 
 import Image from 'next/image';
-import { STREAMING_STATS } from '@/lib/streaming';
+import { STREAMING_STATS, FEATURED_PLAYLISTS } from '@/lib/streaming';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { AnimatedCounter } from '../ui/animated-counter';
 import { AudienceList } from '../ui/audience-list';
@@ -41,6 +41,52 @@ function StatCard({
   );
 }
 
+function PlaylistCard({ playlist }: { playlist: (typeof FEATURED_PLAYLISTS)[0] }) {
+  return (
+    <a
+      href={playlist.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group relative flex h-40 w-40 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg glass-card p-2"
+    >
+      <Image
+        src={playlist.artwork}
+        alt={`Artwork for ${playlist.name}`}
+        fill
+        className="object-cover transition-transform duration-300 group-hover:scale-110"
+        sizes="160px"
+      />
+      <div className="absolute inset-0 bg-black/40 transition-opacity group-hover:bg-black/60" />
+      <p className="relative text-center text-sm font-bold text-white drop-shadow-md">{playlist.name}</p>
+    </a>
+  );
+}
+
+
+function PlaylistMarquee() {
+  const marqueePlaylists = [...FEATURED_PLAYLISTS, ...FEATURED_PLAYLISTS, ...FEATURED_PLAYLISTS];
+  return (
+    <div className="relative w-full overflow-hidden">
+      <div className="flex animate-marquee group-hover:pause-animation">
+        {marqueePlaylists.map((playlist, index) => (
+          <div key={`marquee-1-${index}`} className="mx-4">
+            <PlaylistCard playlist={playlist} />
+          </div>
+        ))}
+      </div>
+      <div className="absolute top-0 flex animate-marquee-reverse group-hover:pause-animation">
+        {marqueePlaylists.map((playlist, index) => (
+          <div key={`marquee-2-${index}`} className="mx-4">
+            <PlaylistCard playlist={playlist} />
+          </div>
+        ))}
+      </div>
+       <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background" />
+    </div>
+  );
+}
+
+
 export default function StreamingSection() {
   const platformLogos = [
     { name: 'Spotify', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Spotify_logo_without_text.svg/2048px-Spotify_logo_without_text.svg.png'},
@@ -61,7 +107,7 @@ export default function StreamingSection() {
           </h2>
         </ScrollReveal>
         
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
             <div className='lg:col-span-2'>
                 <ScrollReveal>
                     <h3 className="text-2xl md:text-3xl font-headline font-semibold text-white mb-2">Key Metrics</h3>
@@ -96,6 +142,15 @@ export default function StreamingSection() {
                     </div>
                 </ScrollReveal>
             </div>
+        </div>
+
+        <div className="mt-16 md:mt-24">
+            <ScrollReveal>
+                <h3 className="text-2xl md:text-3xl font-headline font-semibold text-white mb-6 text-center">Featured On</h3>
+            </ScrollReveal>
+            <ScrollReveal style={{ animationDelay: '200ms' }}>
+                <PlaylistMarquee />
+            </ScrollReveal>
         </div>
       </div>
     </section>
