@@ -157,11 +157,11 @@
   }
 
   .animate-marquee {
-    animation: marquee 40s linear infinite;
+    animation: marquee 25s linear infinite;
   }
   
   .animate-marquee-reverse {
-    animation: marquee-reverse 40s linear infinite;
+    animation: marquee-reverse 25s linear infinite;
   }
   
   @keyframes connect-bg {
@@ -180,12 +180,27 @@
     background: linear-gradient(
       -45deg,
       hsl(var(--background)),
-      hsl(var(--primary) / 0.15),
-      hsl(var(--accent) / 0.15),
+      hsl(var(--primary) / 0.2),
+      hsl(var(--accent) / 0.2),
       hsl(var(--background))
     );
     background-size: 400% 400%;
-    animation: connect-bg 15s ease infinite;
+    animation: connect-bg 12s ease infinite;
+  }
+
+  @keyframes flash-glow {
+    0%, 100% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  }
+
+  .group-hover\/card:hover .card-glow {
+    animation: flash-glow 1.5s infinite;
   }
 }
 

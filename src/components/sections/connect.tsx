@@ -14,12 +14,12 @@ const ConnectCard = ({ link }: { link: SocialLink }) => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={link.name}
-      className="group relative flex h-28 w-28 flex-shrink-0 items-center justify-center rounded-xl p-4 transition-all duration-300 ease-in-out hover:!scale-110 glass-card"
+      className="group/card relative flex h-28 w-28 flex-shrink-0 items-center justify-center rounded-xl p-4 transition-all duration-300 ease-in-out hover:!scale-110 glass-card"
       style={{'--glow-color': link.color} as React.CSSProperties}
     >
       <div 
         className={cn(
-          "absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100",
+          "card-glow absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300",
           "bg-[radial-gradient(circle_at_center,var(--glow-color,hsl(var(--primary)/0.15)),transparent_60%)]"
         )}
       />
@@ -28,7 +28,7 @@ const ConnectCard = ({ link }: { link: SocialLink }) => {
         alt={`${link.name} logo`} 
         width={64} 
         height={64} 
-        className="h-12 w-12 object-contain text-white/80 transition-transform duration-300 group-hover:scale-105" 
+        className="h-12 w-12 object-contain text-white/80 transition-transform duration-300 group-hover/card:scale-105" 
       />
     </a>
   );
