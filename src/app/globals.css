@@ -5,19 +5,19 @@
 
 @layer base {
   :root {
-    --background: 222 22% 11%; /* Slightly darker grey */
+    --background: 222 22% 11%;
     --foreground: 210 40% 98%;
     --card: 222 22% 15%;
     --card-foreground: 210 40% 98%;
     --popover: 222 22% 11%;
     --popover-foreground: 210 40% 98%;
-    --primary: 181 100% 70%; /* Brighter Electric Blue */
+    --primary: 181 100% 70%;
     --primary-foreground: 222 22% 10%;
     --secondary: 215 28% 47%;
     --secondary-foreground: 220 14% 96%;
     --muted: 215 28% 47%;
     --muted-foreground: 215 20% 65%;
-    --accent: 25 100% 60%; /* Richer Sunset Orange */
+    --accent: 25 100% 60%;
     --accent-foreground: 222 22% 12%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 220 14% 96%;
@@ -64,72 +64,24 @@
 }
 
 @layer utilities {
-  .section-header-underline {
-    position: relative;
-    display: inline-block;
-  }
-
-  .section-header-underline::after {
-    content: '';
-    position: absolute;
-    bottom: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 50px;
-    height: 3px;
-    background: linear-gradient(to right, hsl(var(--primary)), hsl(var(--accent)));
-    border-radius: 2px;
-  }
-
   .parallax-bg {
-    background-attachment: fixed;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
+    animation: parallax-scroll ease-out;
+    animation-timeline: scroll(root);
   }
 
-  .glass-card {
-    background: rgba(34, 34, 34, 0.65);
-    border: 1px solid rgba(125, 249, 255, 0.2);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  }
-
-  @keyframes scroll-progress {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-  }
-
-  @keyframes scroll-header-background {
+  @keyframes parallax-scroll {
+    from {
+      transform: translateY(0);
+    }
     to {
-      background-color: hsl(var(--background) / 0.85);
-      border-bottom-color: hsl(var(--border) / 0.5);
-      backdrop-filter: blur(12px);
+      transform: translateY(25%);
     }
   }
 
-  .animate-reveal {
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-    opacity: 0;
-    transform: translateY(20px);
+  .animate-blur-in {
+    animation: blur-in 1.5s ease-out forwards;
   }
   
-  .is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @keyframes pulse-subtle {
-    0%, 100% {
-      transform: scale(1);
-      opacity: 0.7;
-    }
-    50% {
-      transform: scale(1.05);
-      opacity: 1;
-    }
-  }
-
   @keyframes blur-in {
     from {
       filter: blur(16px);
@@ -140,11 +92,34 @@
       transform: scale(1);
     }
   }
-}
 
-@media (max-width: 767px) {
-  .parallax-bg {
-    background-attachment: scroll; /* Disable fixed attachment on mobile for performance */
-    transform: translateZ(0);
+  .animate-pulse-subtle {
+    animation: pulse-subtle 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-subtle {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(0.95);
+    }
+  }
+
+  .animate-slide-up-fade-in {
+    animation: slide-up-fade-in 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes slide-up-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }

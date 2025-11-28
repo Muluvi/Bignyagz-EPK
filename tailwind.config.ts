@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -71,20 +72,25 @@ export default {
         },
         marquee: {
           from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(-33.3333%)' },
-        },
-        'marquee-reverse': {
-          from: { transform: 'translateX(-33.3333%)' },
-          to: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
         },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        marquee: 'marquee 3s linear infinite',
-        'marquee-reverse': 'marquee-reverse 3s linear infinite',
+        marquee: 'marquee 30s linear infinite',
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    function ({ addUtilities }: { addUtilities: any }) {
+      addUtilities({
+        '.mask-image-lr': {
+          'mask-image': 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)',
+          '-webkit-mask-image': 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)',
+        },
+      });
+    },
+  ],
 } satisfies Config;
