@@ -13,7 +13,7 @@ import { Button } from '../ui/button';
 function StatCard({ stat }: { stat: (typeof STREAMING_STATS)[0] }) {
   return (
     <div className="flex flex-col items-center justify-center p-4 text-center glass-card rounded-xl">
-      <div className="relative w-10 h-10 mb-3">
+      <div className="relative w-12 h-12 mb-3">
         <Image
           src={stat.iconUrl}
           alt={`${stat.label} icon`}
@@ -60,13 +60,13 @@ function AffiliationsMarquee() {
       <div className="relative w-full overflow-hidden mask-image-lr">
         <div className="flex w-max animate-marquee-reverse">
           {marqueeLogos.map((logo, index) => (
-            <div key={`${logo.name}-${index}`} className="mx-8 flex-shrink-0 h-16 w-32 flex items-center justify-center">
+            <div key={`${logo.name}-${index}`} className="mx-8 flex-shrink-0 h-20 w-40 flex items-center justify-center">
                  <Image
                     src={logo.imageUrl || ''}
                     alt={`${logo.name} logo`}
-                    width={120}
-                    height={40}
-                    className="object-contain max-h-10 w-auto"
+                    width={140}
+                    height={50}
+                    className="object-contain max-h-14 w-auto"
                 />
             </div>
           ))}

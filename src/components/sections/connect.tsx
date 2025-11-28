@@ -4,27 +4,40 @@
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { ALL_PLATFORM_LINKS } from '@/lib/data';
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import type { SocialLink } from '@/lib/types';
 
 function ConnectMarquee() {
-  const marqueeItems = [...ALL_PLATFORM_LINKS, ...ALL_PLATFORM_LINKS];
+  const [shuffledLinks, setShuffledLinks] = useState<SocialLink[]>([]);
+
+  useEffect(() => {
+    // Client-side shuffle to avoid hydration mismatch
+    const shuffled = [...ALL_PLATFORM_LINKS].sort(() => Math.random() - 0.5);
+    setShuffledLinks([...shuffled, ...shuffled]);
+  }, []);
+
+  if (shuffledLinks.length === 0) {
+    return null; // Or a loading skeleton
+  }
+
   return (
     <div className="relative w-full overflow-hidden mask-image-lr py-4">
       <div className="flex w-max animate-marquee">
-        {marqueeItems.map((item, index) => (
+        {shuffledLinks.map((item, index) => (
           <a
             key={`${item.name}-${index}`}
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mx-12 flex-shrink-0 h-20 w-40 flex items-center justify-center group transition-all duration-300"
+            className="mx-12 flex-shrink-0 h-24 w-48 flex items-center justify-center group transition-all duration-300"
             aria-label={item.name}
           >
             <Image
                 src={item.iconUrl || ''}
                 alt={`${item.name} logo`}
-                width={140}
-                height={50}
-                className="object-contain max-h-12 w-auto transition-transform duration-300 group-hover:scale-110"
+                width={160}
+                height={60}
+                className="object-contain max-h-16 w-auto transition-transform duration-300 group-hover:scale-110"
             />
             <div 
               className="absolute inset-0 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"

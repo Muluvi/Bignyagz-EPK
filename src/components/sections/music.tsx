@@ -40,7 +40,7 @@ function ReleaseCard({ release, index }: { release: (typeof RELEASES)[0], index:
               className="bg-white/5 border-white/10 hover:bg-white/10"
             >
               <a href={platform.url} target="_blank" rel="noopener noreferrer">
-                <Image src={platform.iconUrl} alt={platform.name} width={16} height={16} className="grayscale brightness-200 group-hover:grayscale-0 transition-all" />
+                <Image src={platform.iconUrl} alt={platform.name} width={20} height={20} />
                 <span className="ml-2">{platform.name}</span>
               </a>
             </Button>

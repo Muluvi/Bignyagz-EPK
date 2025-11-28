@@ -25,14 +25,14 @@ export default function Footer() {
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative w-12 h-12 bg-card/50 border border-white/10 backdrop-blur-sm rounded-full flex items-center justify-center group transition-all duration-300 ease-in-out hover:scale-110 active:scale-95"
+              className="relative w-14 h-14 bg-card/50 border border-white/10 backdrop-blur-sm rounded-full flex items-center justify-center group transition-all duration-300 ease-in-out hover:scale-110 active:scale-95"
               aria-label={social.name}
             >
               <Image
                 src={social.iconUrl}
                 alt={`${social.name} icon`}
-                width={24}
-                height={24}
+                width={28}
+                height={28}
                 className="object-contain transition-transform duration-300 group-hover:scale-110"
               />
                <div 
