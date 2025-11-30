@@ -7,6 +7,9 @@ import Image from 'next/image';
 import { TiltCard } from '@/components/ui/tilt-card';
 import type { SocialLink } from '@/lib/types';
 import { ExternalLink } from 'lucide-react';
+import { MusicPlatformsCard } from '../ui/stats/music-platforms-card';
+import { SocialPlatformsCard } from '../ui/stats/social-platforms-card';
+import { Separator } from '../ui/separator';
 
 function PlatformCard({ item }: { item: SocialLink }) {
     return (
@@ -15,7 +18,7 @@ function PlatformCard({ item }: { item: SocialLink }) {
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col items-center justify-center gap-2 rounded-xl glass-card p-6 aspect-square transition-all duration-300"
+            className="group relative flex flex-col items-center justify-center gap-4 rounded-xl glass-card p-6 aspect-square transition-all duration-300"
             style={{ '--platform-color': item.color || 'hsl(var(--primary))' } as React.CSSProperties}
         >
             <div 
@@ -63,23 +66,39 @@ export default function ConnectSection() {
             <div className="space-y-4 text-center">
                 <h2 className="font-headline text-3xl font-bold text-white">CONNECT WITH BIG NYAGZ</h2>
                 <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">
-                Follow the journey and get the latest updates across all social media platforms.
+                Follow the journey, get the latest updates, and be part of a growing global community.
                 </p>
             </div>
         </ScrollReveal>
-        <PlatformGrid items={SOCIAL_MEDIA_LINKS} />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <ScrollReveal style={{ animationDelay: '100ms' }}>
+                <PlatformGrid items={SOCIAL_MEDIA_LINKS} />
+            </ScrollReveal>
+             <ScrollReveal style={{ animationDelay: '200ms' }}>
+                <SocialPlatformsCard />
+            </ScrollReveal>
+        </div>
       </div>
+      
+      <Separator className="my-16 bg-white/10" />
 
       <div className="space-y-12">
         <ScrollReveal>
             <div className="space-y-4 text-center">
                 <h2 className="font-headline text-3xl font-bold text-white">LISTEN TO BIG NYAGZ</h2>
                 <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">
-                Tune into the signature Afro-Electronic sound on your favorite streaming service.
+                Tune into the signature Afro-Electronic sound on your favorite streaming service and see the impact.
                 </p>
             </div>
         </ScrollReveal>
-        <PlatformGrid items={MUSIC_PLATFORM_LINKS} />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+             <ScrollReveal style={{ animationDelay: '100ms' }}>
+                <PlatformGrid items={MUSIC_PLATFORM_LINKS} />
+            </ScrollReveal>
+            <ScrollReveal style={{ animationDelay: '200ms' }}>
+                <MusicPlatformsCard />
+            </ScrollReveal>
+        </div>
       </div>
     </section>
   );

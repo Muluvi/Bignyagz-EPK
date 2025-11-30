@@ -65,7 +65,6 @@ export const NAV_LINKS = [
   { id: 'home', name: 'Home' },
   { id: 'about', name: 'About' },
   { id: 'connect', name: 'Connect' },
-  { id: 'impact', name: 'Impact' },
   { id: 'music', name: 'Music' },
   { id: 'contact', name: 'Contact' },
 ];
