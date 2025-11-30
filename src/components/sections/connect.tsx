@@ -28,7 +28,7 @@ function PlatformCard({ item }: { item: SocialLink }) {
                 boxShadow: `0 0 40px -5px var(--platform-color)`
               }} 
             />
-            <div className="relative w-12 h-12 md:w-16 md:h-16 transition-transform duration-300 group-hover:scale-110">
+            <div className="relative w-16 h-16 transition-transform duration-300 group-hover:scale-110">
                 <Image
                     src={item.iconUrl || ''}
                     alt={`${item.name} logo`}
@@ -37,7 +37,7 @@ function PlatformCard({ item }: { item: SocialLink }) {
                     unoptimized
                 />
             </div>
-            <h3 className="font-headline text-lg font-bold text-white text-center">{item.name}</h3>
+            <h3 className="font-headline text-lg font-bold text-white text-center mt-2">{item.name}</h3>
             
             <div className="absolute top-3 right-3 text-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <ExternalLink className="w-4 h-4" />
@@ -66,9 +66,6 @@ export default function ConnectSection() {
         <ScrollReveal>
             <div className="space-y-4 text-center">
                 <h2 className="font-headline text-3xl font-bold text-white">CONNECT WITH BIG NYAGZ</h2>
-                <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">
-                Follow the journey, get the latest updates, and be part of a growing global community.
-                </p>
             </div>
         </ScrollReveal>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">

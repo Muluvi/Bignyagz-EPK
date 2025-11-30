@@ -103,8 +103,8 @@ export function SocialPlatformsCard() {
                 {twitter && (
                     <LinkCard
                         logoUrl={twitter.iconUrl}
-                        title="Stay Connected"
-                        text="Follow on X for updates"
+                        title="X"
+                        text="Tweet @bignyagz"
                         buttonText="@bignyagz"
                         url={twitter.url}
                         followers={2204}

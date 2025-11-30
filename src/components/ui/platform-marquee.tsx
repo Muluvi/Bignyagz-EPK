@@ -23,7 +23,7 @@ function MarqueeCard({ item }: { item: SocialLink }) {
                 boxShadow: `0 0 30px -5px var(--platform-color)`
               }} 
             />
-            <div className="relative w-12 h-12 transition-transform duration-300 group-hover:scale-110">
+            <div className="relative w-20 h-20 transition-transform duration-300 group-hover:scale-110">
                 <Image
                     src={item.iconUrl || ''}
                     alt={`${item.name} logo`}
