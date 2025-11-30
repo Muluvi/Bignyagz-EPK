@@ -15,7 +15,7 @@ function PlatformCard({ item }: { item: SocialLink }) {
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col items-center justify-center gap-4 rounded-xl glass-card p-6 aspect-square transition-all duration-300"
+            className="group relative flex flex-col items-center justify-center gap-2 rounded-xl glass-card p-6 aspect-square transition-all duration-300"
             style={{ '--platform-color': item.color || 'hsl(var(--primary))' } as React.CSSProperties}
         >
             <div 

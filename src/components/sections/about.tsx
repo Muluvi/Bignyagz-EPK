@@ -6,6 +6,7 @@ import { placeholderImages } from '@/lib/placeholder-images';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
 import { Ticket } from 'lucide-react';
+import { CollaboratorsMarquee } from '../ui/collaborators-marquee';
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
 
@@ -75,6 +76,13 @@ export default function AboutSection() {
             <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">PERFORMANCE HIGHLIGHTS</h3>
         </ScrollReveal>
         <PerformanceMarquee />
+      </div>
+
+      <div className="space-y-8">
+        <ScrollReveal>
+            <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">COLLABORATIONS & PARTNERS</h3>
+        </ScrollReveal>
+        <CollaboratorsMarquee />
       </div>
 
     </section>
