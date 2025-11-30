@@ -2,14 +2,14 @@
 import type { SocialLink } from './types';
 
 export const SOCIAL_MEDIA_LINKS: SocialLink[] = [
-  { name: 'Instagram', url: 'https://www.instagram.com/bignyagz/', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590396/Instagram_Symbol_Alternative_16_bgnyld.png', color: '#E4405F' },
+  { name: 'Instagram', url: 'https://www.instagram.com/bignyagz', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590396/Instagram_Symbol_Alternative_16_bgnyld.png', color: '#E4405F' },
   { name: 'TikTok', url: 'https://www.tiktok.com/@karagita', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657294/TikTok-logo-CMYK-Tag_ddny1w.png', color: '#00F2EA' },
   { name: 'X', url: 'https://x.com/bignyagz', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png', color: '#FFFFFF' },
   { name: 'YouTube', url: 'https://youtube.com/channel/UCGp95EEAnZDtuOPEVmq1LLg', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_7_cnvfk0.png', color: '#FF0000' },
 ];
 
 export const MUSIC_PLATFORM_LINKS: SocialLink[] = [
-  { name: 'SoundCloud', url: 'https://soundcloud.com/nick-wandere', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657618/6862469207e5d6b29127bc31_791ac3ab0dddebdbe93c67a87e9cdd28_cloudmark-white-transparent_fs4zcw.png', color: '#FF5500' },
+  { name: 'SoundCloud', url: 'https://m.soundcloud.com/nick-wandere', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657618/6862469207e5d6b29127bc31_791ac3ab0dddebdbe93c67a87e9cdd28_cloudmark-white-transparent_fs4zcw.png', color: '#FF5500' },
   { name: 'Spotify', url: 'https://open.spotify.com/artist/4xukSlub7BM65K97FD4EAF', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_White_nsm8yk.png', color: '#1DB954' },
   { name: 'Apple Music', url: 'https://music.apple.com/gb/artist/big-nyagz/1780787563', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Icon_13_ci6kxs.jpg', color: '#FA586A' },
   { name: 'Mixcloud', url: 'https://www.mixcloud.com/Bignyagz/', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590483/Mixcloud_id4qW2-I7h_0_qokvrp.png', color: '#52AAD8' },
