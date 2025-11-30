@@ -52,6 +52,9 @@ export const RELEASES: Release[] = [
     artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764514719/maxresdefault_djeec4.jpg',
     status: 'Released',
     featured: true,
+    links: [
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/4rs8VykAwag9z1bLgt62FQ?si=WlUnEUxQR5mtobGunYP_wA' }
+    ]
   },
   {
     id: 'likizo-ep',
