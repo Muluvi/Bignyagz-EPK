@@ -19,15 +19,15 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
-    id: 'running',
-    title: 'Running',
-    artist: 'Big Nyagz',
-    releaseDate: 'Released: Q4 2024',
-    artwork: 'https://picsum.photos/seed/running/500/500',
+    id: 'rejea',
+    title: 'Rejea',
+    artist: 'with DJ Mura K.E & Coster Ojwang',
+    releaseDate: 'Released: Q3 2024',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764514719/maxresdefault_djeec4.jpg',
     status: 'Released',
     featured: true,
     links: [
-      { platform: 'Spotify', url: 'https://open.spotify.com/album/7hZATpkCBI98x1bJnfUxWD?si=MOJdUIeZR6C8D3SldOH_iw' }
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/4rs8VykAwag9z1bLgt62FQ?si=WlUnEUxQR5mtobGunYP_wA' }
     ]
   },
   {
@@ -35,7 +35,7 @@ export const RELEASES: Release[] = [
     title: 'Hakuna Kulala',
     artist: 'feat. Nes Mburu',
     releaseDate: 'Released: Q4 2024',
-    artwork: 'https://picsum.photos/seed/hakuna-kulala/500/500',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276839/IG-6209_tyrsc2.jpg',
     status: 'Released',
     featured: true,
     links: [
@@ -48,7 +48,7 @@ export const RELEASES: Release[] = [
     title: 'Kilengeta',
     artist: 'with OneDown & Zippie Nyumu',
     releaseDate: 'Released: Q3 2024',
-    artwork: 'https://picsum.photos/seed/kilengeta/500/500',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764277001/IG-6110_jhcsrg.jpg',
     status: 'Released',
     featured: true,
     links: [
@@ -56,16 +56,16 @@ export const RELEASES: Release[] = [
       { platform: 'Apple Music', url: 'https://music.apple.com/ke/album/1849236049?app=music&at=1l3vpUI&ct=LFV_52fc311e9ab214880feb3b679733ddc0&itscg=30440&itsct=catchall_p4&lId=214384130&cId=Ar&sr=4&src=Linkfire&ls=1' }
     ]
   },
-  {
-    id: 'rejea',
-    title: 'Rejea',
-    artist: 'with DJ Mura K.E & Coster Ojwang',
-    releaseDate: 'Released: Q3 2024',
-    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764514719/maxresdefault_djeec4.jpg',
+    {
+    id: 'running',
+    title: 'Running',
+    artist: 'Big Nyagz',
+    releaseDate: 'Released: Q4 2024',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276930/IG-6112_sc3wmx.jpg',
     status: 'Released',
     featured: true,
     links: [
-      { platform: 'Spotify', url: 'https://open.spotify.com/album/4rs8VykAwag9z1bLgt62FQ?si=WlUnEUxQR5mtobGunYP_wA' }
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/7hZATpkCBI98x1bJnfUxWD?si=MOJdUIeZR6C8D3SldOH_iw' }
     ]
   },
   {
