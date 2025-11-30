@@ -61,6 +61,9 @@ export const RELEASES: Release[] = [
     artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764514720/channels4_profile_xqbpoh.jpg',
     status: 'Released',
     featured: true,
+    links: [
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/0Te1K78U1S5Ua1CFrjE2Fb?si=M6vNE26sTPWYos5aGMrlnQ' }
+    ]
   },
   {
     id: 'kanaje',
