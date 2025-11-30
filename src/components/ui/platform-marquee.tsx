@@ -14,7 +14,7 @@ function MarqueeCard({ item }: { item: SocialLink }) {
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col items-center justify-center gap-2 rounded-xl glass-card p-4 mx-4 w-40 h-40 flex-shrink-0"
+            className="group relative flex flex-col items-center justify-center gap-3 rounded-xl glass-card p-4 mx-4 w-40 h-40 flex-shrink-0"
             style={{ '--platform-color': item.color || 'hsl(var(--primary))' } as React.CSSProperties}
         >
             <div 
@@ -23,7 +23,7 @@ function MarqueeCard({ item }: { item: SocialLink }) {
                 boxShadow: `0 0 30px -5px var(--platform-color)`
               }} 
             />
-            <div className="relative w-20 h-20 transition-transform duration-300 group-hover:scale-110">
+            <div className="relative w-24 h-24 transition-transform duration-300 group-hover:scale-110">
                 <Image
                     src={item.iconUrl || ''}
                     alt={`${item.name} logo`}

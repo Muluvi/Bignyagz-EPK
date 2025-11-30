@@ -94,7 +94,7 @@ export function SocialPlatformsCard() {
                     <LinkCard
                         logoUrl={mixcloud.iconUrl}
                         title="Mixcloud"
-                        text="DJ Mixes & Sets"
+                        text="Explore exclusive DJ sets"
                         buttonText="Listen Now"
                         url={mixcloud.url}
                         followers={200}
@@ -104,8 +104,8 @@ export function SocialPlatformsCard() {
                     <LinkCard
                         logoUrl={twitter.iconUrl}
                         title="X"
-                        text="Tweet @bignyagz"
-                        buttonText="@bignyagz"
+                        text="Join the conversation"
+                        buttonText="Tweet @bignyagz"
                         url={twitter.url}
                         followers={2204}
                     />

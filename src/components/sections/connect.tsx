@@ -19,7 +19,7 @@ function PlatformCard({ item }: { item: SocialLink }) {
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col items-center justify-center gap-2 rounded-xl glass-card p-6 aspect-square transition-all duration-300"
+            className="group relative flex flex-col items-center justify-center gap-4 rounded-xl glass-card p-6 aspect-square transition-all duration-300"
             style={{ '--platform-color': item.color || 'hsl(var(--primary))' } as React.CSSProperties}
         >
             <div 
@@ -28,7 +28,7 @@ function PlatformCard({ item }: { item: SocialLink }) {
                 boxShadow: `0 0 40px -5px var(--platform-color)`
               }} 
             />
-            <div className="relative w-16 h-16 transition-transform duration-300 group-hover:scale-110">
+            <div className="relative w-20 h-20 transition-transform duration-300 group-hover:scale-110">
                 <Image
                     src={item.iconUrl || ''}
                     alt={`${item.name} logo`}
@@ -37,7 +37,7 @@ function PlatformCard({ item }: { item: SocialLink }) {
                     unoptimized
                 />
             </div>
-            <h3 className="font-headline text-lg font-bold text-white text-center mt-2">{item.name}</h3>
+            <h3 className="font-headline text-lg font-bold text-white text-center">{item.name}</h3>
             
             <div className="absolute top-3 right-3 text-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <ExternalLink className="w-4 h-4" />
@@ -84,9 +84,6 @@ export default function ConnectSection() {
         <ScrollReveal>
             <div className="space-y-4 text-center">
                 <h2 className="font-headline text-3xl font-bold text-white">LISTEN TO BIG NYAGZ</h2>
-                <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">
-                Tune into the signature Afro-Electronic sound on your favorite streaming service and see the impact.
-                </p>
             </div>
         </ScrollReveal>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
