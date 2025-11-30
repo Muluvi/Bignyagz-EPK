@@ -60,7 +60,7 @@ export const RELEASES: Release[] = [
     title: 'Kilengeta',
     artist: 'with OneDown & Zippie Nyumu',
     releaseDate: 'Released: Q3 2024',
-    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764277001/IG-6110_jhcsrg.jpg',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764530052/S9Gd2_Wcdnw-HD_myrfbk.jpg',
     status: 'Released',
     featured: false,
     links: [
