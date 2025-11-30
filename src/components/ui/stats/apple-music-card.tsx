@@ -6,6 +6,7 @@ import { Trophy, Globe, Italic } from 'lucide-react';
 import { Button } from '../button';
 import { MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
 
 const StatItem = ({ icon: Icon, value, label }: { icon: React.ElementType, value: number, label: string }) => (
     <div className="text-center bg-black/20 p-4 rounded-lg">
@@ -32,7 +33,7 @@ export function AppleMusicCard() {
             </div>
              {appleMusicLink && (
                 <div className="mt-4">
-                    <Button size="sm" asChild className="w-full">
+                    <Button size="sm" asChild className={cn("w-full animate-button-glow")}>
                         <a href={appleMusicLink.url} target='_blank' rel="noopener noreferrer">
                              <Image src={appleMusicLink.iconUrl} alt={appleMusicLink.name} width={16} height={16} />
                             Follow @bignyagz

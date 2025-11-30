@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { Button } from '../button';
 import { MUSIC_PLATFORM_LINKS } from '@/lib/data';
+import { cn } from '@/lib/utils';
 
 const StatItem = ({ icon: Icon, value, label, from = 0 }: { icon: React.ElementType, value: number, label: string, from?: number }) => (
     <div className="text-center bg-black/20 p-3 rounded-lg">
@@ -48,7 +49,7 @@ export function SpotifyCard() {
             </div>
             {spotifyLink && (
                  <div className="mt-6">
-                    <Button size="sm" asChild className="w-full">
+                    <Button size="sm" asChild className={cn("w-full animate-button-glow")}>
                         <a href={spotifyLink.url} target='_blank' rel="noopener noreferrer">
                              <Image src={spotifyLink.iconUrl} alt={spotifyLink.name} width={16} height={16} />
                             Follow @bignyagz
