@@ -44,7 +44,7 @@ export function ReleaseListItem({ release, index }: { release: Release, index: n
             className="w-8 h-8 hover:bg-white/10"
           >
             <a href={platform.url} target="_blank" rel="noopener noreferrer" aria-label={`Listen on ${platform.name}`}>
-              <Image src={platform.iconUrl} alt={platform.name} width={16} height={16} />
+              <Image src={platform.iconUrl} alt={platform.name} width={16} height={16} className="object-contain" />
             </a>
           </Button>
         )) : (
