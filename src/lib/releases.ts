@@ -13,6 +13,15 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    id: 'likizo-ep',
+    title: 'Likizo EP',
+    artist: 'with DJ Mura K.E',
+    releaseDate: 'Released: Q3 2024',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764514720/channels4_profile_xqbpoh.jpg',
+    status: 'Released',
+    featured: true,
+  },
+  {
     id: 'kanaje',
     title: 'Kanaje',
     artist: 'feat. Kelvin K',
