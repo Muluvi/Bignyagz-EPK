@@ -6,7 +6,6 @@ export const SOCIAL_MEDIA_LINKS: SocialLink[] = [
   { name: 'TikTok', url: 'https://www.tiktok.com/@karagita', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657294/TikTok-logo-CMYK-Tag_ddny1w.png', color: '#00F2EA' },
   { name: 'X', url: 'https://x.com/bignyagz', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png', color: '#FFFFFF' },
   { name: 'YouTube', url: 'https://www.youtube.com/channel/UCGp95EEAnZDtuOPEVmq1LLg', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_7_cnvfk0.png', color: '#FF0000' },
-  { name: 'Facebook', url: 'https://www.facebook.com/bignyagz', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590460/Facebook_Symbol_0_ifpgy9.png', color: '#1877F2' },
 ];
 
 export const MUSIC_PLATFORM_LINKS: SocialLink[] = [
