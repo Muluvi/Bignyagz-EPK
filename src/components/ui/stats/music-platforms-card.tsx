@@ -34,12 +34,12 @@ const PlatformStats = ({ title, iconUrl, children }: { title: string, iconUrl: s
 
 export function MusicPlatformsCard() {
     return (
-        <StatsCard iconUrl="https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_White_nsm8yk.png" title="Streaming & Music">
+        <StatsCard iconUrl="https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Primary_Logo_RGB_Green_hpueq3.png" title="Streaming & Music">
             <div className="space-y-6">
                 {/* Spotify */}
                 <div>
                     <div className="flex items-center gap-2 mb-3">
-                       <Image src="https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_White_nsm8yk.png" alt="Spotify logo" width={24} height={24} className="object-contain" />
+                       <Image src="https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Primary_Logo_RGB_Green_hpueq3.png" alt="Spotify logo" width={24} height={24} className="object-contain" />
                        <h4 className="font-semibold text-md text-foreground/90">Spotify</h4>
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-center p-3 rounded-lg bg-black/20">
@@ -81,13 +81,13 @@ export function MusicPlatformsCard() {
                     </div>
 
                     <div className="space-y-4">
-                        <PlatformStats title="Apple Music" iconUrl="https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Icon_13_ci6kxs.jpg">
+                        <PlatformStats title="Apple Music" iconUrl="https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_5_s2idxq.png">
                             <StatItem icon={Trophy} value={2} label="Charts" format="default" />
                             <StatItem icon={Globe} value={2} label="Countries" format="default" />
                             <StatItem icon={Italic} value={5} label="iTunes Charts" format="default"/>
                         </PlatformStats>
 
-                         <PlatformStats title="Soundcloud" iconUrl="https://res.cloudinary.com/da5j0zjok/image/upload/v1763657618/6862469207e5d6b29127bc31_791ac3ab0dddebdbe93c67a87e9cdd28_cloudmark-white-transparent_fs4zcw.png">
+                         <PlatformStats title="SoundCloud" iconUrl="https://res.cloudinary.com/da5j0zjok/image/upload/v1763657618/6862469207e5d6b29127bc31_791ac3ab0dddebdbe93c67a87e9cdd28_cloudmark-white-transparent_fs4zcw.png">
                             <StatItem icon={PlayCircle} value={10400} label="Streams" />
                             <StatItem icon={Heart} value={1200} label="Favorites" />
                             <StatItem icon={Share2} value={100} label="Reposts" />
