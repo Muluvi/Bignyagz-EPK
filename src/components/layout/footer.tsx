@@ -6,7 +6,7 @@ import { SOCIAL_MEDIA_LINKS } from '@/lib/data';
 import Image from 'next/image';
 
 export default function Footer() {
-  const [currentYear, setCurrentYear] = useState('');
+  const [currentYear, setCurrentYear] = useState<string | null>(null);
 
   useEffect(() => {
     setCurrentYear(new Date().getFullYear().toString());
@@ -45,7 +45,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="border-t border-white/10 pt-8 text-center text-xs text-muted-foreground">
-          <p>&copy; {currentYear || new Date().getFullYear()} BIG NYAGZ. All Rights Reserved.</p>
+          <p>&copy; {currentYear ?? new Date().getFullYear()} BIG NYAGZ. All Rights Reserved.</p>
           <p className="mt-2">
             Designed & Developed with{' '}
             <a

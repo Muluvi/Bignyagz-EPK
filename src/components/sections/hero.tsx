@@ -23,7 +23,7 @@ export default function HeroSection() {
         setIsMounted(true);
         const handleScroll = () => {
             if (window.scrollY > 10) {
-                if (navigator.vibrate) {
+                if (typeof navigator !== 'undefined' && navigator.vibrate) {
                     navigator.vibrate(50);
                 }
                 window.removeEventListener('scroll', handleScroll);

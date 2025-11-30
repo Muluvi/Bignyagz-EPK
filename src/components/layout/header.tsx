@@ -50,7 +50,7 @@ function BackToTopButton() {
     }, []);
 
     const scrollToTop = () => {
-        if (navigator.vibrate) {
+        if (typeof navigator !== 'undefined' && navigator.vibrate) {
             navigator.vibrate(50);
         }
         window.scrollTo({
@@ -172,7 +172,13 @@ export default function Header() {
   }, [mobileMenuOpen]);
 
   if (!isMounted) {
-    return null;
+    return (
+      <header className="fixed top-0 left-0 w-full z-40 bg-transparent">
+        <div className="mx-auto px-4 w-full max-w-screen-xl">
+          <div className="relative flex h-16 items-center justify-end"></div>
+        </div>
+      </header>
+    );
   }
 
   return (
