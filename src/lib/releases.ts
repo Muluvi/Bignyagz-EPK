@@ -13,6 +13,15 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    id: 'rejea',
+    title: 'Rejea',
+    artist: 'with DJ Mura K.E & Coster Ojwang',
+    releaseDate: 'Released: Q3 2024',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764514719/maxresdefault_djeec4.jpg',
+    status: 'Released',
+    featured: true,
+  },
+  {
     id: 'likizo-ep',
     title: 'Likizo EP',
     artist: 'with DJ Mura K.E',
