@@ -11,7 +11,7 @@ export function ShazamCard() {
         iconUrl="https://res.cloudinary.com/da5j0zjok/image/upload/v1764356010/shazam-seeklogo_xc7ahw.png" 
         title="Shazam"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+      <div className="flex flex-col h-full justify-between gap-6">
         <div className="text-center bg-black/20 p-6 rounded-lg">
           <Music2 className="mx-auto w-8 h-8 text-primary mb-3" />
           <div className="text-4xl font-bold text-white">

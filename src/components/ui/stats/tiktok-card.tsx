@@ -20,8 +20,8 @@ export function TiktokCard() {
       <div className="flex flex-col h-full justify-between">
         <div className="flex-grow flex items-center justify-center">
             <div className="text-center">
-                 <Video className="mx-auto w-12 h-12 text-primary mb-3 opacity-80" />
-                 <div className="text-5xl font-bold text-white">
+                 <Video className="mx-auto w-10 h-10 text-primary mb-2 opacity-80" />
+                 <div className="text-4xl font-bold text-white">
                     <AnimatedCounter from={0} to={100000} format="short" />
                  </div>
                  <p className="text-sm text-muted-foreground">Total Video Views</p>

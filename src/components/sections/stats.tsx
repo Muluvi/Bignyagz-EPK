@@ -58,15 +58,15 @@ export default function StatsSection() {
             </ScrollReveal>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-6">
-                <ScrollReveal style={{ animationDelay: '150ms' }} className="md:col-span-2 lg:col-span-3">
+                <ScrollReveal style={{ animationDelay: '150ms' }} className="lg:col-span-2">
                     <SpotifyCard />
                 </ScrollReveal>
 
-                <ScrollReveal style={{ animationDelay: '300ms' }} className="md:col-span-2 lg:col-span-2">
+                <ScrollReveal style={{ animationDelay: '300ms' }}>
                     <ShazamCard />
                 </ScrollReveal>
 
-                <ScrollReveal style={{ animationDelay: '450ms' }} className="lg:row-span-2">
+                <ScrollReveal style={{ animationDelay: '450ms' }}>
                     <TiktokCard />
                 </ScrollReveal>
                 
