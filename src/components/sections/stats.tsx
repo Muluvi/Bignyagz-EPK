@@ -2,14 +2,8 @@
 'use client';
 
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
-import { SpotifyCard } from '../ui/stats/spotify-card';
-import { ShazamCard } from '../ui/stats/shazam-card';
-import { TiktokCard } from '../ui/stats/tiktok-card';
-import { AppleMusicCard } from '../ui/stats/apple-music-card';
-import { RadioCard } from '../ui/stats/radio-card';
-import { SoundcloudCard } from '../ui/stats/soundcloud-card';
-import { MixcloudCard } from '../ui/stats/mixcloud-card';
-import { TwitterCard } from '../ui/stats/twitter-card';
+import { MusicPlatformsCard } from '../ui/stats/music-platforms-card';
+import { SocialPlatformsCard } from '../ui/stats/social-platforms-card';
 
 const AnimatedUnderline = () => (
     <svg className="w-48 h-2 mt-2" viewBox="0 0 200 8" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -57,36 +51,13 @@ export default function StatsSection() {
                 <AnimatedUnderline />
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-6">
-                <ScrollReveal style={{ animationDelay: '150ms' }} className="lg:col-span-2">
-                    <SpotifyCard />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+                <ScrollReveal style={{ animationDelay: '150ms' }}>
+                    <MusicPlatformsCard />
                 </ScrollReveal>
 
                 <ScrollReveal style={{ animationDelay: '300ms' }}>
-                    <ShazamCard />
-                </ScrollReveal>
-
-                <ScrollReveal style={{ animationDelay: '450ms' }}>
-                    <TiktokCard />
-                </ScrollReveal>
-                
-                <ScrollReveal style={{ animationDelay: '600ms' }}>
-                    <AppleMusicCard />
-                </ScrollReveal>
-
-                <ScrollReveal style={{ animationDelay: '750ms' }}>
-                    <RadioCard />
-                </ScrollReveal>
-                
-                <ScrollReveal style={{ animationDelay: '900ms' }}>
-                    <SoundcloudCard />
-                </ScrollReveal>
-
-                <ScrollReveal style={{ animationDelay: '1050ms' }}>
-                   <MixcloudCard />
-                </ScrollReveal>
-                 <ScrollReveal style={{ animationDelay: '1200ms' }}>
-                   <TwitterCard />
+                    <SocialPlatformsCard />
                 </ScrollReveal>
             </div>
         </div>
