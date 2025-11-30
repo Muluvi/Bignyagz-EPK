@@ -15,10 +15,10 @@ export default function Home() {
       <main className="flex-grow">
         <HeroSection />
         <AboutSection />
-        <MusicSection />
-        <StatsSection />
-        <EventsContactSection />
         <ConnectSection />
+        <StatsSection />
+        <MusicSection />
+        <EventsContactSection />
       </main>
       <Footer />
     </div>

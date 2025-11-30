@@ -64,8 +64,8 @@ export const ALL_PLATFORM_LINKS: SocialLink[] = [
 export const NAV_LINKS = [
   { id: 'home', name: 'Home' },
   { id: 'about', name: 'About' },
-  { id: 'music', name: 'Music' },
-  { id: 'impact', name: 'Impact' },
-  { id: 'contact', name: 'Contact' },
   { id: 'connect', name: 'Connect' },
+  { id: 'impact', name: 'Impact' },
+  { id: 'music', name: 'Music' },
+  { id: 'contact', name: 'Contact' },
 ];
