@@ -3,6 +3,9 @@
 import { StatsCard } from './stats-card';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
 import { Video, Heart, MessageSquare } from 'lucide-react';
+import { Button } from '../button';
+import { SOCIAL_MEDIA_LINKS } from '@/lib/data';
+import Image from 'next/image';
 
 const StatItem = ({ icon: Icon, value, label }: { icon: React.ElementType, value: number, label: string }) => (
     <div className="text-center bg-black/20 p-3 rounded-lg flex-1">
@@ -15,6 +18,7 @@ const StatItem = ({ icon: Icon, value, label }: { icon: React.ElementType, value
 );
 
 export function TiktokCard() {
+  const tiktokLink = SOCIAL_MEDIA_LINKS.find(p => p.name === 'TikTok');
   return (
     <StatsCard iconUrl="https://res.cloudinary.com/da5j0zjok/image/upload/v1763657294/TikTok-logo-CMYK-Tag_ddny1w.png" title="TikTok">
       <div className="flex flex-col h-full justify-between">
@@ -31,6 +35,16 @@ export function TiktokCard() {
             <StatItem icon={Heart} value={8800} label="Followers" />
             <StatItem icon={MessageSquare} value={4900000} label="Video Views" />
         </div>
+        {tiktokLink && (
+            <div className="mt-4">
+                <Button size="sm" asChild className="w-full">
+                    <a href={tiktokLink.url} target='_blank' rel="noopener noreferrer">
+                         <Image src={tiktokLink.iconUrl} alt={tiktokLink.name} width={16} height={16} />
+                        Follow @bignyagz
+                    </a>
+                </Button>
+            </div>
+        )}
       </div>
     </StatsCard>
   );

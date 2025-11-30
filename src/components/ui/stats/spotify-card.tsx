@@ -6,6 +6,8 @@ import { BarChart, Users, Star, ListMusic } from 'lucide-react';
 import { FEATURED_PLAYLISTS } from '@/lib/streaming';
 import Image from 'next/image';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
+import { Button } from '../button';
+import { MUSIC_PLATFORM_LINKS } from '@/lib/data';
 
 const StatItem = ({ icon: Icon, value, label, from = 0 }: { icon: React.ElementType, value: number, label: string, from?: number }) => (
     <div className="text-center bg-black/20 p-3 rounded-lg">
@@ -18,6 +20,7 @@ const StatItem = ({ icon: Icon, value, label, from = 0 }: { icon: React.ElementT
   );
 
 export function SpotifyCard() {
+    const spotifyLink = MUSIC_PLATFORM_LINKS.find(p => p.name === 'Spotify');
     return (
         <StatsCard iconUrl="https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_White_nsm8yk.png" title="Spotify">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
@@ -43,6 +46,16 @@ export function SpotifyCard() {
                     ))}
                 </div>
             </div>
+            {spotifyLink && (
+                 <div className="mt-6">
+                    <Button size="sm" asChild className="w-full">
+                        <a href={spotifyLink.url} target='_blank' rel="noopener noreferrer">
+                             <Image src={spotifyLink.iconUrl} alt={spotifyLink.name} width={16} height={16} />
+                            Follow @bignyagz
+                        </a>
+                    </Button>
+                </div>
+            )}
         </StatsCard>
     );
 }
