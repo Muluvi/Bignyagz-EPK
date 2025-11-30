@@ -43,7 +43,7 @@ export default function StatsSection() {
         <div className="relative z-10 space-y-12">
             <ScrollReveal className="space-y-2 text-center flex flex-col items-center">
                 <h2 className="text-3xl md:text-4xl font-bold text-white text-gradient">
-                    Impact & Reach
+                    Be Part of the Journey
                 </h2>
                 <p className="text-lg text-foreground/60 max-w-prose">
                     Global Streaming & Engagement Metrics
@@ -64,5 +64,3 @@ export default function StatsSection() {
       </section>
     );
   }
-  
-  

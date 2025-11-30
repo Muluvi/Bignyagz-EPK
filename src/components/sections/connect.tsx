@@ -2,76 +2,84 @@
 'use client';
 import React from 'react';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
-import { ALL_PLATFORM_LINKS } from '@/lib/data';
+import { SOCIAL_MEDIA_LINKS, MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import Image from 'next/image';
-import { useEffect, useState, useRef } from 'react';
+import { cn } from '@/lib/utils';
 import type { SocialLink } from '@/lib/types';
+import { ExternalLink } from 'lucide-react';
 
-
-function ConnectMarquee() {
-  const [shuffledLinks, setShuffledLinks] = useState<SocialLink[]>([]);
-  
-  useEffect(() => {
-    // This now runs only on the client, after the initial render
-    const shuffled = [...ALL_PLATFORM_LINKS].sort(() => Math.random() - 0.5);
-    setShuffledLinks([...shuffled, ...shuffled]);
-  }, []);
-
-  if (shuffledLinks.length === 0) {
-    return null; // Or a loading skeleton to prevent layout shift
-  }
-
-  return (
-    <div className="relative w-full overflow-hidden mask-image-lr py-4">
-      <div className="flex w-max animate-marquee">
-        {shuffledLinks.map((item, index) => (
-          <a
-            key={`${item.name}-${index}`}
+function PlatformCard({ item }: { item: SocialLink }) {
+    return (
+        <a
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mx-12 flex-shrink-0 h-24 w-48 flex items-center justify-center group transition-all duration-300"
-            aria-label={item.name}
-          >
-            <Image
-                src={item.iconUrl || ''}
-                alt={`${item.name} logo`}
-                width={160}
-                height={60}
-                className="object-contain max-h-16 w-auto transition-transform duration-300 group-hover:scale-110"
-                unoptimized
-            />
+            className="group relative flex flex-col items-center justify-center gap-4 rounded-xl glass-card p-6 aspect-square transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl"
+            style={{ '--platform-color': item.color || 'hsl(var(--primary))' } as React.CSSProperties}
+        >
             <div 
-              className="absolute inset-0 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
+              className="absolute inset-0 rounded-xl transition-all duration-300 opacity-0 group-hover:opacity-100"
               style={{
-                boxShadow: `0 0 40px 8px ${item.color || 'hsl(var(--primary))'}`
+                boxShadow: `0 0 40px 8px var(--platform-color)`
               }} 
             />
-          </a>
-        ))}
-      </div>
-    </div>
-  );
+            <div className="relative w-16 h-16 md:w-20 md:h-20 transition-transform duration-300 group-hover:scale-110">
+                <Image
+                    src={item.iconUrl || ''}
+                    alt={`${item.name} logo`}
+                    fill
+                    className="object-contain"
+                    unoptimized
+                />
+            </div>
+            <h3 className="font-headline text-lg font-bold text-white text-center">{item.name}</h3>
+            
+            <div className="absolute top-3 right-3 text-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <ExternalLink className="w-4 h-4" />
+            </div>
+        </a>
+    )
 }
 
+function PlatformGrid({ items }: { items: SocialLink[] }) {
+    return (
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            {items.map((item, index) => (
+                 <ScrollReveal key={item.name} style={{ animationDelay: `${index * 100}ms`}}>
+                    <PlatformCard item={item} />
+                 </ScrollReveal>
+            ))}
+        </div>
+    )
+}
 
 export default function ConnectSection() {
 
   return (
-    <section id="connect" className="w-full py-16 px-4 space-y-12 bg-background">
-      <ScrollReveal>
-        <div className="space-y-4 text-center">
-            <h2 className="font-headline text-3xl font-bold text-white">CONNECT WITH BIG NYAGZ</h2>
-            <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">
-            Follow the journey and tune into the sound across social media and music platforms.
-            </p>
-        </div>
-      </ScrollReveal>
-
-      <div className="space-y-8">
-        <ConnectMarquee />
+    <section id="connect" className="w-full py-16 px-4 space-y-16 bg-background">
+      <div className="space-y-12">
+        <ScrollReveal>
+            <div className="space-y-4 text-center">
+                <h2 className="font-headline text-3xl font-bold text-white">CONNECT WITH BIG NYAGZ</h2>
+                <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">
+                Follow the journey and get the latest updates across all social media platforms.
+                </p>
+            </div>
+        </ScrollReveal>
+        <PlatformGrid items={SOCIAL_MEDIA_LINKS} />
       </div>
 
+      <div className="space-y-12">
+        <ScrollReveal>
+            <div className="space-y-4 text-center">
+                <h2 className="font-headline text-3xl font-bold text-white">LISTEN TO BIG NYAGZ</h2>
+                <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">
+                Tune into the signature Afro-Electronic sound on your favorite streaming service.
+                </p>
+            </div>
+        </ScrollReveal>
+        <PlatformGrid items={MUSIC_PLATFORM_LINKS} />
+      </div>
     </section>
   );
 }
