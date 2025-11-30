@@ -1,6 +1,6 @@
 
 import type {Metadata} from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
@@ -8,12 +8,7 @@ import { cn } from '@/lib/utils';
 const fontInter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
-});
-
-const fontSpaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-space-grotesk',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600', '700', '800'],
 });
 
 export const metadata: Metadata = {
@@ -39,7 +34,6 @@ export default function RootLayout({
       <body className={cn(
           "antialiased bg-background text-foreground",
           fontInter.variable,
-          fontSpaceGrotesk.variable,
         )}>
         {children}
         <Toaster />

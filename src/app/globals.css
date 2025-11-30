@@ -11,14 +11,14 @@
     --card-foreground: 0 0% 98%;
     --popover: 0 0% 4%;
     --popover-foreground: 0 0% 98%;
-    --primary: 181 100% 74%;
+    --primary: 181 100% 50%;
     --primary-foreground: 181 100% 10%;
     --secondary: 215 28% 47%;
     --secondary-foreground: 220 14% 96%;
     --muted: 215 28% 30%;
     --muted-foreground: 215 20% 65%;
-    --accent: 25 100% 62%;
-    --accent-foreground: 25 100% 10%;
+    --accent: 320 100% 65%;
+    --accent-foreground: 320 100% 10%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 220 14% 96%;
     --border: 215 28% 25%;
@@ -34,14 +34,14 @@
     --card-foreground: 0 0% 98%;
     --popover: 0 0% 4%;
     --popover-foreground: 0 0% 98%;
-    --primary: 181 100% 74%;
+    --primary: 181 100% 50%;
     --primary-foreground: 181 100% 10%;
     --secondary: 215 28% 47%;
     --secondary-foreground: 220 14% 96%;
     --muted: 215 28% 30%;
     --muted-foreground: 215 20% 65%;
-    --accent: 25 100% 62%;
-    --accent-foreground: 25 100% 10%;
+    --accent: 320 100% 65%;
+    --accent-foreground: 320 100% 10%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 220 14% 96%;
     --border: 215 28% 25%;
@@ -72,19 +72,19 @@
   }
 
   h1 {
-    @apply text-3xl font-bold tracking-[-0.5px] md:text-4xl;
+    @apply text-4xl font-bold tracking-tight md:text-5xl;
   }
 
   h2 {
-    @apply text-2xl font-semibold tracking-[-0.3px] md:text-3xl;
+    @apply text-3xl font-semibold tracking-tight md:text-4xl;
   }
 
   h3 {
-    @apply text-lg font-semibold md:text-xl;
+    @apply text-xl font-semibold md:text-2xl;
   }
 
   p, body {
-    @apply text-[15px] leading-relaxed;
+    @apply text-base leading-relaxed;
   }
 
   small {
