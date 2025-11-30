@@ -56,8 +56,8 @@ export const MUSIC_PLATFORM_LINKS: SocialLink[] = [
 ];
 
 export const ALL_PLATFORM_LINKS: SocialLink[] = [
-  ...MUSIC_PLATFORM_LINKS,
   ...SOCIAL_MEDIA_LINKS,
+  ...MUSIC_PLATFORM_LINKS,
 ];
 
 
