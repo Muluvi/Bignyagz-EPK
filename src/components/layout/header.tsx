@@ -19,7 +19,7 @@ function ScrollProgressBar() {
             setProgress(scrolled);
         };
 
-        window.addEventListener('scroll', updateScrollProgress);
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
         return () => window.removeEventListener('scroll', updateScrollProgress);
     }, []);
 
@@ -171,6 +171,10 @@ export default function Header() {
     }
   }, [mobileMenuOpen]);
 
+  if (!isMounted) {
+    return null;
+  }
+
   return (
     <>
       <header
@@ -196,13 +200,9 @@ export default function Header() {
         </div>
         {isScrolled && <ScrollProgressBar />}
       </header>
-      {isMounted && (
-        <>
-            <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
-            <NavDots />
-            <BackToTopButton />
-        </>
-      )}
+      <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
+      <NavDots />
+      <BackToTopButton />
     </>
   );
 }
