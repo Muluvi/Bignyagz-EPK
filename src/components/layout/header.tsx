@@ -77,12 +77,6 @@ function BackToTopButton() {
 function NavDots() {
     const sectionIds = NAV_LINKS.map(link => link.id);
     const activeId = useScrollSpy(sectionIds);
-    const [isMounted, setIsMounted] = useState(false);
-    useEffect(() => setIsMounted(true), []);
-
-    if (!isMounted) {
-        return null;
-    }
 
     return (
         <nav className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-3">
@@ -177,16 +171,6 @@ export default function Header() {
     }
   }, [mobileMenuOpen]);
 
-  if (!isMounted) {
-    return (
-      <header className="fixed top-0 left-0 w-full z-40 bg-transparent">
-        <div className="mx-auto px-4 w-full max-w-screen-xl">
-          <div className="relative flex h-16 items-center justify-end"></div>
-        </div>
-      </header>
-    );
-  }
-
   return (
     <>
       <header
@@ -210,11 +194,11 @@ export default function Header() {
             </div>
           </div>
         </div>
-        {isScrolled && <ScrollProgressBar />}
+        {isMounted && isScrolled && <ScrollProgressBar />}
       </header>
       <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
-      <NavDots />
-      <BackToTopButton />
+      {isMounted && <NavDots />}
+      {isMounted && <BackToTopButton />}
     </>
   );
 }
