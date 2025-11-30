@@ -11,7 +11,7 @@ export const SOCIAL_MEDIA_LINKS: SocialLink[] = [
 
 export const MUSIC_PLATFORM_LINKS: SocialLink[] = [
   { name: 'SoundCloud', url: 'https://soundcloud.com/nick-wandere', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657618/6862469207e5d6b29127bc31_791ac3ab0dddebdbe93c67a87e9cdd28_cloudmark-white-transparent_fs4zcw.png', color: '#FF5500' },
-  { name: 'Spotify', url: 'https://open.spotify.com/artist/2a5qg3zY3n3n5eGScpS1T1', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_White_nsm8yk.png', color: '#1DB954' },
+  { name: 'Spotify', url: 'https://open.spotify.com/artist/4xukSlub7BM65K97FD4EAF', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_White_nsm8yk.png', color: '#1DB954' },
   { name: 'Apple Music', url: 'https://music.apple.com/gb/artist/big-nyagz/1780787563', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Icon_13_ci6kxs.jpg', color: '#FA586A' },
   { name: 'Mixcloud', url: 'https://www.mixcloud.com/Bignyagz/', iconUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590483/Mixcloud_id4qW2-I7h_0_qokvrp.png', color: '#52AAD8' },
 ];
