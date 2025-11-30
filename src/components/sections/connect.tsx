@@ -10,6 +10,7 @@ import { ExternalLink } from 'lucide-react';
 import { MusicPlatformsCard } from '../ui/stats/music-platforms-card';
 import { SocialPlatformsCard } from '../ui/stats/social-platforms-card';
 import { Separator } from '../ui/separator';
+import { PlatformMarquee } from '../ui/platform-marquee';
 
 function PlatformCard({ item }: { item: SocialLink }) {
     return (
@@ -18,7 +19,7 @@ function PlatformCard({ item }: { item: SocialLink }) {
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col items-center justify-center gap-4 rounded-xl glass-card p-6 aspect-square transition-all duration-300"
+            className="group relative flex flex-col items-center justify-center gap-2 rounded-xl glass-card p-6 aspect-square transition-all duration-300"
             style={{ '--platform-color': item.color || 'hsl(var(--primary))' } as React.CSSProperties}
         >
             <div 
@@ -27,7 +28,7 @@ function PlatformCard({ item }: { item: SocialLink }) {
                 boxShadow: `0 0 40px -5px var(--platform-color)`
               }} 
             />
-            <div className="relative w-16 h-16 md:w-20 md:h-20 transition-transform duration-300 group-hover:scale-110">
+            <div className="relative w-12 h-12 md:w-16 md:h-16 transition-transform duration-300 group-hover:scale-110">
                 <Image
                     src={item.iconUrl || ''}
                     alt={`${item.name} logo`}
@@ -70,9 +71,9 @@ export default function ConnectSection() {
                 </p>
             </div>
         </ScrollReveal>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <ScrollReveal style={{ animationDelay: '100ms' }}>
-                <PlatformGrid items={SOCIAL_MEDIA_LINKS} />
+                <PlatformMarquee items={SOCIAL_MEDIA_LINKS} />
             </ScrollReveal>
              <ScrollReveal style={{ animationDelay: '200ms' }}>
                 <SocialPlatformsCard />
