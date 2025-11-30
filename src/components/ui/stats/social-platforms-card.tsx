@@ -60,7 +60,9 @@ export function SocialPlatformsCard() {
             {/* Radio */}
             <div>
                 <div className="flex items-center gap-2 mb-3">
-                    <Image src="https://res.cloudinary.com/da5j0zjok/image/upload/v1763588378/capital-fm-kenya-seeklogo_sdttin.png" alt="Radio logo" width={20} height={20} className="object-contain" />
+                    <div className="w-5 h-5 flex items-center justify-center">
+                        <Radio className="w-5 h-5 text-primary/80" />
+                    </div>
                     <h4 className="font-semibold text-sm text-foreground/90">Radio Play</h4>
                 </div>
                 <div className="flex gap-2">
