@@ -27,7 +27,8 @@ export const RELEASES: Release[] = [
     status: 'Released',
     featured: true,
     links: [
-      { platform: 'Spotify', url: 'https://open.spotify.com/album/1ibDZSKzrDsVA4dJn3tIzC?go=1' }
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/1ibDZSKzrDsVA4dJn3tIzC?go=1' },
+      { platform: 'Apple Music', url: 'https://music.apple.com/ke/album/1780802820?app=music&at=1l3vpUI&ct=LFV_54a97370439ba35facf550959922f783&itscg=30440&itsct=catchall_p1&lId=211630957&cId=Ar&sr=1&src=Linkfire&ls=1' }
     ]
   },
   {
