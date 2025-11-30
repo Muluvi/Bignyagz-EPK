@@ -19,6 +19,18 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    id: 'hakuna-kulala',
+    title: 'Hakuna Kulala',
+    artist: 'feat. Nes Mburu',
+    releaseDate: 'Released: Q4 2024',
+    artwork: 'https://picsum.photos/seed/hakuna-kulala/500/500',
+    status: 'Released',
+    featured: true,
+    links: [
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/1ibDZSKzrDsVA4dJn3tIzC?go=1' }
+    ]
+  },
+  {
     id: 'kilengeta',
     title: 'Kilengeta',
     artist: 'with OneDown & Zippie Nyumu',
