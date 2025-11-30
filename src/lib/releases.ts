@@ -1,6 +1,11 @@
 
 import { SpotifyIcon, AppleMusicIcon, SoundcloudIcon } from "@/components/icons";
 
+export type ReleaseLink = {
+  platform: 'Spotify' | 'Apple Music' | 'SoundCloud' | 'YouTube' | 'Beatport' | 'Deezer';
+  url: string;
+};
+
 export type Release = {
   id: string;
   title: string;
@@ -9,9 +14,22 @@ export type Release = {
   artwork: string;
   status: 'Released' | 'Upcoming' | 'In Production';
   featured?: boolean;
+  links?: ReleaseLink[];
 };
 
 export const RELEASES: Release[] = [
+  {
+    id: 'kilengeta',
+    title: 'Kilengeta',
+    artist: 'with OneDown & Zippie Nyumu',
+    releaseDate: 'Released: Q3 2024',
+    artwork: 'https://picsum.photos/seed/kilengeta/500/500',
+    status: 'Released',
+    featured: true,
+    links: [
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/738NvpBMOPaIAoCO73x6FD?go=1' }
+    ]
+  },
   {
     id: 'rejea',
     title: 'Rejea',

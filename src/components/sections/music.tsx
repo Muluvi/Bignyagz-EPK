@@ -3,12 +3,20 @@
 
 import Image from 'next/image';
 import { RELEASES } from '@/lib/releases';
+import type { Release } from '@/lib/releases';
 import { MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { Button } from '../ui/button';
 import { useEffect, useState } from 'react';
 
-function ReleaseCard({ release, index }: { release: (typeof RELEASES)[0], index: number }) {
+function ReleaseCard({ release, index }: { release: Release, index: number }) {
+  const linksToShow = release.links?.map(link => {
+    const platform = MUSIC_PLATFORM_LINKS.find(p => p.name === link.platform);
+    return platform ? { ...platform, url: link.url } : null;
+  }).filter(Boolean);
+
+  const platforms = linksToShow && linksToShow.length > 0 ? linksToShow : MUSIC_PLATFORM_LINKS;
+
   return (
     <ScrollReveal
       className="glass-card rounded-xl overflow-hidden animate-border-glow"
@@ -31,7 +39,7 @@ function ReleaseCard({ release, index }: { release: (typeof RELEASES)[0], index:
           <p className="text-xs text-primary/80 mt-1">{release.releaseDate}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {MUSIC_PLATFORM_LINKS.map(platform => (
+          {platforms.map(platform => platform && (
             <Button
               key={platform.name}
               size="sm"
