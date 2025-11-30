@@ -4,23 +4,24 @@ import React from 'react';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { SOCIAL_MEDIA_LINKS, MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import Image from 'next/image';
-import { cn } from '@/lib/utils';
+import { TiltCard } from '@/components/ui/tilt-card';
 import type { SocialLink } from '@/lib/types';
 import { ExternalLink } from 'lucide-react';
 
 function PlatformCard({ item }: { item: SocialLink }) {
     return (
-        <a
+        <TiltCard
+            as="a"
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col items-center justify-center gap-4 rounded-xl glass-card p-6 aspect-square transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl"
+            className="group relative flex flex-col items-center justify-center gap-4 rounded-xl glass-card p-6 aspect-square transition-all duration-300"
             style={{ '--platform-color': item.color || 'hsl(var(--primary))' } as React.CSSProperties}
         >
             <div 
               className="absolute inset-0 rounded-xl transition-all duration-300 opacity-0 group-hover:opacity-100"
               style={{
-                boxShadow: `0 0 40px 8px var(--platform-color)`
+                boxShadow: `0 0 40px -5px var(--platform-color)`
               }} 
             />
             <div className="relative w-16 h-16 md:w-20 md:h-20 transition-transform duration-300 group-hover:scale-110">
@@ -37,7 +38,7 @@ function PlatformCard({ item }: { item: SocialLink }) {
             <div className="absolute top-3 right-3 text-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <ExternalLink className="w-4 h-4" />
             </div>
-        </a>
+        </TiltCard>
     )
 }
 
