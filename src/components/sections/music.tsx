@@ -56,6 +56,7 @@ function Waveform() {
   const [barStyles, setBarStyles] = useState<React.CSSProperties[]>([]);
 
   useEffect(() => {
+    // Moved random style generation to useEffect to run only on the client
     const styles = Array.from({ length: 50 }).map(() => ({
       animationDelay: `${Math.random() * 2}s`,
       animationDuration: `${1 + Math.random() * 1.5}s`,
@@ -63,7 +64,7 @@ function Waveform() {
     setBarStyles(styles);
   }, []);
 
-  if (barStyles.length === 0) return null;
+  if (barStyles.length === 0) return null; // Render nothing on server and initial client render
 
   return (
     <div className="waveform">

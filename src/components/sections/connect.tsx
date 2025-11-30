@@ -13,15 +13,13 @@ function ConnectMarquee() {
   const isMounted = useRef(false);
 
   useEffect(() => {
-    if (!isMounted.current) {
-        const shuffled = [...ALL_PLATFORM_LINKS].sort(() => Math.random() - 0.5);
-        setShuffledLinks([...shuffled, ...shuffled]);
-        isMounted.current = true;
-    }
+    // This now runs only on the client, after the initial render
+    const shuffled = [...ALL_PLATFORM_LINKS].sort(() => Math.random() - 0.5);
+    setShuffledLinks([...shuffled, ...shuffled]);
   }, []);
 
   if (shuffledLinks.length === 0) {
-    return null; // Or a loading skeleton
+    return null; // Or a loading skeleton to prevent layout shift
   }
 
   return (
