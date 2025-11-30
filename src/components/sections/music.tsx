@@ -8,8 +8,15 @@ import { MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { Button } from '../ui/button';
 import { useEffect, useState } from 'react';
+import { ReleaseListItem } from '../ui/release-list-item';
+import { Separator } from '../ui/separator';
 
 function ReleaseCard({ release, index }: { release: Release, index: number }) {
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => setIsMounted(true), []);
+
+  if (!isMounted) return null;
+
   const linksToShow = release.links?.map(link => {
     const platform = MUSIC_PLATFORM_LINKS.find(p => p.name === link.platform);
     return platform ? { ...platform, url: link.url } : null;
@@ -61,10 +68,9 @@ function ReleaseCard({ release, index }: { release: Release, index: number }) {
 
 
 function Waveform() {
-  const [barStyles, setBarStyles] = useState<React.CSSProperties[]>([]);
+  const [barStyles, setBarStyles] = useState<React.CSSProperties[] | null>(null);
 
   useEffect(() => {
-    // Moved random style generation to useEffect to run only on the client
     const styles = Array.from({ length: 50 }).map(() => ({
       animationDelay: `${Math.random() * 2}s`,
       animationDuration: `${1 + Math.random() * 1.5}s`,
@@ -72,7 +78,7 @@ function Waveform() {
     setBarStyles(styles);
   }, []);
 
-  if (barStyles.length === 0) return null; // Render nothing on server and initial client render
+  if (!barStyles) return null;
 
   return (
     <div className="waveform">
@@ -92,6 +98,9 @@ function Waveform() {
 
 
 export default function MusicSection() {
+  const featuredReleases = RELEASES.filter(r => r.featured);
+  const otherReleases = RELEASES.filter(r => !r.featured);
+
   return (
     <section id="music" className="relative w-full py-16 px-4 space-y-16 bg-background overflow-hidden">
       <Waveform />
@@ -103,9 +112,22 @@ export default function MusicSection() {
       </ScrollReveal>
       
       <div className="space-y-8 relative z-10">
-        {RELEASES.map((release, index) => (
+        <h3 className="font-headline text-xl font-semibold text-primary text-center">Featured Releases</h3>
+        {featuredReleases.map((release, index) => (
           <ReleaseCard key={release.id} release={release} index={index} />
         ))}
+      </div>
+
+      <div className="relative z-10 space-y-4">
+        <h3 className="font-headline text-xl font-semibold text-primary text-center">Other Releases</h3>
+        <div className="glass-card rounded-xl p-4 space-y-2">
+            {otherReleases.map((release, index) => (
+                <div key={release.id}>
+                    <ReleaseListItem release={release} index={index} />
+                    {index < otherReleases.length - 1 && <Separator className="bg-white/10" />}
+                </div>
+            ))}
+        </div>
       </div>
     </section>
   );
