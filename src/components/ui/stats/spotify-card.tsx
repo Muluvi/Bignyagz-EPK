@@ -1,3 +1,4 @@
+
 'use client';
 import { StatsCard } from './stats-card';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
@@ -33,7 +34,7 @@ export function SpotifyCard() {
                         <ScrollReveal key={playlist.name} style={{ animationDelay: `${index * 100}ms`}}>
                         <a href={playlist.url} target="_blank" rel="noopener noreferrer" className="block group">
                             <div className="aspect-square relative rounded-md overflow-hidden">
-                                <Image src={playlist.artwork} alt={playlist.name} fill className="object-cover transition-transform duration-300 group-hover:scale-105"/>
+                                <Image src={playlist.artwork} alt={playlist.name} fill className="object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"/>
                                 <div className="absolute inset-0 bg-black/50" />
                                 <p className="absolute bottom-2 left-2 text-xs font-bold text-white">{playlist.name}</p>
                             </div>
