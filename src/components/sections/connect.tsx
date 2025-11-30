@@ -10,7 +10,6 @@ import type { SocialLink } from '@/lib/types';
 
 function ConnectMarquee() {
   const [shuffledLinks, setShuffledLinks] = useState<SocialLink[]>([]);
-  const isMounted = useRef(false);
 
   useEffect(() => {
     // This now runs only on the client, after the initial render
