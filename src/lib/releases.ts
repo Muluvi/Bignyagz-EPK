@@ -19,6 +19,18 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    id: 'running',
+    title: 'Running',
+    artist: 'Big Nyagz',
+    releaseDate: 'Released: Q4 2024',
+    artwork: 'https://picsum.photos/seed/running/500/500',
+    status: 'Released',
+    featured: true,
+    links: [
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/7hZATpkCBI98x1bJnfUxWD?si=MOJdUIeZR6C8D3SldOH_iw' }
+    ]
+  },
+  {
     id: 'hakuna-kulala',
     title: 'Hakuna Kulala',
     artist: 'feat. Nes Mburu',
