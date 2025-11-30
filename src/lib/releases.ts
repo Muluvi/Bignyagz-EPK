@@ -47,7 +47,7 @@ export const RELEASES: Release[] = [
     title: 'Hakuna Kulala',
     artist: 'Big Nyagz feat. Nes Mburu',
     releaseDate: 'Released: Q4 2024',
-    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764529060/images_2_cympfx.jpg',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764529644/KxeCfeP8hss-HD_1_xwzg2n.jpg',
     status: 'Released',
     featured: true,
     links: [
