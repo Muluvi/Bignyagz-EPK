@@ -2,61 +2,16 @@
 'use client';
 import React from 'react';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
-import { SOCIAL_MEDIA_LINKS, MUSIC_PLATFORM_LINKS } from '@/lib/data';
-import Image from 'next/image';
-import { TiltCard } from '@/components/ui/tilt-card';
-import type { SocialLink } from '@/lib/types';
-import { ExternalLink } from 'lucide-react';
-import { MusicPlatformsCard } from '../ui/stats/music-platforms-card';
-import { SocialPlatformsCard } from '../ui/stats/social-platforms-card';
 import { Separator } from '../ui/separator';
-import { PlatformMarquee } from '../ui/platform-marquee';
+import { SpotifyCard } from '../ui/stats/spotify-card';
+import { AppleMusicCard } from '../ui/stats/apple-music-card';
+import { SoundcloudCard } from '../ui/stats/soundcloud-card';
+import { ShazamCard } from '../ui/stats/shazam-card';
+import { TiktokCard } from '../ui/stats/tiktok-card';
+import { RadioCard } from '../ui/stats/radio-card';
+import { TwitterCard } from '../ui/stats/twitter-card';
+import { MixcloudCard } from '../ui/stats/mixcloud-card';
 
-function PlatformCard({ item }: { item: SocialLink }) {
-    return (
-        <TiltCard
-            as="a"
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative flex flex-col items-center justify-center gap-4 rounded-xl glass-card p-6 aspect-square transition-all duration-300"
-            style={{ '--platform-color': item.color || 'hsl(var(--primary))' } as React.CSSProperties}
-        >
-            <div 
-              className="absolute inset-0 rounded-xl transition-all duration-300 opacity-0 group-hover:opacity-100"
-              style={{
-                boxShadow: `0 0 40px -5px var(--platform-color)`
-              }} 
-            />
-            <div className="relative w-20 h-20 transition-transform duration-300 group-hover:scale-110">
-                <Image
-                    src={item.iconUrl || ''}
-                    alt={`${item.name} logo`}
-                    fill
-                    className="object-contain"
-                    unoptimized
-                />
-            </div>
-            <h3 className="font-headline text-lg font-bold text-white text-center">{item.name}</h3>
-            
-            <div className="absolute top-3 right-3 text-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <ExternalLink className="w-4 h-4" />
-            </div>
-        </TiltCard>
-    )
-}
-
-function PlatformGrid({ items }: { items: SocialLink[] }) {
-    return (
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            {items.map((item, index) => (
-                 <ScrollReveal key={item.name} style={{ animationDelay: `${index * 100}ms`}}>
-                    <PlatformCard item={item} />
-                 </ScrollReveal>
-            ))}
-        </div>
-    )
-}
 
 export default function ConnectSection() {
 
@@ -68,12 +23,18 @@ export default function ConnectSection() {
                 <h2 className="font-headline text-3xl font-bold text-white">CONNECT WITH BIG NYAGZ</h2>
             </div>
         </ScrollReveal>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <ScrollReveal style={{ animationDelay: '100ms' }}>
-                <PlatformMarquee items={SOCIAL_MEDIA_LINKS} />
+                <TiktokCard />
             </ScrollReveal>
-             <ScrollReveal style={{ animationDelay: '200ms' }}>
-                <SocialPlatformsCard />
+            <ScrollReveal style={{ animationDelay: '200ms' }}>
+                <RadioCard />
+            </ScrollReveal>
+            <ScrollReveal style={{ animationDelay: '300ms' }}>
+                <TwitterCard />
+            </ScrollReveal>
+             <ScrollReveal style={{ animationDelay: '400ms' }}>
+                <MixcloudCard />
             </ScrollReveal>
         </div>
       </div>
@@ -86,13 +47,21 @@ export default function ConnectSection() {
                 <h2 className="font-headline text-3xl font-bold text-white">LISTEN TO BIG NYAGZ</h2>
             </div>
         </ScrollReveal>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-             <ScrollReveal style={{ animationDelay: '100ms' }}>
-                <PlatformGrid items={MUSIC_PLATFORM_LINKS} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <ScrollReveal style={{ animationDelay: '100ms' }}>
+                <SpotifyCard />
             </ScrollReveal>
-            <ScrollReveal style={{ animationDelay: '200ms' }}>
-                <MusicPlatformsCard />
-            </ScrollReveal>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <ScrollReveal style={{ animationDelay: '200ms' }}>
+                    <AppleMusicCard />
+                </ScrollReveal>
+                <ScrollReveal style={{ animationDelay: '300ms' }}>
+                    <SoundcloudCard />
+                </ScrollReveal>
+                <ScrollReveal style={{ animationDelay: '400ms' }} className="lg:col-span-2">
+                    <ShazamCard />
+                </ScrollReveal>
+            </div>
         </div>
       </div>
     </section>
