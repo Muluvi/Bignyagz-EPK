@@ -5,6 +5,8 @@ import AboutSection from '@/components/sections/about';
 import MusicSection from '@/components/sections/music';
 import EventsContactSection from '@/components/sections/events-contact';
 import Footer from '@/components/layout/footer';
+import StatsSection from '@/components/sections/stats';
+import ConnectSection from '@/components/sections/connect';
 
 export default function Home() {
   return (
@@ -14,7 +16,9 @@ export default function Home() {
         <HeroSection />
         <AboutSection />
         <MusicSection />
+        <StatsSection />
         <EventsContactSection />
+        <ConnectSection />
       </main>
       <Footer />
     </div>
