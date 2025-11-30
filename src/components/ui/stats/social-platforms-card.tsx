@@ -2,7 +2,7 @@
 'use client';
 import { StatsCard } from './stats-card';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
-import { Video, Heart, MessageSquare, Radio, BarChart3 } from 'lucide-react';
+import { Video, Heart, MessageSquare, Radio, BarChart3, Users } from 'lucide-react';
 import { Button } from '../button';
 import { Separator } from '../separator';
 import Image from 'next/image';
@@ -18,13 +18,22 @@ const StatItem = ({ icon: Icon, value, label, format = 'short' }: { icon: React.
     </div>
 );
 
-const LinkCard = ({ logoUrl, title, text, buttonText, url }: { logoUrl: string, title: string, text: string, buttonText: string, url: string }) => (
+const LinkCard = ({ logoUrl, title, text, buttonText, url, followers }: { logoUrl: string, title: string, text: string, buttonText: string, url: string, followers?: number }) => (
     <div className="flex flex-col items-center justify-center text-center h-full bg-black/20 rounded-lg p-4">
         <div className="relative w-8 h-8 mb-2">
             <Image src={logoUrl} alt={`${title} logo`} fill className="object-contain" />
         </div>
         <h4 className="font-semibold text-sm mb-1">{title}</h4>
         <p className="text-xs text-muted-foreground mb-3 flex-grow">{text}</p>
+        {followers && (
+          <div className="flex items-center gap-2 mb-3">
+            <Users className="w-4 h-4 text-primary" />
+            <div className="text-sm font-bold text-white">
+              <AnimatedCounter from={0} to={followers} format="default" />
+            </div>
+             <p className="text-xs text-muted-foreground">Followers</p>
+          </div>
+        )}
         <Button size="sm" asChild>
             <a href={url} target='_blank' rel="noopener noreferrer">
                 {buttonText}
@@ -88,6 +97,7 @@ export function SocialPlatformsCard() {
                         text="DJ Mixes & Sets"
                         buttonText="Listen Now"
                         url={mixcloud.url}
+                        followers={200}
                     />
                 )}
                 {twitter && (
@@ -97,6 +107,7 @@ export function SocialPlatformsCard() {
                         text="Follow on X for updates"
                         buttonText="@bignyagz"
                         url={twitter.url}
+                        followers={2204}
                     />
                 )}
             </div>
