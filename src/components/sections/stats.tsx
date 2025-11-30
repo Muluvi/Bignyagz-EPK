@@ -1,3 +1,4 @@
+
 'use client';
 
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
@@ -39,7 +40,7 @@ export default function StatsSection() {
     return (
       <section id="impact" className="w-full py-16 px-4 space-y-8 bg-black/50 relative overflow-hidden">
         <div className="absolute inset-0 bg-black/70 z-0" />
-        <div className="absolute inset-0 z-[-1] parallax-bg" style={{
+        <div className="absolute inset-0 z-[-1]" style={{
           backgroundImage: `
             radial-gradient(circle at 10% 20%, hsl(var(--primary) / 0.1), transparent 30%),
             radial-gradient(circle at 90% 80%, hsl(var(--accent) / 0.1), transparent 30%)
