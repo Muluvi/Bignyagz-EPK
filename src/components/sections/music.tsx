@@ -62,8 +62,10 @@ function ReleaseCard({ release, index }: { release: Release, index: number }) {
 
 function Waveform() {
   const [barStyles, setBarStyles] = useState<React.CSSProperties[]>([]);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     // Moved random style generation to useEffect to run only on the client
     const styles = Array.from({ length: 50 }).map(() => ({
       animationDelay: `${Math.random() * 2}s`,
@@ -72,7 +74,7 @@ function Waveform() {
     setBarStyles(styles);
   }, []);
 
-  if (barStyles.length === 0) return null; // Render nothing on server and initial client render
+  if (!isMounted) return null; // Render nothing on server and initial client render
 
   return (
     <div className="waveform">

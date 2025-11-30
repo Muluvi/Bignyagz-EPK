@@ -10,14 +10,16 @@ import type { SocialLink } from '@/lib/types';
 
 function ConnectMarquee() {
   const [shuffledLinks, setShuffledLinks] = useState<SocialLink[]>([]);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     // This now runs only on the client, after the initial render
     const shuffled = [...ALL_PLATFORM_LINKS].sort(() => Math.random() - 0.5);
     setShuffledLinks([...shuffled, ...shuffled]);
   }, []);
 
-  if (shuffledLinks.length === 0) {
+  if (!isMounted) {
     return null; // Or a loading skeleton to prevent layout shift
   }
 

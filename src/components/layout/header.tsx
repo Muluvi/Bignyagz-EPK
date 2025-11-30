@@ -77,6 +77,12 @@ function BackToTopButton() {
 function NavDots() {
     const sectionIds = NAV_LINKS.map(link => link.id);
     const activeId = useScrollSpy(sectionIds);
+    const [isMounted, setIsMounted] = useState(false);
+    useEffect(() => setIsMounted(true), []);
+
+    if (!isMounted) {
+        return null;
+    }
 
     return (
         <nav className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-3">
