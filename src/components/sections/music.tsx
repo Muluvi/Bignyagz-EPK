@@ -105,7 +105,7 @@ function Waveform() {
 
 export default function MusicSection() {
   const featuredReleases = RELEASES.filter(r => r.featured);
-  const otherReleases = RELEASES.filter(r => !r.featured);
+  const otherReleases = RELEASES.filter(r => !r.featured && r.links && r.links.length > 0);
 
   return (
     <section id="music" className="relative w-full py-16 px-4 space-y-16 bg-background overflow-hidden">

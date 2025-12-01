@@ -14,8 +14,6 @@ export function ReleaseListItem({ release, index }: { release: Release, index: n
     return platform ? { ...platform, url: link.url } : null;
   }).filter(Boolean);
 
-  const platforms = linksToShow && linksToShow.length > 0 ? linksToShow : null;
-
   return (
     <ScrollReveal 
         className="flex items-center gap-4 p-2 rounded-lg transition-colors hover:bg-white/5"
@@ -35,7 +33,7 @@ export function ReleaseListItem({ release, index }: { release: Release, index: n
         <p className="text-xs text-muted-foreground">{release.artist || 'Big Nyagz'}</p>
       </div>
       <div className="flex items-center gap-2">
-        {platforms ? platforms.map(platform => platform && (
+        {linksToShow?.map(platform => platform && (
           <Button
             key={platform.name}
             size="icon"
@@ -47,11 +45,7 @@ export function ReleaseListItem({ release, index }: { release: Release, index: n
               <Image src={platform.iconUrl} alt={platform.name} width={16} height={16} className="object-contain" />
             </a>
           </Button>
-        )) : (
-            <Button size="icon" variant="ghost" disabled className="w-8 h-8">
-                <Globe className="w-4 h-4 text-muted-foreground" />
-            </Button>
-        )}
+        ))}
       </div>
     </ScrollReveal>
   );
