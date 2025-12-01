@@ -12,7 +12,7 @@ export function CollaboratorsMarquee() {
       <div className="flex w-max animate-marquee">
         {marqueeLogos.map((logo, index) => (
           <div key={index} className="mx-12 flex-shrink-0 h-12 flex items-center justify-center">
-            <div className="relative h-10 w-28 filter grayscale brightness-150 contrast-50 hover:grayscale-0 hover:brightness-100 hover:contrast-100 transition-all duration-300">
+            <div className="relative h-10 w-28 transition-all duration-300">
                 {logo.imageUrl && (
                     <Image
                         src={logo.imageUrl}
