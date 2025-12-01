@@ -18,7 +18,7 @@ export default function Footer() {
       <div className="mx-auto max-w-screen-xl px-4 py-12 space-y-8">
         <div className="border-t border-white/10 pt-8 text-center text-xs text-muted-foreground">
           <p>&copy; {currentYear ?? new Date().getFullYear()} BIG NYAGZ. All Rights Reserved.</p>
-          <p className="mt-2">
+          <div className="mt-2">
             Designed & Developed with{' '}
             <a
               href="https://firebase.google.com/docs/studio"
@@ -28,7 +28,7 @@ export default function Footer() {
             >
               Firebase Studio
             </a>
-          </p>
+          </div>
         </div>
       </div>
     </footer>
