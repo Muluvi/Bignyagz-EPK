@@ -6,7 +6,7 @@ import type { Platform } from '@/lib/platforms';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
-import { Users, BarChart, Music, Heart, Eye, ListMusic, Radio, Youtube, Star, Mic, Tv } from 'lucide-react';
+import { Users, BarChart, Music, Heart, Eye, ListMusic, Mic, Youtube, Star, Tv } from 'lucide-react';
 import React from 'react';
 
 const statIcons: { [key: string]: React.ComponentType<{ className?: string }> } = {
@@ -27,13 +27,14 @@ const statIcons: { [key: string]: React.ComponentType<{ className?: string }> } 
   'Streams': Music,
   'Favorites': Heart,
   'Engagement': BarChart,
-  'Total Plays': Radio,
+  'Total Plays': Users,
   'Radio Stations': Tv,
   'DJ Mixes Available': ListMusic,
   'Live Sets & Recordings': Mic,
   'Video Content': Youtube,
   'Performances & Mixes': Music,
 };
+
 
 const RadioWaveIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg {...props} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -52,18 +53,18 @@ function StatItem({ stat, index }: { stat: Platform['stats'][0], index: number }
   const numberValue = typeof stat.value === 'string' ? parseFloat(stat.value.replace(/[^0-9.]/g, '')) : stat.value;
 
   return (
-    <div className="flex items-start gap-3 p-3 rounded-lg bg-black/20">
-       <StatIcon className="w-5 h-5 text-primary/80 mt-1 flex-shrink-0" />
-       <div className="flex-1">
+    <div className="flex items-center gap-2">
+       <StatIcon className="w-4 h-4 text-primary/70 flex-shrink-0" />
+       <div className="flex-1 text-xs text-foreground/60">
+        {stat.label && <span className="mr-1">{stat.label}:</span>}
         {isStringValue ? (
-            <p className="text-lg font-semibold text-white">{stat.value}</p>
+            <span className="font-semibold text-foreground/80">{stat.value}</span>
         ) : (
-            <p className="text-2xl font-bold tracking-tight text-white font-sans">
+            <span className="font-bold tracking-tight text-primary/90 font-sans">
                 <AnimatedCounter from={0} to={numberValue} duration={2000 + index * 100} format={stat.value.toString().includes('K') || stat.value.toString().includes('M') ? 'short' : 'default'} />
                 {stat.value.toString().includes('+') ? '+' : ''}
-            </p>
+            </span>
         )}
-        {stat.label && <p className="text-xs text-foreground/60">{stat.label}</p>}
        </div>
     </div>
   );
@@ -74,7 +75,7 @@ export function PlatformCard({ platform }: { platform: Platform }) {
   const CardContent = (
     <Card
         className={cn(
-          "glass-card h-full flex flex-col p-4 gap-4 transition-all duration-300 transform-gpu",
+          "glass-card h-full flex flex-col p-4 gap-3 transition-all duration-300 transform-gpu",
           "relative overflow-hidden group w-full",
            platform.link && "active:scale-[0.98] animate-border-glow"
         )}
@@ -95,21 +96,21 @@ export function PlatformCard({ platform }: { platform: Platform }) {
             style={{ background: `linear-gradient(110deg, transparent 20%, ${platform.color}33 50%, transparent 80%)`, backgroundSize: '200% 100%'}}
         />}
 
-        <div className="flex items-center gap-4">
-            <div className="relative flex-shrink-0 w-16 h-16 transition-transform duration-300 group-hover:scale-110">
+        <div className="flex items-center gap-3">
+            <div className="relative flex-shrink-0 w-12 h-12 transition-transform duration-300 group-hover:scale-110">
                 {platform.logoUrl ? (
-                    <Image src={platform.logoUrl} alt={`${platform.name} logo`} width={64} height={64} className="relative z-10 object-contain w-full h-full" />
+                    <Image src={platform.logoUrl} alt={`${platform.name} logo`} width={48} height={48} className="relative z-10 object-contain w-full h-full" />
                 ) : (
                     <div className="relative z-10 w-full h-full flex items-center justify-center rounded-lg bg-black/20">
                         <RadioWaveIcon className="w-8 h-8" style={{ color: platform.color }} />
                     </div>
                 )}
             </div>
-            <p className="font-bold text-xl text-white">{platform.name}</p>
+            <p className="font-bold text-lg text-white">{platform.name}</p>
         </div>
 
         {platform.stats.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-grow min-h-[160px]">
+          <div className="space-y-1.5 flex-grow">
             {platform.stats.map((stat, i) => (
                 <StatItem key={i} stat={stat} index={i} />
             ))}
