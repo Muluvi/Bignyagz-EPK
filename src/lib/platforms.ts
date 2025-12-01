@@ -2,15 +2,16 @@
 export type PlatformStat = {
     value: number | string;
     label: string;
+    icon?: React.ComponentType<{ className?: string }>;
 };
   
 export type Platform = {
     name: string;
     logoUrl: string;
-    link: string;
+    link?: string;
     color: string;
     stats: PlatformStat[];
-    type: 'streaming' | 'social';
+    type: 'streaming' | 'social' | 'radio' | 'video';
     handle?: string;
 };
 
@@ -23,6 +24,19 @@ export const PLATFORMS: Platform[] = [
         stats: [
             { value: 3573, label: 'Monthly Listeners' },
             { value: 333, label: 'Followers' },
+            { value: '12%', label: 'Popularity' },
+            { value: 29, label: 'Playlists' },
+            { value: '306K', label: 'Playlist Reach' },
+        ],
+        type: 'streaming',
+    },
+    {
+        name: 'Shazam',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764356010/shazam-seeklogo_xc7ahw.png',
+        color: '#0088FF',
+        stats: [
+            { value: 3400, label: 'Total Shazams' },
+            { value: 2095, label: 'Top Track: Rejea' },
         ],
         type: 'streaming',
     },
@@ -34,8 +48,24 @@ export const PLATFORMS: Platform[] = [
         stats: [
             { value: 2, label: 'Charts' },
             { value: 2, label: 'Countries' },
+            { value: 5, label: 'iTunes Charts' },
+            { value: 2, label: 'Playlists' },
         ],
         type: 'streaming',
+    },
+    {
+        name: 'TikTok',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657294/TikTok-logo-CMYK-Tag_ddny1w.png',
+        link: 'https://www.tiktok.com/@karagita',
+        color: '#FE2C55',
+        stats: [
+            { value: '100K+', label: 'Views' },
+            { value: '5K+', label: 'Likes' },
+            { value: '50+', label: 'Videos' },
+            { value: '100K+', label: 'Creator Reach' },
+        ],
+        type: 'social',
+        handle: '@karagita',
     },
     {
         name: 'SoundCloud',
@@ -44,6 +74,7 @@ export const PLATFORMS: Platform[] = [
         color: '#FF5500',
         stats: [
             { value: 104, label: 'Streams' },
+            { value: 12, label: 'Favorites' },
             { value: '12.5%', label: 'Engagement' },
         ],
         type: 'streaming',
@@ -54,9 +85,32 @@ export const PLATFORMS: Platform[] = [
         link: 'https://www.mixcloud.com/Bignyagz/',
         color: '#FF6600',
         stats: [
-            { value: 'DJ Mixes', label: '& Live Sets' },
+            { value: 'DJ Mixes Available', label: '' },
+            { value: 'Live Sets & Recordings', label: '' },
         ],
         type: 'streaming',
+    },
+    {
+        name: 'Radio Plays',
+        logoUrl: '', // Will use SVG component
+        color: '#FFB84D',
+        stats: [
+            { value: '25+', label: 'Total Plays' },
+            { value: '10+', label: 'Radio Stations' },
+        ],
+        type: 'radio',
+    },
+    {
+        name: 'YouTube',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Symbol_10_ijxyo2.png',
+        link: 'https://youtube.com/channel/UCGp95EEAnZDtuOPEVmq1LLg',
+        color: '#FF0000',
+        stats: [
+            { value: 'Video Content', label: '' },
+            { value: 'Performances & Mixes', label: '' },
+        ],
+        type: 'video',
+        handle: 'Big Nyagz',
     },
     {
         name: 'Instagram',
@@ -68,15 +122,6 @@ export const PLATFORMS: Platform[] = [
         handle: '@bignyagz',
     },
     {
-        name: 'TikTok',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657294/TikTok-logo-CMYK-Tag_ddny1w.png',
-        link: 'https://www.tiktok.com/@karagita',
-        color: '#FE2C55',
-        stats: [],
-        type: 'social',
-        handle: '@karagita',
-    },
-    {
         name: 'X',
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png',
         link: 'https://x.com/bignyagz',
@@ -84,14 +129,5 @@ export const PLATFORMS: Platform[] = [
         stats: [],
         type: 'social',
         handle: '@bignyagz',
-    },
-    {
-        name: 'YouTube',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Symbol_10_ijxyo2.png',
-        link: 'https://youtube.com/channel/UCGp95EEAnZDtuOPEVmq1LLg',
-        color: '#FF0000',
-        stats: [],
-        type: 'social',
-        handle: 'Big Nyagz',
     },
 ];
