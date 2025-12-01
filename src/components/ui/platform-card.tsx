@@ -53,15 +53,15 @@ function StatItem({ stat, index }: { stat: Platform['stats'][0], index: number }
   const numberValue = typeof stat.value === 'string' ? parseFloat(stat.value.replace(/[^0-9.]/g, '')) : stat.value;
 
   return (
-    <div className="flex items-center gap-2">
-       <StatIcon className="w-4 h-4 text-primary/70 flex-shrink-0" />
-       <div className="flex-1 text-xs text-foreground/60">
-        {stat.label && <span className="mr-1">{stat.label}:</span>}
+    <div className="flex items-center gap-3 p-2 rounded-md transition-colors duration-300 group-hover:bg-white/5">
+       <StatIcon className="w-4 h-4 text-primary/80 flex-shrink-0" />
+       <div className="flex-1 text-sm text-foreground/70">
+        {stat.label && <span className="mr-1.5">{stat.label}:</span>}
         {isStringValue ? (
-            <span className="font-semibold text-foreground/80">{stat.value}</span>
+            <span className="font-semibold text-foreground/90">{stat.value}</span>
         ) : (
-            <span className="font-bold tracking-tight text-primary/90 font-sans">
-                <AnimatedCounter from={0} to={numberValue} duration={2000 + index * 100} format={stat.value.toString().includes('K') || stat.value.toString().includes('M') ? 'short' : 'default'} />
+            <span className="font-bold tracking-tight text-primary font-headline">
+                <AnimatedCounter from={0} to={numberValue} duration={1500 + index * 100} format={stat.value.toString().includes('K') || stat.value.toString().includes('M') ? 'short' : 'default'} />
                 {stat.value.toString().includes('+') ? '+' : ''}
             </span>
         )}
@@ -75,7 +75,7 @@ export function PlatformCard({ platform }: { platform: Platform }) {
   const CardContent = (
     <Card
         className={cn(
-          "glass-card h-full flex flex-col p-4 gap-3 transition-all duration-300 transform-gpu",
+          "glass-card h-full flex flex-col p-4 gap-4 transition-all duration-300 transform-gpu",
           "relative overflow-hidden group w-full",
            platform.link && "active:scale-[0.98] animate-border-glow"
         )}
@@ -96,7 +96,7 @@ export function PlatformCard({ platform }: { platform: Platform }) {
             style={{ background: `linear-gradient(110deg, transparent 20%, ${platform.color}33 50%, transparent 80%)`, backgroundSize: '200% 100%'}}
         />}
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
             <div className="relative flex-shrink-0 w-12 h-12 transition-transform duration-300 group-hover:scale-110">
                 {platform.logoUrl ? (
                     <Image src={platform.logoUrl} alt={`${platform.name} logo`} width={48} height={48} className="relative z-10 object-contain w-full h-full" />
@@ -106,11 +106,11 @@ export function PlatformCard({ platform }: { platform: Platform }) {
                     </div>
                 )}
             </div>
-            <p className="font-bold text-lg text-white">{platform.name}</p>
+            <p className="font-bold text-xl font-headline text-white">{platform.name}</p>
         </div>
 
         {platform.stats.length > 0 && (
-          <div className="space-y-1.5 flex-grow">
+          <div className="space-y-1 flex-grow">
             {platform.stats.map((stat, i) => (
                 <StatItem key={i} stat={stat} index={i} />
             ))}

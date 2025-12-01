@@ -10,6 +10,7 @@ import { Button } from '../ui/button';
 import { useEffect, useState } from 'react';
 import { ReleaseListItem } from '../ui/release-list-item';
 import { Separator } from '../ui/separator';
+import { AudioPlayer } from '../ui/audio-player';
 
 function ReleaseCard({ release, index }: { release: Release, index: number }) {
   const [isMounted, setIsMounted] = useState(false);
@@ -38,6 +39,11 @@ function ReleaseCard({ release, index }: { release: Release, index: number }) {
           sizes="(max-width: 768px) 90vw, (max-width: 1200px) 50vw, 33vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+        {release.previewUrl && (
+          <div className="absolute bottom-0 left-0 right-0 p-4">
+            <AudioPlayer src={release.previewUrl} />
+          </div>
+        )}
       </div>
       <div className="p-4 space-y-4">
         <div>

@@ -5,15 +5,14 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
 
-const fontInter = Inter({
+const fontBody = Inter({
   subsets: ['latin'],
-  variable: '--font-inter',
-  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-body',
 });
 
-const fontSpaceGrotesk = Space_Grotesk({
+const fontHeadline = Space_Grotesk({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  variable: '--font-headline',
   weight: ['400', '500', '600', '700'],
 });
 
@@ -39,8 +38,8 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <body className={cn(
           "antialiased bg-background text-foreground",
-          fontInter.variable,
-          fontSpaceGrotesk.variable
+          fontBody.variable,
+          fontHeadline.variable
         )}>
         {children}
         <Toaster />
