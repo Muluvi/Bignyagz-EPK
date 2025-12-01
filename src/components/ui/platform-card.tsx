@@ -75,8 +75,8 @@ export function PlatformCard({ platform }: { platform: Platform }) {
     <Card
         className={cn(
           "glass-card h-full flex flex-col p-4 gap-4 transition-all duration-300 transform-gpu",
-          "relative overflow-hidden group w-full animate-border-glow",
-           platform.link && "active:scale-[0.98]"
+          "relative overflow-hidden group w-full",
+           platform.link && "active:scale-[0.98] animate-border-glow"
         )}
         style={{ '--platform-color': platform.color } as React.CSSProperties}
       >
@@ -90,6 +90,10 @@ export function PlatformCard({ platform }: { platform: Platform }) {
                 background: `radial-gradient(circle, ${platform.color} 0%, transparent 70%)`
             }}
         />
+        {platform.link &&  <div 
+            className="absolute inset-0 animate-shimmer"
+            style={{ background: `linear-gradient(110deg, transparent 20%, ${platform.color}33 50%, transparent 80%)`, backgroundSize: '200% 100%'}}
+        />}
 
         <div className="flex items-center gap-4">
             <div className="relative flex-shrink-0 w-16 h-16 transition-transform duration-300 group-hover:scale-110">
