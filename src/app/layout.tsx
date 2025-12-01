@@ -38,7 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={cn(
-          "antialiased bg-background text-foreground",
+          "antialiased bg-background text-foreground font-body",
           fontInter.variable,
           fontSpaceGrotesk.variable
         )}>

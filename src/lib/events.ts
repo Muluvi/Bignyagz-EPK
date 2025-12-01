@@ -1,3 +1,4 @@
+
 export type CuratedEvent = {
     id: string;
     name: string;
