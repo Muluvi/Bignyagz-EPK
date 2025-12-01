@@ -60,7 +60,7 @@ export const PLATFORMS: Platform[] = [
         color: '#FE2C55',
         stats: [
             { value: '100K+', label: 'Views' },
-            { value: '5K+', label: 'Likes' },
+            { value: '5000+', label: 'Likes' },
             { value: '50+', label: 'Videos' },
             { value: '100K+', label: 'Creator Reach' },
         ],

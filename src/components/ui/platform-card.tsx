@@ -1,20 +1,20 @@
-
 'use client';
 
 import { Card } from '@/components/ui/card';
 import type { Platform } from '@/lib/platforms';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
-import { Users, BarChart, Music, Heart, Eye, ListMusic, Radio, Youtube } from 'lucide-react';
+import { AnimatedCounter } from '@/components/ui/animated-counter';
+import { Users, BarChart, Music, Heart, Eye, ListMusic, Radio, Youtube, Star, Mic, Tv } from 'lucide-react';
 import React from 'react';
 
 const statIcons: { [key: string]: React.ComponentType<{ className?: string }> } = {
   'Monthly Listeners': Users,
-  'Followers': Users,
-  'Popularity': BarChart,
+  'Followers': Heart,
+  'Popularity': Star,
   'Playlists': ListMusic,
   'Playlist Reach': Users,
-  'Total Shazams': Music,
+  'Total Shazams': Mic,
   'Top Track: Rejea': Music,
   'Charts': BarChart,
   'Countries': BarChart,
@@ -27,9 +27,12 @@ const statIcons: { [key: string]: React.ComponentType<{ className?: string }> } 
   'Favorites': Heart,
   'Engagement': BarChart,
   'Total Plays': Radio,
-  'Radio Stations': Radio,
+  'Radio Stations': Tv,
+  'DJ Mixes Available': ListMusic,
+  'Live Sets & Recordings': Mic,
+  'Video Content': Youtube,
+  'Performances & Mixes': Music,
 };
-
 
 const RadioWaveIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg {...props} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -42,23 +45,21 @@ const RadioWaveIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 
-function FlashingStat({ stat, index }: { stat: Platform['stats'][0], index: number }) {
+function StatItem({ stat, index }: { stat: Platform['stats'][0], index: number }) {
   const StatIcon = statIcons[stat.label] || Music;
-  const isStringValue = typeof stat.value === 'string' && isNaN(parseFloat(stat.value));
+  const isStringValue = typeof stat.value === 'string' && isNaN(parseFloat(stat.value.replace(/[^0-9.]/g, '')));
+  const numberValue = typeof stat.value === 'string' ? parseFloat(stat.value.replace(/[^0-9.]/g, '')) : stat.value;
 
   return (
-    <div className="flex items-center gap-3">
-       <StatIcon className="w-4 h-4 text-white/50" />
+    <div className="flex items-start gap-3 p-3 rounded-lg bg-black/20">
+       <StatIcon className="w-5 h-5 text-primary/80 mt-1" />
        <div className="flex-1">
         {isStringValue ? (
             <p className="text-lg font-semibold text-white">{stat.value}</p>
         ) : (
-            <p 
-                className="text-2xl font-bold tracking-tight text-white font-mono animate-rapid-flash"
-                style={{ animationDelay: `${index * 200}ms`}}
-            >
-                {stat.value}
-                <span className="inline-block ml-1 animate-lightning" style={{ animationDelay: `${index * 200}ms`}}>⚡</span>
+            <p className="text-2xl font-bold tracking-tight text-white font-sans">
+                <AnimatedCounter from={0} to={numberValue} duration={2000 + index * 100} format={stat.value.toString().includes('K') || stat.value.toString().includes('M') ? 'short' : 'default'} />
+                {stat.value.toString().includes('+') ? '+' : ''}
             </p>
         )}
         {stat.label && <p className="text-xs text-foreground/60">{stat.label}</p>}
@@ -72,41 +73,39 @@ export function PlatformCard({ platform }: { platform: Platform }) {
   const CardContent = (
     <Card
         className={cn(
-          "glass-card h-full flex p-4 gap-4 transition-all duration-300 transform-gpu",
-          "relative overflow-hidden group",
-           platform.link && "active:scale-95 group-hover:-translate-y-1"
+          "glass-card h-full flex flex-col p-4 gap-4 transition-all duration-300 transform-gpu",
+          "relative overflow-hidden group w-full",
+           platform.link && "active:scale-[0.98] group-hover:-translate-y-1"
         )}
         style={{ '--platform-color': platform.color } as React.CSSProperties}
       >
         <div 
             className={cn(
-                "absolute inset-0 border-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300",
+                "absolute -top-2 -left-2 w-24 h-24 rounded-full opacity-10 transition-all duration-500 group-hover:opacity-20 group-hover:scale-150",
             )}
-            style={{ borderColor: platform.color, boxShadow: `0 0 20px ${platform.color}66`}}
+            style={{ backgroundColor: platform.color, filter: 'blur(40px)'}}
         />
 
-        <div className="relative flex-shrink-0 w-20 h-20 self-center">
-            <div 
-                className="absolute inset-0 rounded-full"
-                style={{ backgroundColor: platform.color, filter: 'blur(20px)', opacity: 0.3 }}
-            />
-            {platform.logoUrl ? (
-                <Image src={platform.logoUrl} alt={`${platform.name} logo`} width={80} height={80} className="relative z-10 object-contain w-full h-full p-2" />
-            ) : (
-                <div className="relative z-10 w-full h-full flex items-center justify-center">
-                    <RadioWaveIcon className="w-12 h-12" style={{ color: platform.color }} />
-                </div>
-            )}
+        <div className="flex items-center gap-4">
+            <div className="relative flex-shrink-0 w-16 h-16">
+                {platform.logoUrl ? (
+                    <Image src={platform.logoUrl} alt={`${platform.name} logo`} width={64} height={64} className="relative z-10 object-contain w-full h-full" />
+                ) : (
+                    <div className="relative z-10 w-full h-full flex items-center justify-center rounded-lg bg-black/20">
+                        <RadioWaveIcon className="w-8 h-8" style={{ color: platform.color }} />
+                    </div>
+                )}
+            </div>
+            <p className="font-bold text-xl text-white">{platform.name}</p>
         </div>
 
-        <div className="flex-1 space-y-3">
-          <p className="font-bold text-lg">{platform.name}</p>
-          <div className="space-y-4">
+        {platform.stats.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {platform.stats.map((stat, i) => (
-                <FlashingStat key={i} stat={stat} index={i} />
+                <StatItem key={i} stat={stat} index={i} />
             ))}
           </div>
-        </div>
+        )}
       </Card>
   );
 
