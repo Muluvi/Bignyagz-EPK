@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card } from '@/components/ui/card';
@@ -74,20 +75,24 @@ export function PlatformCard({ platform }: { platform: Platform }) {
     <Card
         className={cn(
           "glass-card h-full flex flex-col p-4 gap-4 transition-all duration-300 transform-gpu",
-          "relative overflow-hidden group w-full",
-           platform.link && "active:scale-[0.98] group-hover:-translate-y-1"
+          "relative overflow-hidden group w-full animate-border-glow",
+           platform.link && "active:scale-[0.98]"
         )}
         style={{ '--platform-color': platform.color } as React.CSSProperties}
       >
         <div 
             className={cn(
-                "absolute -top-2 -left-2 w-24 h-24 rounded-full opacity-10 transition-all duration-500 group-hover:opacity-20 group-hover:scale-150",
+                "absolute -top-1/4 -left-1/4 w-1/2 h-1/2 rounded-full opacity-10 transition-all duration-500 group-hover:opacity-20 group-hover:scale-150",
             )}
-            style={{ backgroundColor: platform.color, filter: 'blur(40px)'}}
+            style={{ 
+                backgroundColor: platform.color, 
+                filter: 'blur(40px)',
+                background: `radial-gradient(circle, ${platform.color} 0%, transparent 70%)`
+            }}
         />
 
         <div className="flex items-center gap-4">
-            <div className="relative flex-shrink-0 w-16 h-16">
+            <div className="relative flex-shrink-0 w-16 h-16 transition-transform duration-300 group-hover:scale-110">
                 {platform.logoUrl ? (
                     <Image src={platform.logoUrl} alt={`${platform.name} logo`} width={64} height={64} className="relative z-10 object-contain w-full h-full" />
                 ) : (
@@ -110,10 +115,10 @@ export function PlatformCard({ platform }: { platform: Platform }) {
   );
 
   return platform.link ? (
-    <a href={platform.link} target="_blank" rel="noopener noreferrer" className="block">
+    <a href={platform.link} target="_blank" rel="noopener noreferrer" className="block h-full">
       {CardContent}
     </a>
   ) : (
-    CardContent
+    <div className="h-full">{CardContent}</div>
   );
 }

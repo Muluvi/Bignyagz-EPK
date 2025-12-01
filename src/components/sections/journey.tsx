@@ -4,6 +4,7 @@
 import { PLATFORMS } from '@/lib/platforms';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { PlatformCard } from '../ui/platform-card';
+import { TiltCard } from '../ui/tilt-card';
 
 export default function JourneySection() {
     const journeyPlatforms = PLATFORMS.filter(p => p.stats.length > 0 && p.name !== 'Instagram' && p.name !== 'X');
@@ -17,10 +18,12 @@ export default function JourneySection() {
         </p>
       </ScrollReveal>
 
-      <div className="space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {journeyPlatforms.map((platform, index) => (
             <ScrollReveal key={platform.name} style={{ animationDelay: `${index * 100}ms`}}>
-                <PlatformCard platform={platform} />
+                <TiltCard className="w-full h-full">
+                    <PlatformCard platform={platform} />
+                </TiltCard>
             </ScrollReveal>
         ))}
       </div>
