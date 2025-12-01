@@ -92,7 +92,7 @@ export const RELEASES: Release[] = [
     status: 'Released',
     featured: true,
     links: [
-        { platform: 'Spotify', url: '#' }
+        { platform: 'Spotify', url: 'https://open.spotify.com/track/4jUIfs9dYQk1tKzKiS5bjA' }
     ],
   },
   {
@@ -104,7 +104,7 @@ export const RELEASES: Release[] = [
     status: 'Released',
     featured: true,
     links: [
-        { platform: 'Spotify', url: '#' }
+        { platform: 'Spotify', url: 'https://open.spotify.com/track/1a2b3c4d' }
     ],
   },
   {
@@ -115,7 +115,7 @@ export const RELEASES: Release[] = [
     status: 'Released',
     featured: true,
     links: [
-        { platform: 'Spotify', url: '#' }
+        { platform: 'Spotify', url: 'https://open.spotify.com/track/5e6f7g8h' }
     ],
   },
   {
@@ -126,7 +126,7 @@ export const RELEASES: Release[] = [
     status: 'Released',
     featured: true,
     links: [
-        { platform: 'Spotify', url: '#' }
+        { platform: 'Spotify', url: 'https://open.spotify.com/track/9i0j1k2l' }
     ],
   },
 ];

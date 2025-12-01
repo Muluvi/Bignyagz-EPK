@@ -107,7 +107,7 @@ export default function MusicSection() {
   const allReleases = RELEASES;
 
   return (
-    <section id="music" className="relative w-full py-16 px-4 space-y-16 bg-background overflow-hidden">
+    <section id="music" className="relative w-full py-12 px-4 space-y-12 bg-background overflow-hidden">
       <Waveform />
       <ScrollReveal className="space-y-4 text-center relative z-10">
         <h2 className="font-headline text-3xl font-bold text-white">MUSIC & DISCOGRAPHY</h2>

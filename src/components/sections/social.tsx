@@ -10,7 +10,7 @@ export default function SocialSection() {
     const socialPlatforms = PLATFORMS.filter(p => p.type === 'social');
     
   return (
-    <section id="connect" className="w-full py-16 space-y-12 overflow-hidden">
+    <section id="connect" className="w-full py-12 space-y-12 overflow-hidden">
       <ScrollReveal className="space-y-4 text-center px-4">
         <h2 className="font-headline text-3xl font-bold text-gradient">Connect with Big Nyagz</h2>
         <p className="text-base text-foreground/60 leading-relaxed max-w-prose mx-auto">

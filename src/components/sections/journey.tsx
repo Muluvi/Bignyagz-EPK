@@ -10,7 +10,7 @@ export default function JourneySection() {
     const journeyPlatforms = PLATFORMS.filter(p => p.stats.length > 0);
     
   return (
-    <section id="journey" className="w-full py-16 px-4 space-y-12">
+    <section id="journey" className="w-full py-12 px-4 space-y-12">
       <ScrollReveal className="space-y-4 text-center">
         <h2 className="font-headline text-3xl font-bold text-gradient">Be Part of the Journey</h2>
         <p className="text-base text-foreground/60 leading-relaxed max-w-prose mx-auto">

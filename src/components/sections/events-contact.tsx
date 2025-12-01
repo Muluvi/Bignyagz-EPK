@@ -24,7 +24,7 @@ export default function EventsContactSection() {
     };
 
   return (
-    <section id="contact" className="w-full py-16 px-4 space-y-16 bg-background">
+    <section id="contact" className="w-full py-12 px-4 space-y-12 bg-background">
       <ScrollReveal className="space-y-4 text-center">
         <h2 className="font-headline text-3xl font-bold text-white">EVENTS & BOOKINGS</h2>
         <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">

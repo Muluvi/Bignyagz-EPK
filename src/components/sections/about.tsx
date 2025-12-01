@@ -56,7 +56,7 @@ function PerformanceMarquee() {
 
 export default function AboutSection() {
   return (
-    <section id="about" className="relative w-full py-16 px-4 bg-background space-y-12">
+    <section id="about" className="relative w-full py-12 px-4 bg-background space-y-12">
       <GalleryMarquee />
       
       <div className="max-w-screen-xl mx-auto space-y-10">

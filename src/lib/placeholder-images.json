@@ -47,6 +47,18 @@
       "description": "Big Nyagz in profile with artistic lighting",
       "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764277008/DSC00799_2_oqzlrh.jpg",
       "imageHint": "artist profile"
+    },
+    {
+      "id": "bio-gallery-7",
+      "description": "DJ at the decks, from behind, alternative view",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764277001/IG-6110_jhcsrg.jpg",
+      "imageHint": "DJ decks alternative"
+    },
+    {
+      "id": "bio-gallery-8",
+      "description": "Big Nyagz performing with crowd in view",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764276930/IG-6112_sc3wmx.jpg",
+      "imageHint": "DJ performing crowd"
     }
   ]
 }
