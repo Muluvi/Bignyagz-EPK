@@ -5,7 +5,9 @@ import AboutSection from '@/components/sections/about';
 import MusicSection from '@/components/sections/music';
 import EventsContactSection from '@/components/sections/events-contact';
 import Footer from '@/components/layout/footer';
-import ConnectSection from '@/components/sections/connect';
+import JourneySection from '@/components/sections/journey';
+import SocialSection from '@/components/sections/social';
+import ListenSection from '@/components/sections/listen';
 
 export default function Home() {
   return (
@@ -14,7 +16,9 @@ export default function Home() {
       <main className="flex-grow">
         <HeroSection />
         <AboutSection />
-        <ConnectSection />
+        <JourneySection />
+        <SocialSection />
+        <ListenSection />
         <MusicSection />
         <EventsContactSection />
       </main>
