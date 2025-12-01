@@ -5,6 +5,7 @@ export type LogoData = {
   name: string;
   Icon: FC<SVGProps<SVGSVGElement>>;
   imageUrl?: string;
+  color?: string;
 };
 
 // Placeholder components for logos.
@@ -27,46 +28,55 @@ export const LOGO_DATA: LogoData[] = [
   { 
     name: 'Capital FM', 
     Icon: (props) => <PlaceholderLogo {...props} text="Capital FM" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588378/capital-fm-kenya-seeklogo_sdttin.png'
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588378/capital-fm-kenya-seeklogo_sdttin.png',
+    color: '#E32319'
   },
   { 
     name: 'Red Bull', 
     Icon: (props) => <PlaceholderLogo {...props} text="Red Bull" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/Red_Bull_idhciyiwM8_0_avklx4.png'
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/Red_Bull_idhciyiwM8_0_avklx4.png',
+    color: '#E80A3E'
   },
   { 
     name: 'EABL', 
     Icon: (props) => <PlaceholderLogo {...props} text="EABL" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/East_African_Breweries_EABL_2022_Logo_m2kbx9.png'
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/East_African_Breweries_EABL_2022_Logo_m2kbx9.png',
+    color: '#AF925E'
   },
   { 
     name: 'NTV', 
     Icon: (props) => <PlaceholderLogo {...props} text="NTV" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588323/NTV_Kenya_idIsitgckX_1_n5sful.png'
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588323/NTV_Kenya_idIsitgckX_1_n5sful.png',
+    color: '#00A859'
   },
   { 
     name: 'Homeboyz Radio', 
     Icon: (props) => <PlaceholderLogo {...props} text="Homeboyz" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588323/img_2_1763587997117_dnvptc.jpg'
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588323/img_2_1763587997117_dnvptc.jpg',
+    color: '#FBB03B'
   },
   { 
     name: 'Trace FM', 
     Icon: (props) => <PlaceholderLogo {...props} text="Trace FM" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588322/Trace_FM_yln6l1.png'
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588322/Trace_FM_yln6l1.png',
+    color: '#F48221'
   },
   { 
     name: 'Trace TV', 
     Icon: (props) => <PlaceholderLogo {...props} text="Trace TV" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/Trace_Urban_logo_2010.svg_hszyin.png'
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/Trace_Urban_logo_2010.svg_hszyin.png',
+    color: '#FFCC00'
   },
   { 
     name: 'Coca-Cola', 
     Icon: (props) => <PlaceholderLogo {...props} text="Coca-Cola" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/Coca-Cola_Logo_1_mgnpjp.png'
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587402/Coca-Cola_Logo_1_mgnpjp.png',
+    color: '#F40009'
   },
   { 
     name: 'Pernod Ricard', 
     Icon: (props) => <PlaceholderLogo {...props} text="Pernod Ricard" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587401/pernod-ricard-logo-png_seeklogo-107736_mzbpsp.png'
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587401/pernod-ricard-logo-png_seeklogo-107736_mzbpsp.png',
+    color: '#003DA5'
   },
 ];

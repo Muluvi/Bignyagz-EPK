@@ -35,6 +35,18 @@
       "description": "Candid shot of Big Nyagz",
       "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764276834/IMG_0880_ghkrlk.jpg",
       "imageHint": "artist candid"
+    },
+    {
+      "id": "bio-gallery-5",
+      "description": "Big Nyagz in a red-lit environment",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764276835/J7404312-Enhanced-NR_dzmgbs.jpg",
+      "imageHint": "artist red light"
+    },
+    {
+      "id": "bio-gallery-6",
+      "description": "Big Nyagz in profile with artistic lighting",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1764277008/DSC00799_2_oqzlrh.jpg",
+      "imageHint": "artist profile"
     }
   ]
 }

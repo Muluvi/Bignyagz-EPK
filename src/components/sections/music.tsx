@@ -23,7 +23,7 @@ function ReleaseCard({ release, index }: { release: Release, index: number }) {
     return platform ? { ...platform, url: link.url } : null;
   }).filter(Boolean);
 
-  const platforms = linksToShow && linksToShow.length > 0 ? linksToShow : MUSIC_PLATFORM_LINKS;
+  const platforms = linksToShow && linksToShow.length > 0 ? linksToShow : MUSIC_PLATFORM_LINKS.filter(p => release.links?.some(l => l.platform === p.name));
 
   return (
     <ScrollReveal
@@ -104,8 +104,7 @@ function Waveform() {
 
 
 export default function MusicSection() {
-  const featuredReleases = RELEASES.filter(r => r.featured);
-  const otherReleases = RELEASES.filter(r => !r.featured && r.links && r.links.length > 0);
+  const allReleases = RELEASES;
 
   return (
     <section id="music" className="relative w-full py-16 px-4 space-y-16 bg-background overflow-hidden">
@@ -118,25 +117,10 @@ export default function MusicSection() {
       </ScrollReveal>
       
       <div className="space-y-8 relative z-10">
-        <h3 className="font-headline text-xl font-semibold text-primary text-center">Featured Releases</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {featuredReleases.map((release, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {allReleases.map((release, index) => (
                 <ReleaseCard key={release.id} release={release} index={index} />
             ))}
-        </div>
-      </div>
-
-      <div className="relative z-10 space-y-4">
-        <h3 className="font-headline text-xl font-semibold text-primary text-center">Other Releases</h3>
-        <div className="glass-card rounded-xl p-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
-                {otherReleases.map((release, index) => (
-                    <div key={release.id}>
-                        <ReleaseListItem release={release} index={index} />
-                        {index < otherReleases.length - 1 && <Separator className="bg-white/10 sm:hidden" />}
-                    </div>
-                ))}
-            </div>
         </div>
       </div>
     </section>
