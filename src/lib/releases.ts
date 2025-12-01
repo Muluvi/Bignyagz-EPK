@@ -30,7 +30,7 @@ export const RELEASES: Release[] = [
     links: [
       { platform: 'Spotify', url: 'https://open.spotify.com/album/4rs8VykAwag9z1bLgt62FQ?si=WlUnEUxQR5mtobGunYP_wA' }
     ],
-    previewUrl: 'https://p.scdn.co/mp3-preview/a07353308697964b4c471439975a452136979841?cid=cfe923b2d6604394a034c72110471234'
+    previewUrl: '/rejea-preview.mp3'
   },
   {
     id: 'likizo-ep',
@@ -43,7 +43,7 @@ export const RELEASES: Release[] = [
     links: [
       { platform: 'Spotify', url: 'https://open.spotify.com/album/0Te1K78U1S5Ua1CFrjE2Fb?si=M6vNE26sTPWYos5aGMrlnQ' }
     ],
-    previewUrl: 'https://p.scdn.co/mp3-preview/545041a98600129288102357353916d123b94924?cid=cfe923b2d6604394a034c72110471234'
+    previewUrl: '/likizo-ep-preview.mp3'
   },
   {
     id: 'hakuna-kulala',
