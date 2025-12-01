@@ -10,7 +10,7 @@ export default function EventCard({ event }: { event: CuratedEvent }) {
     <div className={cn(
         "group relative aspect-[3/4] md:aspect-square w-full overflow-hidden rounded-xl",
         "shadow-lg shadow-black/30 transition-all duration-500",
-        "animate-border-glow"
+        "animate-border-glow hover:scale-105"
     )}>
       <Image
         src={event.imageUrl}

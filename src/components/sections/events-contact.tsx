@@ -40,7 +40,7 @@ export default function EventsContactSection() {
         ))}
       </div>
 
-      <div className="space-y-8">
+      <div className="max-w-4xl mx-auto space-y-8">
         <ScrollReveal className="space-y-4">
           <div
             onClick={() => handleCopy(email)}

@@ -7,8 +7,10 @@ import { ScrollReveal } from '../ui/scroll-reveal';
 import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
 import { Ticket } from 'lucide-react';
 import { CollaboratorsMarquee } from '../ui/collaborators-marquee';
+import { Blockquote } from '../ui/blockquote';
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
+const portraitImage = placeholderImages.find(p => p.id === 'biography-portrait');
 
 function GalleryMarquee() {
   const doubledImages = [...biographyImages, ...biographyImages];
@@ -57,18 +59,47 @@ export default function AboutSection() {
     <section id="about" className="relative w-full py-16 px-4 bg-background space-y-12">
       <GalleryMarquee />
       
-      <div className="space-y-10">
+      <div className="max-w-screen-xl mx-auto space-y-10">
         <ScrollReveal className="space-y-4 text-center">
             <h2 className="font-headline text-3xl font-bold text-white">BIOGRAPHY</h2>
-            <div className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto space-y-4">
-                <p>
-                    Kelvin Murage, professionally known as Big Nyagz, is an Afro-Electronic House DJ & Producer from Nairobi, Kenya. He is also the founder of Masshouse Events, a distinguished event curation brand known for its exceptional experiences.
-                </p>
-                <p>
-                    Big Nyagz’s musical style is deeply rooted in African rhythms, seamlessly blending them with modern electronic beats. His mission is to amplify and celebrate African culture and its rich ethnic diversity through his unique sound. He has established himself as a prominent figure in the Afro-house scene, captivating audiences both locally and internationally with his dynamic performances.
-                </p>
-            </div>
         </ScrollReveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 items-center">
+            <ScrollReveal className="md:col-span-2">
+                {portraitImage && (
+                    <div className="relative aspect-[3/4] rounded-lg overflow-hidden animate-border-glow">
+                        <Image 
+                            src={portraitImage.imageUrl}
+                            alt={portraitImage.description}
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 768px) 80vw, 30vw"
+                        />
+                    </div>
+                )}
+            </ScrollReveal>
+            <div className="md:col-span-3 space-y-6">
+                <ScrollReveal>
+                    <div className="text-base text-foreground/70 leading-relaxed space-y-4">
+                        <p>
+                            Kelvin Murage, professionally known as Big Nyagz, is an Afro-Electronic House DJ & Producer from Nairobi, Kenya. He is also the founder of Masshouse Events, a distinguished event curation brand known for its exceptional experiences.
+                        </p>
+                    </div>
+                </ScrollReveal>
+                <ScrollReveal style={{ animationDelay: '150ms' }}>
+                     <Blockquote>
+                       My mission is to amplify and celebrate African culture and its rich ethnic diversity through my unique sound.
+                    </Blockquote>
+                </ScrollReveal>
+                 <ScrollReveal style={{ animationDelay: '300ms' }}>
+                    <div className="text-base text-foreground/70 leading-relaxed space-y-4">
+                        <p>
+                           He has established himself as a prominent figure in the Afro-house scene, captivating audiences both locally and internationally with his dynamic performances.
+                        </p>
+                    </div>
+                </ScrollReveal>
+            </div>
+        </div>
       </div>
 
       <div className="space-y-8">

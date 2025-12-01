@@ -113,20 +113,24 @@ export default function MusicSection() {
       
       <div className="space-y-8 relative z-10">
         <h3 className="font-headline text-xl font-semibold text-primary text-center">Featured Releases</h3>
-        {featuredReleases.map((release, index) => (
-          <ReleaseCard key={release.id} release={release} index={index} />
-        ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {featuredReleases.map((release, index) => (
+                <ReleaseCard key={release.id} release={release} index={index} />
+            ))}
+        </div>
       </div>
 
       <div className="relative z-10 space-y-4">
         <h3 className="font-headline text-xl font-semibold text-primary text-center">Other Releases</h3>
-        <div className="glass-card rounded-xl p-4 space-y-2">
-            {otherReleases.map((release, index) => (
-                <div key={release.id}>
-                    <ReleaseListItem release={release} index={index} />
-                    {index < otherReleases.length - 1 && <Separator className="bg-white/10" />}
-                </div>
-            ))}
+        <div className="glass-card rounded-xl p-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+                {otherReleases.map((release, index) => (
+                    <div key={release.id}>
+                        <ReleaseListItem release={release} index={index} />
+                        {index < otherReleases.length - 1 && <Separator className="bg-white/10 sm:hidden" />}
+                    </div>
+                ))}
+            </div>
         </div>
       </div>
     </section>

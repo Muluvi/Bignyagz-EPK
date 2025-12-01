@@ -52,6 +52,7 @@ export function ContactForm() {
     }
     setStatus("submitting");
 
+    // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1500));
 
     console.log(values);

@@ -49,15 +49,23 @@ export default function HeroSection() {
             
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
 
-            <div className="relative z-10 w-full p-4 pb-32">
-                 <h1 
-                    className={cn(
-                        "font-headline text-5xl font-bold uppercase text-white tracking-widest text-shadow transition-all duration-1000",
-                        isMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
-                    )}
-                >
-                    BIG NYAGZ
-                </h1>
+            <div className={cn(
+                "relative z-10 w-full p-4 pb-32 transition-all duration-1000",
+                isMounted ? 'opacity-100' : 'opacity-0'
+            )}>
+                 <div className="animate-stagger-in">
+                    <h1 
+                        className="font-headline text-5xl font-bold uppercase text-white tracking-widest text-shadow"
+                    >
+                        BIG NYAGZ
+                    </h1>
+                     <p 
+                        className="text-lg text-primary tracking-[0.2em] uppercase mt-2"
+                        style={{ animationDelay: '200ms' }}
+                    >
+                        The Architect of Sound
+                    </p>
+                 </div>
             </div>
             
             {isMounted && <SwipeUpIndicator />}
