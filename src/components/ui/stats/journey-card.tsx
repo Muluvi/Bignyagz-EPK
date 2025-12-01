@@ -25,17 +25,17 @@ export function JourneyCard({ platform }: { platform: Platform }) {
             }}
         />
 
-        <div className="relative w-12 h-12 animate-logo-pulse">
-            <Image src={platform.logoUrl} alt={`${platform.name} logo`} width={48} height={48} className="object-contain" />
+        <div className="relative w-16 h-16 animate-logo-pulse">
+            <Image src={platform.logoUrl} alt={`${platform.name} logo`} width={64} height={64} className="object-contain" />
         </div>
         <div className="space-y-2">
           {platform.stats.map((stat, i) => (
             <div key={i}>
               <p 
-                className="text-xl font-bold tracking-tight"
+                className="text-2xl font-bold tracking-tight"
                 style={{ color: platform.color }}
               >
-                {stat.value.toLocaleString().includes('.') ? <>{stat.value}</> : <AnimatedCounter from={0} to={stat.value} format="short" />}
+                {typeof stat.value === 'string' && stat.value.includes('%') ? <>{stat.value}</> : typeof stat.value === 'number' ? <AnimatedCounter from={0} to={stat.value} duration={1000} format="short" /> : <>{stat.value}</>}
               </p>
               <p className="text-xs text-foreground/60">{stat.label}</p>
             </div>
