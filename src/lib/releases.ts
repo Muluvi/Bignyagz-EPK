@@ -49,7 +49,7 @@ export const RELEASES: Release[] = [
     releaseDate: 'Released: Q4 2024',
     artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764529644/KxeCfeP8hss-HD_1_xwzg2n.jpg',
     status: 'Released',
-    featured: true,
+    featured: false,
     links: [
       { platform: 'Spotify', url: 'https://open.spotify.com/album/1ibDZSKzrDsVA4dJn3tIzC?go=1' },
       { platform: 'Apple Music', url: 'https://music.apple.com/ke/album/1780802820?app=music&at=1l3vpUI&ct=LFV_54a97370439ba35facf550959922f783&itscg=30440&itsct=catchall_p1&lId=211630957&cId=Ar&sr=1&src=Linkfire&ls=1' }
@@ -62,7 +62,7 @@ export const RELEASES: Release[] = [
     releaseDate: 'Released: Q3 2024',
     artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764530052/S9Gd2_Wcdnw-HD_myrfbk.jpg',
     status: 'Released',
-    featured: true,
+    featured: false,
     links: [
       { platform: 'Spotify', url: 'https://open.spotify.com/album/738NvpBMOPaIAoCO73x6FD?go=1' },
       { platform: 'Apple Music', url: 'https://music.apple.com/ke/album/1849236049?app=music&at=1l3vpUI&ct=LFV_52fc311e9ab214880feb3b679733ddc0&itscg=30440&itsct=catchall_p4&lId=214384130&cId=Ar&sr=4&src=Linkfire&ls=1' }
