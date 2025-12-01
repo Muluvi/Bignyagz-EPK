@@ -7,7 +7,6 @@ import EventsContactSection from '@/components/sections/events-contact';
 import Footer from '@/components/layout/footer';
 import JourneySection from '@/components/sections/journey';
 import SocialSection from '@/components/sections/social';
-import ListenSection from '@/components/sections/listen';
 
 export default function Home() {
   return (
@@ -18,7 +17,6 @@ export default function Home() {
         <AboutSection />
         <JourneySection />
         <SocialSection />
-        <ListenSection />
         <MusicSection />
         <EventsContactSection />
       </main>

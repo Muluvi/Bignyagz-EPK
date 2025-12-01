@@ -53,7 +53,7 @@ function StatItem({ stat, index }: { stat: Platform['stats'][0], index: number }
 
   return (
     <div className="flex items-start gap-3 p-3 rounded-lg bg-black/20">
-       <StatIcon className="w-5 h-5 text-primary/80 mt-1" />
+       <StatIcon className="w-5 h-5 text-primary/80 mt-1 flex-shrink-0" />
        <div className="flex-1">
         {isStringValue ? (
             <p className="text-lg font-semibold text-white">{stat.value}</p>
@@ -82,7 +82,7 @@ export function PlatformCard({ platform }: { platform: Platform }) {
       >
         <div 
             className={cn(
-                "absolute -top-1/4 -left-1/4 w-1/2 h-1/2 rounded-full opacity-10 transition-all duration-500 group-hover:opacity-20 group-hover:scale-150",
+                "absolute -top-1/4 -right-1/4 w-1/2 h-1/2 rounded-full opacity-10 transition-all duration-500 group-hover:opacity-20 group-hover:scale-150",
             )}
             style={{ 
                 backgroundColor: platform.color, 
@@ -105,7 +105,7 @@ export function PlatformCard({ platform }: { platform: Platform }) {
         </div>
 
         {platform.stats.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-grow min-h-[160px]">
             {platform.stats.map((stat, i) => (
                 <StatItem key={i} stat={stat} index={i} />
             ))}
