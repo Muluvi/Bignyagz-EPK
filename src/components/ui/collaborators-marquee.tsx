@@ -4,32 +4,51 @@
 import { LOGO_DATA } from '@/lib/logos';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 export function CollaboratorsMarquee() {
   const marqueeLogos = [...LOGO_DATA, ...LOGO_DATA];
   
   return (
-    <div className="relative w-full overflow-hidden mask-image-lr py-4 bg-card/50 group">
+    <div className="relative w-full overflow-hidden mask-image-lr py-4 group">
       <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
         {marqueeLogos.map((logo, index) => (
-          <div key={index} className="mx-12 flex-shrink-0 h-12 flex items-center justify-center">
-            <div className={cn(
-                "relative h-12 w-32 transition-all duration-300 transform-gpu",
-                "opacity-60 hover:opacity-100 hover:scale-110",
-                "hover:drop-shadow-[0_0_8px_var(--logo-color)]"
-              )}
-              style={{'--logo-color': logo.color || 'hsl(var(--primary))'} as React.CSSProperties}
-            >
-                {logo.imageUrl && (
-                    <Image
-                        src={logo.imageUrl}
-                        alt={logo.name}
-                        fill
-                        className="object-contain"
-                    />
-                )}
-            </div>
-          </div>
+           <TooltipProvider key={index} delayDuration={100}>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <div
+                        className="relative group mx-8 flex-shrink-0 w-48 h-24 flex items-center justify-center"
+                    >
+                         <div
+                            className="absolute inset-[-2px] rounded-full animate-logo-pulse"
+                            style={{
+                                background: `radial-gradient(circle at 50% 50%, ${logo.color || 'hsl(var(--primary))'}66, transparent 60%)`,
+                                filter: 'blur(20px)',
+                                animationDelay: `${Math.random() * 3}s`,
+                                animationDuration: `${2 + Math.random() * 2}s`
+                            }}
+                        />
+                        {logo.imageUrl && (
+                          <Image
+                              src={logo.imageUrl}
+                              alt={logo.name}
+                              width={150}
+                              height={75}
+                              className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110"
+                          />
+                        )}
+                    </div>
+                </TooltipTrigger>
+                <TooltipContent className="bg-background/80 backdrop-blur-sm border-primary/20 text-foreground">
+                    <p>{logo.name}</p>
+                </TooltipContent>
+            </Tooltip>
+        </TooltipProvider>
         ))}
       </div>
     </div>

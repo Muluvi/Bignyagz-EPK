@@ -45,7 +45,7 @@ function GalleryMarquee() {
 function PerformanceHighlights() {
   const allHighlights = PERFORMANCE_HIGHLIGHTS;
   const topRow = [...allHighlights, ...allHighlights];
-  const bottomRow = [...allHighlights, ...allHighlights];
+  const bottomRow = [...allHighlights, ...allHighlights].reverse();
 
 
   const renderMarquee = (items: typeof PERFORMANCE_HIGHLIGHTS, reverse = false) => (
@@ -95,10 +95,12 @@ function PerformanceHighlights() {
 
 export default function AboutSection() {
   return (
-    <section id="about" className="relative w-full py-12 px-4 bg-background space-y-12">
-      <GalleryMarquee />
+    <section id="about" className="relative w-full py-12 bg-background space-y-12">
+      <div className="px-4">
+        <GalleryMarquee />
+      </div>
       
-      <div className="max-w-screen-xl mx-auto space-y-10">
+      <div className="max-w-screen-xl mx-auto space-y-10 px-4">
         <ScrollReveal className="space-y-4 text-center">
             <h2 className="font-headline text-3xl font-bold text-white">BIOGRAPHY</h2>
         </ScrollReveal>
@@ -141,15 +143,15 @@ export default function AboutSection() {
         </div>
       </div>
 
-      <div className="space-y-8 max-w-screen-xl mx-auto">
-        <ScrollReveal>
+      <div className="space-y-8">
+        <ScrollReveal className="px-4">
             <h3 className="text-center font-headline text-xl font-semibold text-white mb-6">PERFORMANCE HIGHLIGHTS</h3>
         </ScrollReveal>
         <PerformanceHighlights />
       </div>
 
       <div className="space-y-8">
-        <ScrollReveal>
+        <ScrollReveal className="px-4">
           <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">COLLABORATIONS & PARTNERS</h3>
         </ScrollReveal>
         <CollaboratorsMarquee />
