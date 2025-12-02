@@ -68,6 +68,10 @@ function BackToTopButton() {
                 'fixed bottom-4 right-4 z-50 rounded-full w-12 h-12 bg-primary/80 text-primary-foreground backdrop-blur-sm transition-all duration-300 hover:bg-primary',
                 isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
             )}
+            style={{
+                bottom: `calc(1rem + env(safe-area-inset-bottom))`,
+                right: `calc(1rem + env(safe-area-inset-right))`,
+            }}
         >
             <ArrowUp className="h-6 w-6" />
         </Button>
@@ -79,7 +83,10 @@ function NavDots() {
     const activeId = useScrollSpy(sectionIds);
 
     return (
-        <nav className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-3">
+        <nav 
+            className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-3"
+            style={{ right: `calc(1rem + env(safe-area-inset-right))` }}
+        >
             {NAV_LINKS.map(link => (
                 <a 
                     key={link.id} 
@@ -120,6 +127,11 @@ function MobileMenu({
                     "fixed top-0 right-0 h-full w-full max-w-xs bg-background/95 shadow-2xl transition-transform duration-300 ease-in-out flex flex-col",
                     isOpen ? "translate-x-0" : "translate-x-full"
                 )}
+                style={{ 
+                    paddingTop: `env(safe-area-inset-top)`,
+                    paddingBottom: `env(safe-area-inset-bottom)`,
+                    paddingRight: `env(safe-area-inset-right)`,
+                }}
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="flex justify-between items-center p-4 border-b border-white/10">
@@ -178,6 +190,7 @@ export default function Header() {
             'fixed top-0 left-0 w-full z-40 transition-all duration-300',
             isScrolled ? 'bg-background/80 backdrop-blur-lg' : 'bg-transparent'
         )}
+        style={{ paddingTop: `env(safe-area-inset-top)` }}
       >
         <div className="mx-auto px-4 w-full max-w-screen-xl">
           <div className="relative flex h-16 items-center justify-end">

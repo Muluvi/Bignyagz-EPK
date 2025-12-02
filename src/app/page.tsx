@@ -12,10 +12,10 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
-      <main className="flex-grow max-w-screen-xl mx-auto">
+      <main className="flex-grow w-full">
         <HeroSection />
         <AboutSection />
-        <div className="px-4">
+        <div className="max-w-screen-xl mx-auto">
           <JourneySection />
           <SocialSection />
           <MusicSection />
