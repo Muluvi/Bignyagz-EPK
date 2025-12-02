@@ -44,11 +44,8 @@ export const PERFORMANCE_HIGHLIGHTS: TrackHighlight[] = [
         color: '#00ffff'
     },
     {
-        title: 'KENYA NIGHTS pres• DA MIKE',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/qt_q_95_d8hz1e.webp'
-    },
-    {
-        title: 'KENYA NIGHTS pres• HIGHGROUND with Nitefreak and Diplo',
+        title: 'KENYA NIGHTS Events',
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/qt_q_95_d8hz1e.webp'
     },
 ];
+

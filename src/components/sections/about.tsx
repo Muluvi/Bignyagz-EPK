@@ -44,7 +44,7 @@ function GalleryMarquee() {
 
 function PerformanceHighlights() {
   const topRow = [...PERFORMANCE_HIGHLIGHTS.slice(0, 5), ...PERFORMANCE_HIGHLIGHTS.slice(0, 5)];
-  const bottomRow = [...PERFORMANCE_HIGHLIGHTS.slice(5), ...PERFORMANCE_HIGHLIGHTS.slice(5)];
+  const bottomRow = [...PERFORMANCE_HIGHLIGHTS.slice(5), ...PERFORMANCE_HIGHLIGHTS.slice(5, 9)];
 
   const renderMarquee = (items: typeof PERFORMANCE_HIGHLIGHTS, reverse = false) => (
     <div className={cn("flex w-max", reverse ? "animate-marquee-reverse" : "animate-marquee")}>
