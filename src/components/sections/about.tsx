@@ -16,6 +16,12 @@ import Autoplay from 'embla-carousel-autoplay';
 import { useRef } from 'react';
 import { TiltCard } from '../ui/tilt-card';
 import { cn } from '@/lib/utils';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
 const portraitImage = placeholderImages.find(p => p.id === 'biography-portrait');
@@ -43,39 +49,35 @@ function GalleryMarquee() {
 }
 
 function PerformanceHighlights() {
-  const plugin = useRef(Autoplay({ delay: 1, stopOnInteraction: false, stopOnMouseEnter: true }));
   const logos = [...PERFORMANCE_HIGHLIGHTS, ...PERFORMANCE_HIGHLIGHTS]; // Double for infinite loop feel
 
   return (
-    <div className="w-full overflow-hidden mask-image-lr">
-      <Carousel
-        plugins={[plugin.current]}
-        className="w-full"
-        opts={{
-          align: 'start',
-          loop: true,
-          dragFree: true,
-        }}
-      >
-        <CarouselContent className="-ml-8">
-          {logos.map((item, index) => (
-            <CarouselItem key={`${item.title}-${index}`} className="basis-auto pl-8">
-              <div className="flex flex-col items-center justify-center gap-4 w-48 text-center">
-                <div className="relative w-36 h-36 flex items-center justify-center">
-                  <Image
-                    src={item.logoUrl!}
-                    alt={`${item.title} logo`}
-                    width={144}
-                    height={144}
-                    className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)]"
-                  />
+    <div className="relative w-full overflow-hidden mask-image-lr group py-4">
+      <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
+        {logos.map((item, index) => (
+          <TooltipProvider key={`${item.title}-${index}`} delayDuration={100}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div className="flex flex-col items-center justify-center gap-2 mx-8 flex-shrink-0 w-48 text-center">
+                  <div className="relative w-36 h-36 flex items-center justify-center">
+                    <Image
+                      src={item.logoUrl!}
+                      alt={`${item.title} logo`}
+                      width={144}
+                      height={144}
+                      className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)]"
+                    />
+                  </div>
+                  <p className="text-sm font-semibold text-center text-muted-foreground">{item.title}</p>
                 </div>
-                <p className="text-sm font-semibold text-center text-muted-foreground">{item.title}</p>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-      </Carousel>
+              </TooltipTrigger>
+              <TooltipContent className="bg-background/80 backdrop-blur-sm border-primary/20 text-foreground">
+                <p>{item.title}</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        ))}
+      </div>
     </div>
   );
 }
@@ -131,7 +133,7 @@ export default function AboutSection() {
         </div>
       </div>
 
-      <div className="max-w-screen-xl mx-auto space-y-8 px-4">
+      <div className="w-full space-y-8">
         <ScrollReveal>
             <h3 className="text-center font-headline text-xl font-semibold text-white mb-6">PERFORMANCE HIGHLIGHTS</h3>
         </ScrollReveal>
