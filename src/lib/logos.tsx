@@ -40,6 +40,21 @@ export const LOGO_DATA: LogoData[] = [
     Icon: (props) => <PlaceholderLogo {...props} text="Kaleidoscope" />,
     imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/AZrfz6jLpC2iuGp25ywjRA-AZrfz6jLbIti30dO6rp_NA_20251202_190533_0000_j9wd39.jpg',
   },
+  {
+    name: 'Aduma',
+    Icon: (props) => <PlaceholderLogo {...props} text="Aduma" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691923/AZrf0Oc6NKvs-6NJdNuP4w-AZrf0Oc65QSzwwhbx8X32w_20251202_190653_0000_vbfhzf.jpg'
+  },
+  {
+    name: 'Kenya Nights',
+    Icon: (props) => <PlaceholderLogo {...props} text="Kenya Nights" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/qt_q_95_d8hz1e.webp'
+  },
+  {
+    name: 'We Outside',
+    Icon: (props) => <PlaceholderLogo {...props} text="We Outside" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691925/images_xvf0rw.png'
+  },
   { 
     name: 'Capital FM', 
     Icon: (props) => <PlaceholderLogo {...props} text="Capital FM" />,
