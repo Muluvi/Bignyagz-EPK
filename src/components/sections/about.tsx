@@ -60,6 +60,9 @@ function PerformanceHighlights() {
               <TooltipTrigger asChild>
                 <div className="flex flex-col items-center justify-center gap-2 mx-8 flex-shrink-0 w-48 text-center">
                   <div className="relative w-48 h-48 flex items-center justify-center">
+                    <div className="absolute inset-0 rounded-full bg-white/5" style={{
+                      boxShadow: '0 0 30px 5px rgba(255,255,255,0.05)'
+                    }} />
                     <Image
                       src={item.logoUrl!}
                       alt={`${item.title} logo`}
