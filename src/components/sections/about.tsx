@@ -34,25 +34,27 @@ function GalleryMarquee() {
   );
 }
 
-function PerformanceMarquee() {
-  const marqueeItems = [...PERFORMANCE_HIGHLIGHTS, ...PERFORMANCE_HIGHLIGHTS];
+function PerformanceHighlights() {
   return (
-    <div className="relative w-full overflow-hidden mask-image-lr py-4 bg-card/50">
-      <div className="flex w-max animate-marquee">
-        {marqueeItems.map((item, index) => (
-          <div key={index} className="mx-8 flex-shrink-0 h-12 flex items-center justify-center">
-               <div className="flex items-center gap-3">
-                <Ticket className="w-5 h-5 text-primary/80" />
-                <p className="text-sm font-semibold text-foreground/80 whitespace-nowrap">
-                  {item.title}
-                </p>
-               </div>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {PERFORMANCE_HIGHLIGHTS.map((item, index) => (
+        <ScrollReveal
+          key={index}
+          style={{ animationDelay: `${index * 100}ms` }}
+          className="w-full"
+        >
+          <div className="glass-card p-4 rounded-lg h-full flex items-center group animate-border-glow">
+            <Ticket className="w-8 h-8 text-primary/70 mr-4 flex-shrink-0 transition-transform duration-300 group-hover:scale-110" />
+            <p className="text-sm font-semibold text-foreground/80 leading-snug">
+              {item.title}
+            </p>
           </div>
-        ))}
-      </div>
+        </ScrollReveal>
+      ))}
     </div>
   );
 }
+
 
 export default function AboutSection() {
   return (
@@ -102,11 +104,11 @@ export default function AboutSection() {
         </div>
       </div>
 
-      <div className="space-y-8">
+      <div className="space-y-8 max-w-screen-xl mx-auto">
         <ScrollReveal>
-            <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">PERFORMANCE HIGHLIGHTS</h3>
+            <h3 className="text-center font-headline text-xl font-semibold text-white mb-6">PERFORMANCE HIGHLIGHTS</h3>
         </ScrollReveal>
-        <PerformanceMarquee />
+        <PerformanceHighlights />
       </div>
 
       <div className="space-y-8">
