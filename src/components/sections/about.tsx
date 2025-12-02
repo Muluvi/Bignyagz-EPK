@@ -58,10 +58,11 @@ function PerformanceHighlights() {
                         className="relative group mx-8 flex-shrink-0 w-48 h-24 flex items-center justify-center"
                     >
                          <div
-                            className="absolute inset-[-2px] rounded-full animate-logo-pulse"
+                            className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2 border-primary/0"
                             style={{
-                                background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}66, transparent 60%)`,
-                                filter: 'blur(20px)',
+                                background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}99, transparent 70%)`,
+                                filter: 'blur(15px)',
+                                borderColor: `${item.color || 'hsl(var(--primary))'}33`,
                                 animationDelay: `${Math.random() * 3}s`,
                                 animationDuration: `${2 + Math.random() * 2}s`
                             }}
@@ -123,7 +124,7 @@ export default function AboutSection() {
                 <ScrollReveal>
                     <div className="text-base text-foreground/70 leading-relaxed space-y-4">
                         <p>
-                            Kelvin Murage, professionally known as Big Nyagz, is an Afro-Electronic House DJ & Producer from Nairobi, Kenya. He is also the founder of Masshouse Events, a distinguished event curation brand known for its exceptional experiences.
+                            Kelvin Murage, professionally known as Big Nyagz, is an Afro-Electronic House DJ &amp; Producer from Nairobi, Kenya. He is also the founder of Masshouse Events, a distinguished event curation brand known for its exceptional experiences.
                         </p>
                     </div>
                 </ScrollReveal>
@@ -152,7 +153,7 @@ export default function AboutSection() {
 
       <div className="space-y-8">
         <ScrollReveal className="px-4">
-          <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">COLLABORATIONS & PARTNERS</h3>
+          <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">COLLABORATIONS &amp; PARTNERS</h3>
         </ScrollReveal>
         <CollaboratorsMarquee />
       </div>

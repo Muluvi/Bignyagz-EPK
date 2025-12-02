@@ -25,10 +25,11 @@ export function CollaboratorsMarquee() {
                         className="relative group mx-8 flex-shrink-0 w-48 h-24 flex items-center justify-center"
                     >
                          <div
-                            className="absolute inset-[-2px] rounded-full animate-logo-pulse"
+                            className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2 border-primary/0"
                             style={{
-                                background: `radial-gradient(circle at 50% 50%, ${logo.color || 'hsl(var(--primary))'}66, transparent 60%)`,
-                                filter: 'blur(20px)',
+                                background: `radial-gradient(circle at 50% 50%, ${logo.color || 'hsl(var(--primary))'}99, transparent 70%)`,
+                                filter: 'blur(15px)',
+                                borderColor: `${logo.color || 'hsl(var(--primary))'}33`,
                                 animationDelay: `${Math.random() * 3}s`,
                                 animationDuration: `${2 + Math.random() * 2}s`
                             }}
