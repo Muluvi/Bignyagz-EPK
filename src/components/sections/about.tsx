@@ -43,52 +43,40 @@ function GalleryMarquee() {
 }
 
 function PerformanceHighlights() {
-  const allHighlights = PERFORMANCE_HIGHLIGHTS;
-  const topRow = [...allHighlights, ...allHighlights];
-  const bottomRow = [...allHighlights, ...allHighlights].reverse();
-
-
-  const renderMarquee = (items: typeof PERFORMANCE_HIGHLIGHTS, reverse = false) => (
-    <div className={cn("flex w-max items-center", reverse ? "animate-marquee-reverse" : "animate-marquee")}>
-      {items.map((item, index) => (
-         <TooltipProvider key={index} delayDuration={100}>
-            <Tooltip>
-                <TooltipTrigger asChild>
-                    <div
-                        className="relative group mx-8 flex-shrink-0 w-48 h-24 flex items-center justify-center"
-                    >
-                         <div
-                            className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2 border-primary/0"
-                            style={{
-                                background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}99, transparent 70%)`,
-                                filter: 'blur(15px)',
-                                borderColor: `${item.color || 'hsl(var(--primary))'}33`,
-                                animationDelay: `${Math.random() * 3}s`,
-                                animationDuration: `${2 + Math.random() * 2}s`
-                            }}
-                        />
-                        <Image
-                            src={item.logoUrl!}
-                            alt={`${item.title} logo`}
-                            width={150}
-                            height={75}
-                            className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110"
-                        />
-                    </div>
-                </TooltipTrigger>
-                <TooltipContent className="bg-background/80 backdrop-blur-sm border-primary/20 text-foreground">
-                    <p>{item.title}</p>
-                </TooltipContent>
-            </Tooltip>
-        </TooltipProvider>
-      ))}
-    </div>
-  );
-
   return (
-    <div className="relative w-full space-y-8 overflow-hidden mask-image-lr py-4">
-      {renderMarquee(topRow)}
-      {renderMarquee(bottomRow, true)}
+    <div className="relative w-full overflow-hidden mask-image-lr py-4">
+      <div className="flex gap-8 px-4 snap-x snap-mandatory overflow-x-auto pb-8">
+        {PERFORMANCE_HIGHLIGHTS.map((item, index) => (
+          <TooltipProvider key={index} delayDuration={100}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div className="snap-center flex-shrink-0 relative group w-48 h-24 flex items-center justify-center">
+                  <div
+                    className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2 border-primary/0"
+                    style={{
+                      background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}99, transparent 70%)`,
+                      filter: 'blur(15px)',
+                      borderColor: `${item.color || 'hsl(var(--primary))'}33`,
+                      animationDelay: `${Math.random() * 3}s`,
+                      animationDuration: `${2 + Math.random() * 2}s`,
+                    }}
+                  />
+                  <Image
+                    src={item.logoUrl!}
+                    alt={`${item.title} logo`}
+                    width={150}
+                    height={75}
+                    className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110"
+                  />
+                </div>
+              </TooltipTrigger>
+              <TooltipContent className="bg-background/80 backdrop-blur-sm border-primary/20 text-foreground">
+                <p>{item.title}</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        ))}
+      </div>
     </div>
   );
 }
