@@ -13,7 +13,7 @@ import {
   CarouselItem,
 } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { TiltCard } from '../ui/tilt-card';
 import { cn } from '@/lib/utils';
 import {
@@ -49,6 +49,17 @@ function GalleryMarquee() {
 }
 
 function PerformanceHighlights() {
+  const [animationStyles, setAnimationStyles] = useState<React.CSSProperties[]>([]);
+
+  useEffect(() => {
+    setAnimationStyles(
+      PERFORMANCE_HIGHLIGHTS.map(() => ({
+        animationDelay: `${Math.random() * 3}s`,
+        animationDuration: `${2 + Math.random() * 2}s`,
+      }))
+    );
+  }, []);
+
   return (
     <div className="relative w-full overflow-x-auto mask-image-lr group py-4">
       <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
@@ -64,8 +75,7 @@ function PerformanceHighlights() {
                           background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}99, transparent 70%)`,
                           filter: 'blur(15px)',
                           borderColor: `${item.color || 'hsl(var(--primary))'}33`,
-                          animationDelay: `${Math.random() * 3}s`,
-                          animationDuration: `${2 + Math.random() * 2}s`
+                          ...(animationStyles[index] || {}),
                       }}
                     />
                     <Image
