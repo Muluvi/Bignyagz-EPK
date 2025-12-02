@@ -55,6 +55,11 @@ export const LOGO_DATA: LogoData[] = [
     Icon: (props) => <PlaceholderLogo {...props} text="We Outside" />,
     imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691925/images_xvf0rw.png'
   },
+  {
+    name: 'Seven Islands',
+    Icon: (props) => <PlaceholderLogo {...props} text="Seven Islands" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691923/AZrf0FIXetDLsljqpKV2_A-AZrf0FIYimiffeji4BeT9A_20251202_190615_0000_pj4ivt.jpg'
+  },
   { 
     name: 'Capital FM', 
     Icon: (props) => <PlaceholderLogo {...props} text="Capital FM" />,
