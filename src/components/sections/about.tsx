@@ -63,34 +63,28 @@ function PerformanceHighlights() {
       <CarouselContent className="-ml-4">
         {logos.map((item, index) => (
           <CarouselItem key={`${item.title}-${index}`} className="basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/6 xl:basis-1/8 pl-4">
-             <TooltipProvider delayDuration={100}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <div className="relative group w-full h-24 flex items-center justify-center p-4">
-                    <div
-                      className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2"
-                      style={{
-                        background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}99, transparent 70%)`,
-                        filter: 'blur(15px)',
-                        borderColor: `${item.color || 'hsl(var(--primary))'}33`,
-                        animationDelay: `${Math.random() * 3}s`,
-                        animationDuration: `${2 + Math.random() * 2}s`,
-                      }}
-                    />
-                    <Image
-                      src={item.logoUrl!}
-                      alt={`${item.title} logo`}
-                      width={150}
-                      height={75}
-                      className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110"
-                    />
-                  </div>
-                </TooltipTrigger>
-                <TooltipContent className="bg-background/80 backdrop-blur-sm border-primary/20 text-foreground">
-                  <p>{item.title}</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
+            <div className="flex flex-col items-center justify-center gap-2 group h-full">
+              <div className="relative w-full h-24 flex items-center justify-center p-4">
+                <div
+                  className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2"
+                  style={{
+                    background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}99, transparent 70%)`,
+                    filter: 'blur(15px)',
+                    borderColor: `${item.color || 'hsl(var(--primary))'}33`,
+                    animationDelay: `${Math.random() * 3}s`,
+                    animationDuration: `${2 + Math.random() * 2}s`,
+                  }}
+                />
+                <Image
+                  src={item.logoUrl!}
+                  alt={`${item.title} logo`}
+                  width={150}
+                  height={75}
+                  className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110"
+                />
+              </div>
+              <p className="text-xs text-center text-muted-foreground transition-colors group-hover:text-foreground">{item.title}</p>
+            </div>
           </CarouselItem>
         ))}
       </CarouselContent>
