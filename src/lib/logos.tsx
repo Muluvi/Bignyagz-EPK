@@ -21,56 +21,6 @@ const PlaceholderLogo: FC<SVGProps<SVGSVGElement> & { text: string }> = ({ text,
 
 export const LOGO_DATA: LogoData[] = [
   { 
-    name: 'Masshouse', 
-    Icon: (props) => <PlaceholderLogo {...props} text="Masshouse" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764696343/2fae70ff-fae3-42a0-bf7d-daf170e6b29b_20251202_202445_0000_t7kwyr.png'
-  },
-  { 
-    name: 'Gondwana', 
-    Icon: (props) => <PlaceholderLogo {...props} text="Gondwana" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764696367/b13f8ec9-6aca-4a2e-ae4b-88e22538189a_20251202_202224_0000_idxvfs.png',
-  },
-  { 
-    name: 'Beneath the Baobabs', 
-    Icon: (props) => <PlaceholderLogo {...props} text="Beneath the Baobabs" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/20251202_185354_effpsj.jpg',
-  },
-  { 
-    name: 'Kaleidoscope', 
-    Icon: (props) => <PlaceholderLogo {...props} text="Kaleidoscope" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/AZrfz6jLpC2iuGp25ywjRA-AZrfz6jLbIti30dO6rp_NA_20251202_190533_0000_j9wd39.jpg',
-  },
-  {
-    name: 'Aduma',
-    Icon: (props) => <PlaceholderLogo {...props} text="Aduma" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764696366/91c5d6bd-5a8e-4312-b5c7-6ae8421ee5cd_20251202_202359_0000_v6vbjo.png'
-  },
-  {
-    name: 'Kenya Nights',
-    Icon: (props) => <PlaceholderLogo {...props} text="Kenya Nights" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/qt_q_95_d8hz1e.webp'
-  },
-  {
-    name: 'We Outside',
-    Icon: (props) => <PlaceholderLogo {...props} text="We Outside" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764696370/f0cc4179-50a2-4d1e-b9f3-15d706a4884b_20251202_202307_0000_jynayp.png'
-  },
-  {
-    name: 'Seven Islands',
-    Icon: (props) => <PlaceholderLogo {...props} text="Seven Islands" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764696367/c5aebd92-5f79-4cda-ae1c-38e833f85700_20251202_202341_0000_jj2ptn.png'
-  },
-  { 
-    name: 'Mixmag', 
-    Icon: (props) => <PlaceholderLogo {...props} text="Mixmag" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764693241/kindpng_3917743_vwrjqa.png',
-  },
-  { 
-    name: 'Komplex', 
-    Icon: (props) => <PlaceholderLogo {...props} text="Komplex" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764693264/Komplex_Logo_Website_ggcypi.png',
-  },
-  { 
     name: 'Capital FM', 
     Icon: (props) => <PlaceholderLogo {...props} text="Capital FM" />,
     imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588378/capital-fm-kenya-seeklogo_sdttin.png',
