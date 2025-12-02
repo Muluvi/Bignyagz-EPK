@@ -61,6 +61,16 @@ export const LOGO_DATA: LogoData[] = [
     imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691923/AZrf0FIXetDLsljqpKV2_A-AZrf0FIYimiffeji4BeT9A_20251202_190615_0000_pj4ivt.jpg'
   },
   { 
+    name: 'Mixmag', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Mixmag" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764693241/kindpng_3917743_vwrjqa.png',
+  },
+  { 
+    name: 'Komplex', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Komplex" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764693264/Komplex_Logo_Website_ggcypi.png',
+  },
+  { 
     name: 'Capital FM', 
     Icon: (props) => <PlaceholderLogo {...props} text="Capital FM" />,
     imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588378/capital-fm-kenya-seeklogo_sdttin.png',

@@ -28,7 +28,7 @@ export const PERFORMANCE_HIGHLIGHTS: TrackHighlight[] = [
     },
     {
         title: 'GONDWANA x KOMPLEX x MIXMAG',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691925/BTB-Logo-transparent300_pisdkf.png',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764693241/kindpng_3917743_vwrjqa.png',
     },
     {
         title: 'SEVEN ISLANDS FESTIVAL - Watamu, Kenya',
