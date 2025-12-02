@@ -1,7 +1,6 @@
 
 export type TrackHighlight = {
     title: string;
-    artists?: string;
     logoUrl?: string;
     color?: string;
 };
