@@ -59,12 +59,12 @@ function PerformanceHighlights() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <div className="flex flex-col items-center justify-center gap-2 mx-8 flex-shrink-0 w-48 text-center">
-                  <div className="relative w-36 h-36 flex items-center justify-center">
+                  <div className="relative w-48 h-48 flex items-center justify-center">
                     <Image
                       src={item.logoUrl!}
                       alt={`${item.title} logo`}
-                      width={144}
-                      height={144}
+                      width={192}
+                      height={192}
                       className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)]"
                     />
                   </div>
