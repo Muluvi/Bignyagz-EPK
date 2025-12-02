@@ -44,7 +44,18 @@ function PerformanceHighlights() {
           className="w-full"
         >
           <div className="glass-card p-4 rounded-lg h-full flex items-center group animate-border-glow">
-            <Ticket className="w-8 h-8 text-primary/70 mr-4 flex-shrink-0 transition-transform duration-300 group-hover:scale-110" />
+            {item.logoUrl ? (
+                <div className="relative w-10 h-10 mr-4 flex-shrink-0">
+                    <Image 
+                        src={item.logoUrl}
+                        alt={`${item.title} logo`}
+                        fill
+                        className="object-contain invert brightness-0 transition-transform duration-300 group-hover:scale-110"
+                    />
+                </div>
+            ) : (
+                <Ticket className="w-8 h-8 text-primary/70 mr-4 flex-shrink-0 transition-transform duration-300 group-hover:scale-110" />
+            )}
             <p className="text-sm font-semibold text-foreground/80 leading-snug">
               {item.title}
             </p>
