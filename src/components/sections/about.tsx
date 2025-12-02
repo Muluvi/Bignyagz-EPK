@@ -5,17 +5,15 @@ import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
-import { Ticket } from 'lucide-react';
 import { CollaboratorsMarquee } from '../ui/collaborators-marquee';
 import { Blockquote } from '../ui/blockquote';
-import { cn } from '@/lib/utils';
-import React from 'react';
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from "@/components/ui/tooltip";
+import { TiltCard } from '../ui/tilt-card';
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
 const portraitImage = placeholderImages.find(p => p.id === 'biography-portrait');
@@ -44,39 +42,41 @@ function GalleryMarquee() {
 
 function PerformanceHighlights() {
   return (
-    <div className="relative w-full overflow-hidden mask-image-lr py-4">
-      <div className="flex gap-8 px-4 snap-x snap-mandatory overflow-x-auto pb-8">
-        {PERFORMANCE_HIGHLIGHTS.map((item, index) => (
-          <TooltipProvider key={index} delayDuration={100}>
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+      {PERFORMANCE_HIGHLIGHTS.map((item, index) => (
+        <ScrollReveal key={item.title} style={{ animationDelay: `${index * 50}ms` }}>
+          <TooltipProvider delayDuration={100}>
             <Tooltip>
               <TooltipTrigger asChild>
-                <div className="snap-center flex-shrink-0 relative group w-48 h-24 flex items-center justify-center">
-                  <div
-                    className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2 border-primary/0"
-                    style={{
-                      background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}99, transparent 70%)`,
-                      filter: 'blur(15px)',
-                      borderColor: `${item.color || 'hsl(var(--primary))'}33`,
-                      animationDelay: `${Math.random() * 3}s`,
-                      animationDuration: `${2 + Math.random() * 2}s`,
-                    }}
-                  />
-                  <Image
-                    src={item.logoUrl!}
-                    alt={`${item.title} logo`}
-                    width={150}
-                    height={75}
-                    className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110"
-                  />
-                </div>
+                <TiltCard className="w-full aspect-square flex items-center justify-center p-4">
+                  <div className="relative group w-full h-full flex items-center justify-center">
+                    <div
+                      className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2"
+                      style={{
+                        background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}99, transparent 70%)`,
+                        filter: 'blur(15px)',
+                        borderColor: `${item.color || 'hsl(var(--primary))'}33`,
+                        animationDelay: `${Math.random() * 3}s`,
+                        animationDuration: `${2 + Math.random() * 2}s`,
+                      }}
+                    />
+                    <Image
+                      src={item.logoUrl!}
+                      alt={`${item.title} logo`}
+                      width={150}
+                      height={75}
+                      className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110"
+                    />
+                  </div>
+                </TiltCard>
               </TooltipTrigger>
               <TooltipContent className="bg-background/80 backdrop-blur-sm border-primary/20 text-foreground">
                 <p>{item.title}</p>
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
-        ))}
-      </div>
+        </ScrollReveal>
+      ))}
     </div>
   );
 }
@@ -132,8 +132,8 @@ export default function AboutSection() {
         </div>
       </div>
 
-      <div className="space-y-8">
-        <ScrollReveal className="px-4">
+      <div className="max-w-screen-xl mx-auto space-y-8 px-4">
+        <ScrollReveal>
             <h3 className="text-center font-headline text-xl font-semibold text-white mb-6">PERFORMANCE HIGHLIGHTS</h3>
         </ScrollReveal>
         <PerformanceHighlights />
