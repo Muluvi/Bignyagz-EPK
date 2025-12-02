@@ -15,7 +15,7 @@ export function CollaboratorsMarquee() {
           <div key={index} className="mx-12 flex-shrink-0 h-12 flex items-center justify-center">
             <div className={cn(
                 "relative h-12 w-32 transition-all duration-300 transform-gpu",
-                "grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-110",
+                "opacity-60 hover:opacity-100 hover:scale-110",
                 "hover:drop-shadow-[0_0_8px_var(--logo-color)]"
               )}
               style={{'--logo-color': logo.color || 'hsl(var(--primary))'} as React.CSSProperties}
