@@ -3,6 +3,7 @@ export type TrackHighlight = {
     title: string;
     artists?: string;
     logoUrl?: string;
+    color?: string;
 };
 
 export const PERFORMANCE_HIGHLIGHTS: TrackHighlight[] = [
@@ -20,15 +21,18 @@ export const PERFORMANCE_HIGHLIGHTS: TrackHighlight[] = [
     },
     {
         title: 'KALEIDOSCOPE FESTIVAL - Watamu, Kenya',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/AZrfz6jLpC2iuGp25ywjRA-AZrfz6jLbIti30dO6rp_NA_20251202_190533_0000_j9wd39.jpg'
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/AZrfz6jLpC2iuGp25ywjRA-AZrfz6jLbIti30dO6rp_NA_20251202_190533_0000_j9wd39.jpg',
+        color: '#f3a'
     },
     {
         title: 'BENEATH THE BAOBABS FESTIVAL - Kilifi, Kenya',
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/20251202_185354_effpsj.jpg',
+        color: '#ff8c00'
     },
     {
         title: 'GONDWANA x KOMPLEX x MIXMAG',
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764693241/kindpng_3917743_vwrjqa.png',
+        color: '#ff0000'
     },
     {
         title: 'SEVEN ISLANDS FESTIVAL - Watamu, Kenya',
@@ -36,7 +40,8 @@ export const PERFORMANCE_HIGHLIGHTS: TrackHighlight[] = [
     },
     {
         title: 'TEMPO by WeOutside.',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691925/images_xvf0rw.png'
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691925/images_xvf0rw.png',
+        color: '#00ffff'
     },
     {
         title: 'KENYA NIGHTS pres• DA MIKE',

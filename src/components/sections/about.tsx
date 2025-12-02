@@ -9,6 +9,7 @@ import { Ticket } from 'lucide-react';
 import { CollaboratorsMarquee } from '../ui/collaborators-marquee';
 import { Blockquote } from '../ui/blockquote';
 import { cn } from '@/lib/utils';
+import React from 'react';
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
 const portraitImage = placeholderImages.find(p => p.id === 'biography-portrait');
@@ -36,42 +37,96 @@ function GalleryMarquee() {
 }
 
 function PerformanceHighlights() {
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      {PERFORMANCE_HIGHLIGHTS.map((item, index) => (
-        <ScrollReveal
-          key={index}
-          style={{ animationDelay: `${index * 100}ms` }}
-          className="w-full"
-        >
-          <div className="glass-card p-4 rounded-lg h-full flex items-center group animate-border-glow">
-             <div className={cn(
-                "relative w-12 h-12 mr-4 flex-shrink-0 rounded-full flex items-center justify-center bg-black/20",
-                "ring-1 ring-white/10 group-hover:ring-primary transition-all duration-300"
-            )}>
-                {item.logoUrl ? (
-                    <div className="relative w-8 h-8">
-                        <Image 
-                            src={item.logoUrl}
-                            alt={`${item.title} logo`}
-                            fill
-                            className="object-contain transition-transform duration-300 group-hover:scale-110"
-                            style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.5))' }}
-                        />
-                    </div>
-                ) : (
-                    <Ticket className="w-6 h-6 text-primary/70 transition-transform duration-300 group-hover:scale-110" />
-                )}
+    const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
+  
+    const onMouseMove = (e: React.MouseEvent<HTMLDivElement>, index: number) => {
+      const card = e.currentTarget;
+      const { left, top, width, height } = card.getBoundingClientRect();
+      const x = (e.clientX - left) / width;
+      const y = (e.clientY - top) / height;
+      card.style.setProperty('--x', `${x * 100}%`);
+      card.style.setProperty('--y', `${y * 100}%`);
+    };
+  
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {PERFORMANCE_HIGHLIGHTS.map((item, index) => (
+          <ScrollReveal
+            key={index}
+            style={{ animationDelay: `${index * 100}ms` }}
+            className="w-full"
+          >
+            <div
+              className="relative group p-4 h-full rounded-2xl glass-card overflow-hidden"
+              onMouseMove={(e) => onMouseMove(e, index)}
+              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseLeave={() => setHoveredIndex(null)}
+            >
+              {/* Holographic effect */}
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                style={{
+                  background: `radial-gradient(400px circle at var(--x) var(--y), hsla(0,0%,100%,0.15), transparent 40%)`,
+                }}
+              />
+              {/* Perforated edge effect */}
+              <div 
+                className="absolute left-0 top-0 bottom-0 w-16 bg-background/50"
+                style={{
+                  maskImage: 'radial-gradient(circle at 0 50%, transparent 8px, black 8.5px)',
+                  maskSize: '1px 24px',
+                }}
+              />
+  
+              <div className="relative flex flex-col items-center justify-between h-full text-center pl-10">
+                <div 
+                  className={cn(
+                    "relative w-20 h-20 mb-4 rounded-full flex items-center justify-center transition-all duration-300",
+                    "bg-gradient-to-br from-white/10 to-white/0"
+                  )}
+                >
+                  <div className="absolute inset-0 rounded-full border border-white/10" />
+                  {/* Logo glow */}
+                   <div 
+                    className={cn(
+                      "absolute inset-[-4px] rounded-full transition-opacity duration-300",
+                      "bg-[var(--logo-color)] blur-lg",
+                      hoveredIndex === index ? 'opacity-30' : 'opacity-0'
+                    )}
+                    style={{'--logo-color': item.color || 'hsl(var(--primary))'} as React.CSSProperties}
+                  />
+                  
+                  {item.logoUrl ? (
+                    <Image
+                      src={item.logoUrl}
+                      alt={`${item.title} logo`}
+                      width={48}
+                      height={48}
+                      className="object-contain transition-transform duration-300 group-hover:scale-110 z-10"
+                    />
+                  ) : (
+                    <Ticket className="w-8 h-8 text-primary/70 transition-transform duration-300 group-hover:scale-110 z-10" />
+                  )}
+                </div>
+                
+                <p className="text-sm font-semibold text-foreground/90 leading-snug flex-grow">
+                  {item.title}
+                </p>
+
+                {/* Barcode effect */}
+                 <div className="w-full h-8 mt-4 flex justify-between items-center opacity-40">
+                    {[...Array(15)].map((_, i) => (
+                        <div key={i} className="bg-white h-full" style={{width: `${Math.random() > 0.3 ? '2px' : '1px'}`}}/>
+                    ))}
+                </div>
+
+              </div>
             </div>
-            <p className="text-sm font-semibold text-foreground/80 leading-snug">
-              {item.title}
-            </p>
-          </div>
-        </ScrollReveal>
-      ))}
-    </div>
-  );
-}
+          </ScrollReveal>
+        ))}
+      </div>
+    );
+  }
 
 
 export default function AboutSection() {
