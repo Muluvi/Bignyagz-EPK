@@ -14,6 +14,8 @@ import {
 } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
 import { useRef } from 'react';
+import { TiltCard } from '../ui/tilt-card';
+import { cn } from '@/lib/utils';
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
 const portraitImage = placeholderImages.find(p => p.id === 'biography-portrait');
