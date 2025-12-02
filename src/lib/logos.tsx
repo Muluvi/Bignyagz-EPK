@@ -31,6 +31,16 @@ export const LOGO_DATA: LogoData[] = [
     imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691925/BTB-Logo-transparent300_pisdkf.png',
   },
   { 
+    name: 'Beneath the Baobabs', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Beneath the Baobabs" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/20251202_185354_effpsj.jpg',
+  },
+  { 
+    name: 'Kaleidoscope', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Kaleidoscope" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/AZrfz6jLpC2iuGp25ywjRA-AZrfz6jLbIti30dO6rp_NA_20251202_190533_0000_j9wd39.jpg',
+  },
+  { 
     name: 'Capital FM', 
     Icon: (props) => <PlaceholderLogo {...props} text="Capital FM" />,
     imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588378/capital-fm-kenya-seeklogo_sdttin.png',
