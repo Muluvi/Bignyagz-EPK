@@ -9,15 +9,15 @@ export type TrackHighlight = {
 export const PERFORMANCE_HIGHLIGHTS: TrackHighlight[] = [
     {
         title: 'VIRINGO by Masshouse Live',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764281124/14d12c_85615abeb9ab4307ac5ddde2718228c4_mv2_2_rvyylr.png'
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764696343/2fae70ff-fae3-42a0-bf7d-daf170e6b29b_20251202_202445_0000_t7kwyr.png'
     },
     {
         title: 'DWANA IN THE WILD by Gondwana KE',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764694437/20251202_185354_zl2dwy.png',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764696367/b13f8ec9-6aca-4a2e-ae4b-88e22538189a_20251202_202224_0000_idxvfs.png',
     },
     {
         title: 'ADUMA PRESENTS by ADUMA',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764694448/AZrf0Oc6NKvs-6NJdNuP4w-AZrf0Oc65QSzwwhbx8X32w_20251202_190653_0000_se5uev.png'
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764696366/91c5d6bd-5a8e-4312-b5c7-6ae8421ee5cd_20251202_202359_0000_v6vbjo.png'
     },
     {
         title: 'KALEIDOSCOPE FESTIVAL - Watamu, Kenya',
@@ -36,11 +36,11 @@ export const PERFORMANCE_HIGHLIGHTS: TrackHighlight[] = [
     },
     {
         title: 'SEVEN ISLANDS FESTIVAL - Watamu, Kenya',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764694436/AZrf0FIXetDLsljqpKV2_A-AZrf0FIYimiffeji4BeT9A_20251202_190615_0000_gxkm9b.png'
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764696367/c5aebd92-5f79-4cda-ae1c-38e833f85700_20251202_202341_0000_jj2ptn.png'
     },
     {
         title: 'TEMPO by WeOutside.',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764694436/AZrfz6jLpC2iuGp25ywjRA-AZrfz6jLbIti30dO6rp_NA_20251202_190533_0000_fzlulm.png',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764696370/f0cc4179-50a2-4d1e-b9f3-15d706a4884b_20251202_202307_0000_jynayp.png',
         color: '#00ffff'
     },
     {
@@ -48,4 +48,3 @@ export const PERFORMANCE_HIGHLIGHTS: TrackHighlight[] = [
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691924/qt_q_95_d8hz1e.webp'
     },
 ];
-
