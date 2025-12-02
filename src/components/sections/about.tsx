@@ -43,8 +43,10 @@ function GalleryMarquee() {
 }
 
 function PerformanceHighlights() {
-  const topRow = [...PERFORMANCE_HIGHLIGHTS.slice(0, 5), ...PERFORMANCE_HIGHLIGHTS.slice(0, 5)];
-  const bottomRow = [...PERFORMANCE_HIGHLIGHTS.slice(5), ...PERFORMANCE_HIGHLIGHTS.slice(5, 9)];
+  const allHighlights = PERFORMANCE_HIGHLIGHTS;
+  const topRow = [...allHighlights.slice(0, Math.ceil(allHighlights.length / 2)), ...allHighlights.slice(0, Math.ceil(allHighlights.length / 2))];
+  const bottomRow = [...allHighlights.slice(Math.ceil(allHighlights.length / 2)), ...allHighlights.slice(Math.ceil(allHighlights.length / 2))];
+
 
   const renderMarquee = (items: typeof PERFORMANCE_HIGHLIGHTS, reverse = false) => (
     <div className={cn("flex w-max", reverse ? "animate-marquee-reverse" : "animate-marquee")}>
@@ -53,17 +55,17 @@ function PerformanceHighlights() {
             <Tooltip>
                 <TooltipTrigger asChild>
                     <div
-                        className="relative group mx-4 flex-shrink-0 w-48 h-24 rounded-2xl glass-card overflow-hidden p-4 flex items-center justify-center animate-border-glow"
+                        className="relative group mx-4 flex-shrink-0 w-48 h-24 rounded-2xl bg-card/90 border border-white/10 overflow-hidden p-4 flex items-center justify-center animate-border-glow"
                         style={{animationDelay: `${Math.random() * 5}s`, animationDuration: `${3 + Math.random() * 2}s`}}
                     >
                         <div 
-                          className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-50"
+                          className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-50"
                         />
                          <div
                             className="absolute inset-[-2px] rounded-full animate-logo-pulse"
                             style={{
-                                background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}33, transparent 70%)`,
-                                filter: 'blur(12px)',
+                                background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}44, transparent 70%)`,
+                                filter: 'blur(16px)',
                                 animationDelay: `${Math.random() * 2}s`
                             }}
                         />
@@ -72,7 +74,7 @@ function PerformanceHighlights() {
                             alt={`${item.title} logo`}
                             width={120}
                             height={60}
-                            className="object-contain relative z-10 drop-shadow-lg"
+                            className="object-contain relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
                         />
                     </div>
                 </TooltipTrigger>
@@ -151,7 +153,7 @@ export default function AboutSection() {
 
       <div className="space-y-8">
         <ScrollReveal>
-            <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">COLLABORATIONS & PARTNERS</h3>
+          <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">COLLABORATIONS & PARTNERS</h3>
         </ScrollReveal>
         <CollaboratorsMarquee />
       </div>
