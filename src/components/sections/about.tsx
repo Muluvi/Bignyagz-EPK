@@ -8,6 +8,7 @@ import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
 import { Ticket } from 'lucide-react';
 import { CollaboratorsMarquee } from '../ui/collaborators-marquee';
 import { Blockquote } from '../ui/blockquote';
+import { cn } from '@/lib/utils';
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
 const portraitImage = placeholderImages.find(p => p.id === 'biography-portrait');
@@ -44,19 +45,24 @@ function PerformanceHighlights() {
           className="w-full"
         >
           <div className="glass-card p-4 rounded-lg h-full flex items-center group animate-border-glow">
-            {item.logoUrl ? (
-                <div className="relative w-10 h-10 mr-4 flex-shrink-0">
-                    <Image 
-                        src={item.logoUrl}
-                        alt={`${item.title} logo`}
-                        fill
-                        className="object-contain transition-transform duration-300 group-hover:scale-110"
-                        style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.5))' }}
-                    />
-                </div>
-            ) : (
-                <Ticket className="w-8 h-8 text-primary/70 mr-4 flex-shrink-0 transition-transform duration-300 group-hover:scale-110" />
-            )}
+             <div className={cn(
+                "relative w-12 h-12 mr-4 flex-shrink-0 rounded-full flex items-center justify-center bg-black/20",
+                "ring-1 ring-white/10 group-hover:ring-primary transition-all duration-300"
+            )}>
+                {item.logoUrl ? (
+                    <div className="relative w-8 h-8">
+                        <Image 
+                            src={item.logoUrl}
+                            alt={`${item.title} logo`}
+                            fill
+                            className="object-contain transition-transform duration-300 group-hover:scale-110"
+                            style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.5))' }}
+                        />
+                    </div>
+                ) : (
+                    <Ticket className="w-6 h-6 text-primary/70 transition-transform duration-300 group-hover:scale-110" />
+                )}
+            </div>
             <p className="text-sm font-semibold text-foreground/80 leading-snug">
               {item.title}
             </p>
