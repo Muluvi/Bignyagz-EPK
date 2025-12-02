@@ -23,7 +23,7 @@ export const PERFORMANCE_HIGHLIGHTS: TrackHighlight[] = [
     },
     {
         title: 'Kaleidoscope',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691925/images_xvf0rw.png',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764700810/2ba3b24a-85a7-47ce-8349-e10b897e1aa6_20251202_213906_0000_dpd99r.png',
         color: '#8B5CF6'
     },
     {
