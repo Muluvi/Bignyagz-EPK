@@ -26,6 +26,11 @@ export const LOGO_DATA: LogoData[] = [
     imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764281124/14d12c_85615abeb9ab4307ac5ddde2718228c4_mv2_2_rvyylr.png'
   },
   { 
+    name: 'Gondwana', 
+    Icon: (props) => <PlaceholderLogo {...props} text="Gondwana" />,
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691925/BTB-Logo-transparent300_pisdkf.png',
+  },
+  { 
     name: 'Capital FM', 
     Icon: (props) => <PlaceholderLogo {...props} text="Capital FM" />,
     imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763588378/capital-fm-kenya-seeklogo_sdttin.png',
