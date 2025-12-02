@@ -8,13 +8,6 @@ import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
 import { CollaboratorsMarquee } from '../ui/collaborators-marquee';
 import { Blockquote } from '../ui/blockquote';
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { TiltCard } from '../ui/tilt-card';
-import {
   Carousel,
   CarouselContent,
   CarouselItem,
@@ -48,47 +41,40 @@ function GalleryMarquee() {
 }
 
 function PerformanceHighlights() {
-  const plugin = useRef(Autoplay({ delay: 2000, stopOnInteraction: true, stopOnMouseEnter: true }));
+  const plugin = useRef(Autoplay({ delay: 1, stopOnInteraction: false, stopOnMouseEnter: true }));
   const logos = [...PERFORMANCE_HIGHLIGHTS, ...PERFORMANCE_HIGHLIGHTS]; // Double for infinite loop feel
 
   return (
-     <Carousel
-      plugins={[plugin.current]}
-      className="w-full"
-      opts={{
-        align: 'start',
-        loop: true,
-      }}
-    >
-      <CarouselContent className="-ml-4">
-        {logos.map((item, index) => (
-          <CarouselItem key={`${item.title}-${index}`} className="basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/6 xl:basis-1/8 pl-4">
-            <div className="flex flex-col items-center justify-center gap-2 group h-full">
-              <div className="relative w-full h-24 flex items-center justify-center p-4">
-                <div
-                  className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2"
-                  style={{
-                    background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}99, transparent 70%)`,
-                    filter: 'blur(15px)',
-                    borderColor: `${item.color || 'hsl(var(--primary))'}33`,
-                    animationDelay: `${Math.random() * 3}s`,
-                    animationDuration: `${2 + Math.random() * 2}s`,
-                  }}
-                />
-                <Image
-                  src={item.logoUrl!}
-                  alt={`${item.title} logo`}
-                  width={150}
-                  height={75}
-                  className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110"
-                />
+    <div className="w-full overflow-hidden mask-image-lr">
+      <Carousel
+        plugins={[plugin.current]}
+        className="w-full"
+        opts={{
+          align: 'start',
+          loop: true,
+          dragFree: true,
+        }}
+      >
+        <CarouselContent className="-ml-8">
+          {logos.map((item, index) => (
+            <CarouselItem key={`${item.title}-${index}`} className="basis-auto pl-8">
+              <div className="flex flex-col items-center justify-center gap-4 w-48 text-center">
+                <div className="relative w-36 h-36 flex items-center justify-center">
+                  <Image
+                    src={item.logoUrl!}
+                    alt={`${item.title} logo`}
+                    width={144}
+                    height={144}
+                    className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)]"
+                  />
+                </div>
+                <p className="text-sm font-semibold text-center text-muted-foreground">{item.title}</p>
               </div>
-              <p className="text-xs text-center text-muted-foreground transition-colors group-hover:text-foreground">{item.title}</p>
-            </div>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-    </Carousel>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </Carousel>
+    </div>
   );
 }
 
