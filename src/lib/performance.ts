@@ -13,11 +13,11 @@ export const PERFORMANCE_HIGHLIGHTS: TrackHighlight[] = [
     },
     {
         title: 'DWANA IN THE WILD by Gondwana KE',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691925/BTB-Logo-transparent300_pisdkf.png',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764694437/20251202_185354_zl2dwy.png',
     },
     {
         title: 'ADUMA PRESENTS by ADUMA',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691923/AZrf0Oc6NKvs-6NJdNuP4w-AZrf0Oc65QSzwwhbx8X32w_20251202_190653_0000_vbfhzf.jpg'
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764694448/AZrf0Oc6NKvs-6NJdNuP4w-AZrf0Oc65QSzwwhbx8X32w_20251202_190653_0000_se5uev.png'
     },
     {
         title: 'KALEIDOSCOPE FESTIVAL - Watamu, Kenya',
@@ -36,11 +36,11 @@ export const PERFORMANCE_HIGHLIGHTS: TrackHighlight[] = [
     },
     {
         title: 'SEVEN ISLANDS FESTIVAL - Watamu, Kenya',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691923/AZrf0FIXetDLsljqpKV2_A-AZrf0FIYimiffeji4BeT9A_20251202_190615_0000_pj4ivt.jpg'
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764694436/AZrf0FIXetDLsljqpKV2_A-AZrf0FIYimiffeji4BeT9A_20251202_190615_0000_gxkm9b.png'
     },
     {
         title: 'TEMPO by WeOutside.',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691925/images_xvf0rw.png',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764694436/AZrfz6jLpC2iuGp25ywjRA-AZrfz6jLbIti30dO6rp_NA_20251202_190533_0000_fzlulm.png',
         color: '#00ffff'
     },
     {

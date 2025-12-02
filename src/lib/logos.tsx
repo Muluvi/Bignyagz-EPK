@@ -28,7 +28,7 @@ export const LOGO_DATA: LogoData[] = [
   { 
     name: 'Gondwana', 
     Icon: (props) => <PlaceholderLogo {...props} text="Gondwana" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691925/BTB-Logo-transparent300_pisdkf.png',
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764694437/20251202_185354_zl2dwy.png',
   },
   { 
     name: 'Beneath the Baobabs', 
@@ -43,7 +43,7 @@ export const LOGO_DATA: LogoData[] = [
   {
     name: 'Aduma',
     Icon: (props) => <PlaceholderLogo {...props} text="Aduma" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691923/AZrf0Oc6NKvs-6NJdNuP4w-AZrf0Oc65QSzwwhbx8X32w_20251202_190653_0000_vbfhzf.jpg'
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764694448/AZrf0Oc6NKvs-6NJdNuP4w-AZrf0Oc65QSzwwhbx8X32w_20251202_190653_0000_se5uev.png'
   },
   {
     name: 'Kenya Nights',
@@ -53,12 +53,12 @@ export const LOGO_DATA: LogoData[] = [
   {
     name: 'We Outside',
     Icon: (props) => <PlaceholderLogo {...props} text="We Outside" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691925/images_xvf0rw.png'
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764694436/AZrfz6jLpC2iuGp25ywjRA-AZrfz6jLbIti30dO6rp_NA_20251202_190533_0000_fzlulm.png'
   },
   {
     name: 'Seven Islands',
     Icon: (props) => <PlaceholderLogo {...props} text="Seven Islands" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764691923/AZrf0FIXetDLsljqpKV2_A-AZrf0FIYimiffeji4BeT9A_20251202_190615_0000_pj4ivt.jpg'
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764694436/AZrf0FIXetDLsljqpKV2_A-AZrf0FIYimiffeji4BeT9A_20251202_190615_0000_gxkm9b.png'
   },
   { 
     name: 'Mixmag', 
