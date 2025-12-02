@@ -44,37 +44,34 @@ function GalleryMarquee() {
 
 function PerformanceHighlights() {
   const allHighlights = PERFORMANCE_HIGHLIGHTS;
-  const topRow = [...allHighlights.slice(0, Math.ceil(allHighlights.length / 2)), ...allHighlights.slice(0, Math.ceil(allHighlights.length / 2))];
-  const bottomRow = [...allHighlights.slice(Math.ceil(allHighlights.length / 2)), ...allHighlights.slice(Math.ceil(allHighlights.length / 2))];
+  const topRow = [...allHighlights, ...allHighlights];
+  const bottomRow = [...allHighlights, ...allHighlights];
 
 
   const renderMarquee = (items: typeof PERFORMANCE_HIGHLIGHTS, reverse = false) => (
-    <div className={cn("flex w-max", reverse ? "animate-marquee-reverse" : "animate-marquee")}>
+    <div className={cn("flex w-max items-center", reverse ? "animate-marquee-reverse" : "animate-marquee")}>
       {items.map((item, index) => (
          <TooltipProvider key={index} delayDuration={100}>
             <Tooltip>
                 <TooltipTrigger asChild>
                     <div
-                        className="relative group mx-4 flex-shrink-0 w-48 h-24 rounded-2xl bg-card/90 border border-white/10 overflow-hidden p-4 flex items-center justify-center animate-border-glow"
-                        style={{animationDelay: `${Math.random() * 5}s`, animationDuration: `${3 + Math.random() * 2}s`}}
+                        className="relative group mx-8 flex-shrink-0 w-48 h-24 flex items-center justify-center"
                     >
-                        <div 
-                          className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-50"
-                        />
                          <div
                             className="absolute inset-[-2px] rounded-full animate-logo-pulse"
                             style={{
-                                background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}44, transparent 70%)`,
-                                filter: 'blur(16px)',
-                                animationDelay: `${Math.random() * 2}s`
+                                background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}66, transparent 60%)`,
+                                filter: 'blur(20px)',
+                                animationDelay: `${Math.random() * 3}s`,
+                                animationDuration: `${2 + Math.random() * 2}s`
                             }}
                         />
                         <Image
                             src={item.logoUrl!}
                             alt={`${item.title} logo`}
-                            width={120}
-                            height={60}
-                            className="object-contain relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
+                            width={150}
+                            height={75}
+                            className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110"
                         />
                     </div>
                 </TooltipTrigger>
@@ -88,7 +85,7 @@ function PerformanceHighlights() {
   );
 
   return (
-    <div className="relative w-full space-y-6 overflow-hidden mask-image-lr">
+    <div className="relative w-full space-y-8 overflow-hidden mask-image-lr py-4">
       {renderMarquee(topRow)}
       {renderMarquee(bottomRow, true)}
     </div>
