@@ -14,6 +14,13 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { TiltCard } from '../ui/tilt-card';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from '@/components/ui/carousel';
+import Autoplay from 'embla-carousel-autoplay';
+import { useRef } from 'react';
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
 const portraitImage = placeholderImages.find(p => p.id === 'biography-portrait');
@@ -41,15 +48,25 @@ function GalleryMarquee() {
 }
 
 function PerformanceHighlights() {
+  const plugin = useRef(Autoplay({ delay: 2000, stopOnInteraction: true, stopOnMouseEnter: true }));
+  const logos = [...PERFORMANCE_HIGHLIGHTS, ...PERFORMANCE_HIGHLIGHTS]; // Double for infinite loop feel
+
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
-      {PERFORMANCE_HIGHLIGHTS.map((item, index) => (
-        <ScrollReveal key={item.title} style={{ animationDelay: `${index * 50}ms` }}>
-          <TooltipProvider delayDuration={100}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <TiltCard className="w-full aspect-square flex items-center justify-center p-4">
-                  <div className="relative group w-full h-full flex items-center justify-center">
+     <Carousel
+      plugins={[plugin.current]}
+      className="w-full"
+      opts={{
+        align: 'start',
+        loop: true,
+      }}
+    >
+      <CarouselContent className="-ml-4">
+        {logos.map((item, index) => (
+          <CarouselItem key={`${item.title}-${index}`} className="basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/6 xl:basis-1/8 pl-4">
+             <TooltipProvider delayDuration={100}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <div className="relative group w-full h-24 flex items-center justify-center p-4">
                     <div
                       className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2"
                       style={{
@@ -68,16 +85,16 @@ function PerformanceHighlights() {
                       className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>
-                </TiltCard>
-              </TooltipTrigger>
-              <TooltipContent className="bg-background/80 backdrop-blur-sm border-primary/20 text-foreground">
-                <p>{item.title}</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        </ScrollReveal>
-      ))}
-    </div>
+                </TooltipTrigger>
+                <TooltipContent className="bg-background/80 backdrop-blur-sm border-primary/20 text-foreground">
+                  <p>{item.title}</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+    </Carousel>
   );
 }
 
