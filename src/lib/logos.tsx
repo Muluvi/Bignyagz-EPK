@@ -71,7 +71,7 @@ export const LOGO_DATA: LogoData[] = [
   { 
     name: 'Pernod Ricard', 
     Icon: (props) => <PlaceholderLogo {...props} text="Pernod Ricard" />,
-    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763587401/pernod-ricard-logo-png_seeklogo-107736_mzbpsp.png',
+    imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764800132/9d2113b4-5a28-4f8b-b361-242b9c0959d9_20251204_011323_0000_xrymdw.png',
     color: '#003DA5'
   },
 ];
