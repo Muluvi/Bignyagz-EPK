@@ -2,7 +2,7 @@
 'use client';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { ContactForm } from '@/components/ui/contact-form';
-import { Mail, MapPin, Copy, Phone } from 'lucide-react';
+import { Mail, MapPin, Copy, Phone, CalendarPlus } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
@@ -31,7 +31,7 @@ export default function EventsContactSection() {
   return (
     <section id="contact" className="w-full py-12 px-4 space-y-12 bg-background">
       <ScrollReveal className="space-y-4 text-center">
-        <h2 className="font-headline text-3xl font-bold text-white">EVENTS & BOOKINGS</h2>
+        <h2 className="font-headline text-3xl font-bold text-white flex items-center justify-center gap-3"><CalendarPlus className="w-8 h-8 text-primary" />EVENTS & BOOKINGS</h2>
         <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">
           From intimate club nights to festival stages, experience the energy of a Big Nyagz set. For booking inquiries, please use the form below.
         </p>

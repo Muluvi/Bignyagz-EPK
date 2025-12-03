@@ -9,6 +9,7 @@ import type { Platform, PlatformStat } from '@/lib/platforms';
 import { useMemo } from 'react';
 import { Progress } from '../ui/progress';
 import { TiltCard } from '../ui/tilt-card';
+import { Share2 } from 'lucide-react';
 
 type StatWithProgress = PlatformStat & {
     progress: number;
@@ -116,7 +117,7 @@ export default function SocialSection() {
     <section id="connect" className="w-full py-16 space-y-12 overflow-hidden">
       <div className="max-w-screen-xl mx-auto px-4">
         <ScrollReveal className="space-y-4 text-center">
-            <h2 className="font-headline text-3xl font-bold text-gradient">Connect &amp; Listen</h2>
+            <h2 className="font-headline text-3xl font-bold text-gradient flex items-center justify-center gap-3"><Share2 className="w-8 h-8" />Connect &amp; Listen</h2>
             <p className="text-base text-foreground/60 leading-relaxed max-w-prose mx-auto">
             Follow the journey and stream the sound on your favorite platforms.
             </p>

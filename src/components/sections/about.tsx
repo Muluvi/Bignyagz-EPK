@@ -12,6 +12,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { BookUser, Palette, Star } from 'lucide-react';
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
 const portraitImage = placeholderImages.find(p => p.id === 'biography-portrait');
@@ -107,7 +108,7 @@ export default function AboutSection() {
       
       <div className="max-w-screen-xl mx-auto space-y-10 px-4">
         <ScrollReveal className="space-y-4 text-center">
-            <h2 className="font-headline text-3xl font-bold text-white">BIOGRAPHY</h2>
+            <h2 className="font-headline text-3xl font-bold text-white flex items-center justify-center gap-3"><BookUser className="w-8 h-8 text-primary" />BIOGRAPHY</h2>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 items-start">
@@ -146,7 +147,7 @@ export default function AboutSection() {
 
       <div className="w-full space-y-8">
         <ScrollReveal>
-            <h3 className="text-center font-headline text-xl font-semibold text-white mb-6">PERFORMANCE HIGHLIGHTS</h3>
+            <h3 className="text-center font-headline text-xl font-semibold text-white mb-6 flex items-center justify-center gap-3"><Star className="w-6 h-6 text-accent" />PERFORMANCE HIGHLIGHTS</h3>
         </ScrollReveal>
         <PerformanceHighlights />
       </div>
@@ -154,7 +155,7 @@ export default function AboutSection() {
        <div className="max-w-screen-xl mx-auto px-4">
         <ScrollReveal style={{ animationDelay: '300ms' }}>
             <div className="text-base text-foreground/70 leading-relaxed space-y-4 max-w-prose mx-auto text-center">
-                 <h3 className='font-headline text-lg font-semibold text-primary'>Artistic Approach</h3>
+                 <h3 className='font-headline text-lg font-semibold text-primary flex items-center justify-center gap-2'><Palette className="w-5 h-5" />Artistic Approach</h3>
                 <p>
                    With his cutting-edge outlook, Big Nyagz navigates the electronic landscape with finesse, curating immersive sonic journeys. Each performance captures the essence of his unique style while forging new sonic frontiers, reflecting his artistic evolution.
                 </p>

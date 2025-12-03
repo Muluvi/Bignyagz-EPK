@@ -7,6 +7,7 @@ import type { Release } from '@/lib/releases';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { useEffect, useState } from 'react';
 import { ReleaseListItem } from '../ui/release-list-item';
+import { Music as MusicIcon } from 'lucide-react';
 
 function FeaturedReleasesMarquee({ releases }: { releases: Release[] }) {
   const marqueeItems = [...releases, ...releases];
@@ -86,7 +87,7 @@ export default function MusicSection() {
       <Waveform />
       <div className="max-w-screen-xl mx-auto px-4">
         <ScrollReveal className="space-y-4 text-center relative z-10">
-            <h2 className="font-headline text-3xl font-bold text-white">MUSIC & DISCOGRAPHY</h2>
+            <h2 className="font-headline text-3xl font-bold text-white flex items-center justify-center gap-3"><MusicIcon className="w-8 h-8 text-primary"/>MUSIC & DISCOGRAPHY</h2>
             <p className="text-base text-foreground/70 leading-relaxed max-w-prose mx-auto">
             Explore the signature Afro-Electronic sound of Big Nyagz. Dive into the latest releases and discover the tracks making waves.
             </p>
