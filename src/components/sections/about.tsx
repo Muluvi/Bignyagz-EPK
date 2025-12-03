@@ -68,14 +68,15 @@ function PerformanceHighlights() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <div className="flex flex-col items-center justify-center gap-2 mx-8 flex-shrink-0 w-48 text-center group/item">
-                  <div className="relative w-48 h-48 flex items-center justify-center">
+                  <div className="relative w-48 h-48 flex items-center justify-center animate-icon-float" style={animationStyles[index] || {}}>
                     <div
                       className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2 border-primary/0 transition-all duration-300 group-hover/item:border-4"
                       style={{
                           background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}99, transparent 70%)`,
                           filter: 'blur(15px)',
                           borderColor: `${item.color || 'hsl(var(--primary))'}33`,
-                          ...(animationStyles[index] || {}),
+                          animationDelay: `${Math.random() * 3}s`,
+                          animationDuration: `${2 + Math.random() * 2}s`,
                       }}
                     />
                     <Image

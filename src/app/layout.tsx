@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     userScalable: false,
     viewportFit: 'cover'
   },
-  themeColor: '#000000',
+  themeColor: '#222222',
 };
 
 export default function RootLayout({
@@ -37,7 +37,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={cn(
-          "antialiased bg-background text-foreground",
+          "antialiased",
           fontBody.variable,
           fontHeadline.variable
         )}>

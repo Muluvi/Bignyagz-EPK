@@ -7,13 +7,12 @@ import Image from 'next/image';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { TiltCard } from '../ui/tilt-card';
 
-function PlatformLogo({ platform }: { platform: any }) {
+function PlatformLogo({ platform, index }: { platform: any, index: number }) {
     return (
         <a href={platform.link} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-4 group">
-            <TiltCard
-                maxRotation={10}
-                maxTranslate={8}
-                className="w-40 h-40 md:w-48 md:h-48 rounded-full flex items-center justify-center transition-all duration-300 transform-gpu"
+             <div
+                className="w-40 h-40 md:w-48 md:h-48 rounded-full flex items-center justify-center transition-all duration-300 transform-gpu animate-icon-float"
+                style={{ animationDelay: `${index * 150}ms` }}
             >
                 <div className="relative w-full h-full flex items-center justify-center">
                     <div 
@@ -32,7 +31,7 @@ function PlatformLogo({ platform }: { platform: any }) {
                         className="object-contain relative z-10 drop-shadow-lg transition-transform duration-300 group-hover:scale-110"
                     />
                 </div>
-            </TiltCard>
+            </div>
             <div className="text-center">
                 <p className="font-bold text-lg text-white font-headline">{platform.name}</p>
                 <p className="text-sm text-primary group-hover:underline">{platform.handle || 'View Profile'}</p>
@@ -47,7 +46,7 @@ export default function SocialSection() {
   return (
     <section id="connect" className="w-full py-16 space-y-12 overflow-hidden">
       <ScrollReveal className="space-y-4 text-center px-4">
-        <h2 className="font-headline text-3xl font-bold text-gradient">Connect &amp; Listen</h2>
+        <h2 className="font-headline text-3xl font-bold text-gradient">Connect & Listen</h2>
         <p className="text-base text-foreground/60 leading-relaxed max-w-prose mx-auto">
           Follow the journey and stream the sound on your favorite platforms.
         </p>
@@ -61,7 +60,7 @@ export default function SocialSection() {
               className="snap-center flex-shrink-0"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              <PlatformLogo platform={platform} />
+              <PlatformLogo platform={platform} index={index} />
             </ScrollReveal>
           ))}
         </div>
