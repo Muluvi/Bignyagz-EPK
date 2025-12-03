@@ -45,12 +45,6 @@ export default function HeroSection() {
                     >
                         BIG NYAGZ
                     </h1>
-                    <p 
-                        className="text-xl md:text-2xl text-primary tracking-[0.3em] uppercase mt-2 font-medium"
-                        style={{ textShadow: '0 2px 8px hsl(var(--primary) / 0.5)' }}
-                    >
-                        The Architect of Sound
-                    </p>
                  </div>
             </div>
             
