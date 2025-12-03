@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -32,7 +33,6 @@ function ReleaseCard({ release, index }: { release: Release, index: number }) {
           alt={`Artwork for ${release.title}`}
           fill
           className="object-cover"
-          sizes="(max-width: 768px) 90vw, (max-width: 1200px) 50vw, 33vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
       </div>

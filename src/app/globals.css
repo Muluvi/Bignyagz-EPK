@@ -36,10 +36,10 @@
   }
 
   .dark {
-    --background: 240 2% 8%;
+    --background: 240 2% 7%;
     --foreground: 210 40% 98%;
     
-    --card: 240 2% 10%;
+    --card: 240 2% 9%;
     --card-foreground: 210 40% 98%;
 
     --popover: 240 2% 13%;

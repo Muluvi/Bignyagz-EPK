@@ -26,7 +26,12 @@ export const metadata: Metadata = {
     userScalable: false,
     viewportFit: 'cover'
   },
-  themeColor: '#222222',
+  themeColor: '#111111',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'Nyagz EPK',
+  },
 };
 
 export default function RootLayout({

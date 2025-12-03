@@ -63,7 +63,6 @@ export default function HeroCarousel() {
                     activeIndex === index && "animate-ken-burns"
                   )}
                   style={{ objectPosition: image.position || 'center 30%'}}
-                  sizes="100vw"
                 />
               </div>
             </CarouselItem>
