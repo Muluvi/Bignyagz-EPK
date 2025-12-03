@@ -82,10 +82,20 @@
     scroll-behavior: smooth;
   }
 
+  .font-headline {
+    font-family: var(--font-headline), sans-serif;
+  }
+
   h1, h2, h3 {
     @apply font-headline;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
   }
+  
+  p, body, button, input, textarea, select {
+    @apply font-body;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  }
+
 
   h1 {
     @apply text-4xl font-bold tracking-tight md:text-5xl;
