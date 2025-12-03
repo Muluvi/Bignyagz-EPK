@@ -50,10 +50,11 @@ function GalleryMarquee() {
 
 function PerformanceHighlights() {
   const [animationStyles, setAnimationStyles] = useState<React.CSSProperties[]>([]);
+  const marqueeItems = [...PERFORMANCE_HIGHLIGHTS, ...PERFORMANCE_HIGHLIGHTS];
 
   useEffect(() => {
     setAnimationStyles(
-      PERFORMANCE_HIGHLIGHTS.map(() => ({
+      marqueeItems.map(() => ({
         animationDelay: `${Math.random() * 3}s`,
         animationDuration: `${2 + Math.random() * 2}s`,
       }))
@@ -63,7 +64,7 @@ function PerformanceHighlights() {
   return (
     <div className="relative w-full overflow-x-auto mask-image-lr group py-4">
       <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
-        {PERFORMANCE_HIGHLIGHTS.map((item, index) => (
+        {marqueeItems.map((item, index) => (
            <TooltipProvider key={`${item.title}-${index}`} delayDuration={100}>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -79,13 +80,15 @@ function PerformanceHighlights() {
                           animationDuration: `${2 + Math.random() * 2}s`,
                       }}
                     />
-                    <Image
-                      src={item.logoUrl!}
-                      alt={`${item.title} logo`}
-                      width={192}
-                      height={192}
-                      className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover/item:scale-110"
-                    />
+                    {item.logoUrl && (
+                        <Image
+                        src={item.logoUrl}
+                        alt={`${item.title} logo`}
+                        width={192}
+                        height={192}
+                        className="object-contain relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover/item:scale-110"
+                        />
+                    )}
                   </div>
                   <p className="text-sm font-semibold text-center text-muted-foreground">{item.title}</p>
                 </div>
@@ -114,7 +117,7 @@ export default function AboutSection() {
             <h2 className="font-headline text-3xl font-bold text-white">BIOGRAPHY</h2>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 items-start">
             <ScrollReveal className="md:col-span-2">
                 {portraitImage && (
                     <div className="relative aspect-[3/4] rounded-lg overflow-hidden animate-border-glow">
@@ -132,19 +135,23 @@ export default function AboutSection() {
                 <ScrollReveal>
                     <div className="text-base text-foreground/70 leading-relaxed space-y-4">
                         <p>
-                            Kelvin Murage, professionally known as Big Nyagz, is an Afro-Electronic House DJ &amp; Producer from Nairobi, Kenya. He is also the founder of Masshouse Events, a distinguished event curation brand known for its exceptional experiences.
+                            Big Nyagz, born Nyaga Wandere, is a prominent figure in the electronic music scene, hailing from Nairobi, Kenya. He has cultivated a dedicated following through his innovative approach to music as a talented DJ, producer, and sound curator at Masshouse.
                         </p>
                     </div>
                 </ScrollReveal>
                 <ScrollReveal style={{ animationDelay: '150ms' }}>
-                     <Blockquote>
-                       My mission is to amplify and celebrate African culture and its rich ethnic diversity through my unique sound.
-                    </Blockquote>
+                    <div className="text-base text-foreground/70 leading-relaxed space-y-4">
+                        <h3 className='font-headline text-lg font-semibold text-primary'>Style and Sound</h3>
+                        <p>
+                            His distinctive blend of Afro-Electronic House is characterized by euphoric peaks and intense rhythms, seamlessly interwoven into a captivating sonic tapestry. His productions, which combine soulful vocals and intricate electronic layers, are a testament to his visionary spirit and commitment to pushing artistic boundaries, creating a visceral and unforgettable listening experience.
+                        </p>
+                    </div>
                 </ScrollReveal>
                  <ScrollReveal style={{ animationDelay: '300ms' }}>
                     <div className="text-base text-foreground/70 leading-relaxed space-y-4">
+                         <h3 className='font-headline text-lg font-semibold text-primary'>Artistic Approach</h3>
                         <p>
-                           He has established himself as a prominent figure in the Afro-house scene, captivating audiences both locally and internationally with his dynamic performances.
+                           With his cutting-edge outlook, Big Nyagz navigates the electronic landscape with finesse, curating immersive sonic journeys. Each performance captures the essence of his unique style while forging new sonic frontiers, reflecting his artistic evolution.
                         </p>
                     </div>
                 </ScrollReveal>

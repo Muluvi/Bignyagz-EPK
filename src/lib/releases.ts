@@ -20,25 +20,25 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
-    id: 'rejea',
-    title: 'Rejea',
-    artist: 'with DJ Mura K.E & Coster Ojwang',
-    releaseDate: 'Released: Q3 2024',
-    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764514719/maxresdefault_djeec4.jpg',
-    status: 'Released',
+    id: 'hakuna-kulala',
+    title: 'Hakuna Kulala',
+    artist: 'Big Nyagz & Nes Mburu',
+    releaseDate: 'Out Dec 6th, 2024',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764529644/KxeCfeP8hss-HD_1_xwzg2n.jpg',
+    status: 'Upcoming',
     featured: true,
     links: [
-      { platform: 'Spotify', url: 'https://open.spotify.com/album/4rs8VykAwag9z1bLgt62FQ?si=WlUnEUxQR5mtobGunYP_wA' }
-    ],
-    previewUrl: '/rejea-preview.mp3'
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/1ibDZSKzrDsVA4dJn3tIzC?go=1' },
+      { platform: 'Apple Music', url: 'https://music.apple.com/ke/album/1780802820?app=music&at=1l3vpUI&ct=LFV_54a97370439ba35facf550959922f783&itscg=30440&itsct=catchall_p1&lId=211630957&cId=Ar&sr=1&src=Linkfire&ls=1' }
+    ]
   },
   {
     id: 'likizo-ep',
     title: 'Likizo EP',
-    artist: 'with DJ Mura K.E',
-    releaseDate: 'Released: Q3 2024',
+    artist: 'Big Nyagz & Dj Mura KE',
+    releaseDate: 'Out 2025',
     artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764514720/channels4_profile_xqbpoh.jpg',
-    status: 'Released',
+    status: 'Upcoming',
     featured: true,
     links: [
       { platform: 'Spotify', url: 'https://open.spotify.com/album/0Te1K78U1S5Ua1CFrjE2Fb?si=M6vNE26sTPWYos5aGMrlnQ' }
@@ -46,17 +46,32 @@ export const RELEASES: Release[] = [
     previewUrl: '/likizo-ep-preview.mp3'
   },
   {
-    id: 'hakuna-kulala',
-    title: 'Hakuna Kulala',
-    artist: 'Big Nyagz feat. Nes Mburu',
-    releaseDate: 'Released: Q4 2024',
-    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764529644/KxeCfeP8hss-HD_1_xwzg2n.jpg',
+    id: 'zippie-nyumu-id',
+    title: 'ID',
+    artist: 'Big Nyagz & Zippie Nyumu',
+    releaseDate: 'Out 2025',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764530052/S9Gd2_Wcdnw-HD_myrfbk.jpg',
+    status: 'In Production',
+  },
+  {
+    id: 'tina-ardor-id',
+    title: 'ID',
+    artist: 'Big Nyagz & Tina Ardor',
+    releaseDate: 'Out 2025',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276930/IG-6112_sc3wmx.jpg',
+    status: 'In Production',
+  },
+  {
+    id: 'rejea',
+    title: 'Rejea',
+    artist: 'with DJ Mura K.E & Coster Ojwang',
+    releaseDate: 'Released: Q3 2024',
+    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764514719/maxresdefault_djeec4.jpg',
     status: 'Released',
-    featured: true,
     links: [
-      { platform: 'Spotify', url: 'https://open.spotify.com/album/1ibDZSKzrDsVA4dJn3tIzC?go=1' },
-      { platform: 'Apple Music', url: 'https://music.apple.com/ke/album/1780802820?app=music&at=1l3vpUI&ct=LFV_54a97370439ba35facf550959922f783&itscg=30440&itsct=catchall_p1&lId=211630957&cId=Ar&sr=1&src=Linkfire&ls=1' }
-    ]
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/4rs8VykAwag9z1bLgt62FQ?si=WlUnEUxQR5mtobGunYP_wA' }
+    ],
+    previewUrl: '/rejea-preview.mp3'
   },
   {
     id: 'kilengeta',
@@ -65,7 +80,6 @@ export const RELEASES: Release[] = [
     releaseDate: 'Released: Q3 2024',
     artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764530052/S9Gd2_Wcdnw-HD_myrfbk.jpg',
     status: 'Released',
-    featured: true,
     links: [
       { platform: 'Spotify', url: 'https://open.spotify.com/album/738NvpBMOPaIAoCO73x6FD?go=1' },
       { platform: 'Apple Music', url: 'https://music.apple.com/ke/album/1849236049?app=music&at=1l3vpUI&ct=LFV_52fc311e9ab214880feb3b679733ddc0&itscg=30440&itsct=catchall_p4&lId=214384130&cId=Ar&sr=4&src=Linkfire&ls=1' }
@@ -78,7 +92,6 @@ export const RELEASES: Release[] = [
     releaseDate: 'Released: Q4 2024',
     artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276930/IG-6112_sc3wmx.jpg',
     status: 'Released',
-    featured: true,
     links: [
       { platform: 'Spotify', url: 'https://open.spotify.com/album/7hZATpkCBI98x1bJnfUxWD?si=MOJdUIeZR6C8D3SldOH_iw' }
     ]
@@ -90,7 +103,6 @@ export const RELEASES: Release[] = [
     releaseDate: 'Released: Q3 2024',
     artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764277009/DSC_5592-Enhanced-NR_nh4klv.jpg',
     status: 'Released',
-    featured: true,
     links: [
         { platform: 'Spotify', url: 'https://open.spotify.com/track/4jUIfs9dYQk1tKzKiS5bjA' }
     ],
@@ -102,31 +114,8 @@ export const RELEASES: Release[] = [
     releaseDate: 'Released: Q2 2024',
     artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764277008/DSC00799_2_oqzlrh.jpg',
     status: 'Released',
-    featured: true,
     links: [
         { platform: 'Spotify', url: 'https://open.spotify.com/track/1a2b3c4d' }
-    ],
-  },
-  {
-    id: 'lisusu',
-    title: 'Lisusu',
-    releaseDate: 'Released: Q1 2024',
-    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276835/J7404312-Enhanced-NR_dzmgbs.jpg',
-    status: 'Released',
-    featured: true,
-    links: [
-        { platform: 'Spotify', url: 'https://open.spotify.com/track/5e6f7g8h' }
-    ],
-  },
-  {
-    id: 'say-my-name',
-    title: 'SAY MY NAME',
-    releaseDate: 'Released: Q4 2023',
-    artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276834/IMG_0880_ghkrlk.jpg',
-    status: 'Released',
-    featured: true,
-    links: [
-        { platform: 'Spotify', url: 'https://open.spotify.com/track/9i0j1k2l' }
     ],
   },
 ];

@@ -12,15 +12,15 @@ export const CURATED_EVENTS: CuratedEvent[] = [
     {
         id: 'viringo',
         name: 'Viringo',
-        headliners: 'Themba, Themba & more',
-        dateAndVenue: 'August 2023 • The Alchemist',
+        headliners: 'ft. Lizwi, Frigid Armadillo, Deep Narratives',
+        dateAndVenue: 'Monthly Event • Masshouse',
         imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764276839/IG-6209_tyrsc2.jpg',
         imageHint: 'event crowd silhouette',
     },
     {
         id: 'dlala-thukzin',
         name: 'Dlala Thukzin',
-        headliners: 'iGqom pioneer from SA',
+        headliners: 'Gqom pioneer from SA',
         dateAndVenue: 'October 2023 • Winning Post',
         imageUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764277001/IG-6110_jhcsrg.jpg',
         imageHint: 'stage production lasers',

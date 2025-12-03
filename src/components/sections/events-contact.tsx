@@ -3,22 +3,23 @@
 import { CURATED_EVENTS } from '@/lib/events';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { ContactForm } from '@/components/ui/contact-form';
-import { Mail, MapPin, Copy } from 'lucide-react';
+import { Mail, MapPin, Copy, Phone } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import EventCard from '../ui/event-card';
 
 export default function EventsContactSection() {
     const { toast } = useToast();
-    const email = 'bookings@bignyagz.com';
+    const email = 'nyaga@masshouse.live';
+    const phone = '+254 705 980 054';
     const location = 'Nairobi, Kenya';
   
-    const handleCopy = (text: string) => {
+    const handleCopy = (text: string, type: string) => {
       navigator.clipboard.writeText(text);
       if (navigator.vibrate) {
         navigator.vibrate(50);
       }
       toast({
-        title: "Copied to clipboard!",
+        title: `Copied ${type} to clipboard!`,
         description: text,
       });
     };
@@ -42,18 +43,26 @@ export default function EventsContactSection() {
 
       <div className="max-w-4xl mx-auto space-y-8">
         <ScrollReveal className="space-y-4">
-          <div
-            onClick={() => handleCopy(email)}
-            className="flex items-center gap-4 glass-card p-4 rounded-lg cursor-pointer group transition-all duration-300 hover:bg-card/80 active:scale-95"
-          >
-            <Mail className="w-5 h-5 text-primary" />
-            <span className="text-sm text-foreground/80 flex-1">{email}</span>
-            <Copy className="w-4 h-4 text-muted-foreground transition-opacity opacity-0 group-hover:opacity-100" />
-          </div>
-          <div className="flex items-center gap-4 glass-card p-4 rounded-lg">
-            <MapPin className="w-5 h-5 text-primary" />
-            <span className="text-sm text-foreground/80">{location}</span>
-          </div>
+            <div
+                onClick={() => handleCopy(email, 'email')}
+                className="flex items-center gap-4 glass-card p-4 rounded-lg cursor-pointer group transition-all duration-300 hover:bg-card/80 active:scale-95"
+            >
+                <Mail className="w-5 h-5 text-primary" />
+                <span className="text-sm text-foreground/80 flex-1">{email}</span>
+                <Copy className="w-4 h-4 text-muted-foreground transition-opacity opacity-0 group-hover:opacity-100" />
+            </div>
+            <div
+                onClick={() => handleCopy(phone, 'phone')}
+                className="flex items-center gap-4 glass-card p-4 rounded-lg cursor-pointer group transition-all duration-300 hover:bg-card/80 active:scale-95"
+            >
+                <Phone className="w-5 h-5 text-primary" />
+                <span className="text-sm text-foreground/80 flex-1">{phone}</span>
+                <Copy className="w-4 h-4 text-muted-foreground transition-opacity opacity-0 group-hover:opacity-100" />
+            </div>
+            <div className="flex items-center gap-4 glass-card p-4 rounded-lg">
+                <MapPin className="w-5 h-5 text-primary" />
+                <span className="text-sm text-foreground/80">{location}</span>
+            </div>
         </ScrollReveal>
         <ScrollReveal style={{ animationDelay: '200ms' }}>
           <ContactForm />
