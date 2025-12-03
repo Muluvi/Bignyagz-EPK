@@ -36,7 +36,7 @@ export default function HeroSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
 
             <div className={cn(
-                "relative z-10 w-full p-4 pb-32 text-center",
+                "relative z-10 w-full p-4 pb-24 text-center",
                 isMounted ? 'opacity-100' : 'opacity-0'
             )}>
                  <div className="animate-stagger-in">
