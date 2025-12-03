@@ -5,17 +5,7 @@ import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { PERFORMANCE_HIGHLIGHTS } from '@/lib/performance';
-import { CollaboratorsMarquee } from '../ui/collaborators-marquee';
-import { Blockquote } from '../ui/blockquote';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from '@/components/ui/carousel';
-import Autoplay from 'embla-carousel-autoplay';
-import { useRef, useState, useEffect } from 'react';
-import { TiltCard } from '../ui/tilt-card';
-import { cn } from '@/lib/utils';
+import { useState, useEffect } from 'react';
 import {
   Tooltip,
   TooltipContent,
