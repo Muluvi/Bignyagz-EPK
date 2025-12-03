@@ -1,7 +1,10 @@
 
+
+import { Users, Heart, Play } from "lucide-react";
+
 export type PlatformStat = {
     value: number | string;
-    label: string;
+    label:string;
     icon?: React.ComponentType<{ className?: string }>;
 };
   
@@ -21,7 +24,10 @@ export const PLATFORMS: Platform[] = [
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Primary_Logo_RGB_Green_hpueq3.png',
         link: 'https://open.spotify.com/artist/4xukSlub7BM65K97FD4EAF',
         color: '#1DB954',
-        stats: [],
+        stats: [
+            { value: 80, label: 'Monthly Listeners', icon: Users },
+            { value: 15, label: 'Followers', icon: Heart }
+        ],
         type: 'streaming',
         handle: 'Big Nyagz'
     },
@@ -48,7 +54,10 @@ export const PLATFORMS: Platform[] = [
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Logo_8_f2td7p.webp',
         link: 'https://youtube.com/channel/UCGp95EEAnZDtuOPEVmq1LLg',
         color: '#FF0000',
-        stats: [],
+        stats: [
+            { value: 12, label: 'Subscribers', icon: Users },
+            { value: 900, label: 'Total Views', icon: Play }
+        ],
         type: 'video',
         handle: 'Big Nyagz',
     },
@@ -75,7 +84,9 @@ export const PLATFORMS: Platform[] = [
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590396/Instagram_Symbol_Alternative_16_bgnyld.png',
         link: 'https://www.instagram.com/bignyagz',
         color: '#E4405F',
-        stats: [],
+        stats: [
+            { value: 25, label: 'Followers', icon: Users }
+        ],
         type: 'social',
         handle: '@bignyagz',
     },

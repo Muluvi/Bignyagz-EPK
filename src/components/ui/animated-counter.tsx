@@ -4,28 +4,26 @@
 import { useEffect, useRef } from 'react';
 
 interface AnimatedCounterProps {
-  from: number;
+  from?: number;
   to: number;
   duration?: number;
   delay?: number;
-  format?: 'default' | 'short';
+  format?: (num: number) => string | number;
 }
 
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
-const formatNumber = (num: number, format: 'default' | 'short'): string => {
-    if (format === 'short') {
-        if (num >= 1e6) {
-          return (num / 1e6).toFixed(1) + 'M';
-        }
-        if (num >= 1e3) {
-          return (num / 1e3).toFixed(1) + 'K';
-        }
+const defaultFormatter = (num: number): string => {
+    if (num >= 1e6) {
+      return (num / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+    }
+    if (num >= 1e3) {
+      return (num / 1e3).toFixed(0) + 'K';
     }
     return Math.round(num).toLocaleString();
 };
 
-export function AnimatedCounter({ from, to, duration = 1500, delay = 0, format = 'short' }: AnimatedCounterProps) {
+export function AnimatedCounter({ from = 0, to, duration = 1500, delay = 0, format = defaultFormatter }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -50,12 +48,12 @@ export function AnimatedCounter({ from, to, duration = 1500, delay = 0, format =
             const easedProgress = easeOutCubic(relativeProgress);
             const currentValue = from + (to - from) * easedProgress;
 
-            node.textContent = formatNumber(currentValue, format);
+            node.textContent = String(format(currentValue));
 
             if (elapsed < duration) {
               requestAnimationFrame(animate);
             } else {
-              node.textContent = formatNumber(to, format);
+              node.textContent = String(format(to));
             }
           };
 
@@ -71,5 +69,5 @@ export function AnimatedCounter({ from, to, duration = 1500, delay = 0, format =
     return () => observer.disconnect();
   }, [from, to, duration, delay, format]);
 
-  return <span ref={ref}>{formatNumber(from, format)}</span>;
+  return <span ref={ref}>{String(format(from))}</span>;
 }
