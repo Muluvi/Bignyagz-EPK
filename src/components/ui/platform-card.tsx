@@ -19,9 +19,9 @@ const RadioWaveIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export function PlatformCard({ platform }: { platform: Platform }) {
+
   const CardContent = (
-    <>
-      <a href={platform.link} target="_blank" rel="noopener noreferrer" className="h-full flex flex-col justify-center">
+    <div className="h-full flex flex-col justify-center text-center">
         <div 
             className={cn(
                 "absolute -top-1/4 -right-1/4 w-1/2 h-1/2 rounded-full opacity-10 transition-all duration-500 group-hover:opacity-20 group-hover:scale-150",
@@ -36,10 +36,10 @@ export function PlatformCard({ platform }: { platform: Platform }) {
             style={{ background: `linear-gradient(110deg, transparent 20%, ${platform.color}33 50%, transparent 80%)`, backgroundSize: '200% 100%'}}
         />}
 
-        <div className="flex items-center gap-4">
-            <div className="relative flex-shrink-0 w-12 h-12 transition-transform duration-300 group-hover:scale-110">
+        <div className="flex flex-col items-center gap-4">
+            <div className="relative flex-shrink-0 w-16 h-16 transition-transform duration-300 group-hover:scale-110">
                 {platform.logoUrl ? (
-                    <Image src={platform.logoUrl} alt={`${platform.name} logo`} width={48} height={48} className="relative z-10 object-contain w-full h-full" />
+                    <Image src={platform.logoUrl} alt={`${platform.name} logo`} width={64} height={64} className="relative z-10 object-contain w-full h-full" />
                 ) : (
                     <div className="relative z-10 w-full h-full flex items-center justify-center rounded-lg bg-black/20">
                         <RadioWaveIcon className="w-8 h-8" style={{ color: platform.color }} />
@@ -51,27 +51,24 @@ export function PlatformCard({ platform }: { platform: Platform }) {
 
         {['streaming', 'video'].includes(platform.type) && platform.link && (
             <div className="mt-auto pt-4 text-center">
-                <p className="text-xs text-primary/80 group-hover:text-primary transition-colors hover:underline">
+                <a href={platform.link} target="_blank" rel="noopener noreferrer" className="text-xs text-primary/80 group-hover:text-primary transition-colors hover:underline">
                     Jam to Big Nyagz on {platform.name}
-                </p>
+                </a>
             </div>
         )}
-      </a>
-    </>
+    </div>
   );
 
-  const cardContainer = (
+  return (
      <Card
         className={cn(
-          "glass-card h-full flex flex-col p-4 gap-4 transition-all duration-300 transform-gpu",
-          "relative overflow-hidden group w-full",
+          "glass-card h-full flex flex-col p-6 gap-4 transition-all duration-300 transform-gpu",
+          "relative overflow-hidden group w-full min-h-[200px]",
            platform.link && "active:scale-[0.98] animate-border-glow"
         )}
         style={{ '--platform-color': platform.color } as React.CSSProperties}
       >
         {CardContent}
       </Card>
-  )
-
-  return cardContainer;
+  );
 }
