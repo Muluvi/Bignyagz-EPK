@@ -66,17 +66,18 @@ function ReleaseCard({ release, index }: { release: Release, index: number }) {
 
 
 function Waveform() {
-  const [barStyles, setBarStyles] = useState<React.CSSProperties[] | null>(null);
+  const [barStyles, setBarStyles] = useState<React.CSSProperties[]>([]);
 
   useEffect(() => {
-    const styles = Array.from({ length: 50 }).map(() => ({
-      animationDelay: `${Math.random() * 2}s`,
-      animationDuration: `${1 + Math.random() * 1.5}s`,
-    }));
-    setBarStyles(styles);
+    setBarStyles(
+        Array.from({ length: 50 }).map(() => ({
+            animationDelay: `${Math.random() * 2}s`,
+            animationDuration: `${1 + Math.random() * 1.5}s`,
+        }))
+    );
   }, []);
 
-  if (!barStyles) return null;
+  if (barStyles.length === 0) return null;
 
   return (
     <div className="waveform">

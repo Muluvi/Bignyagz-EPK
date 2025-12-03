@@ -17,7 +17,7 @@ export default function Footer() {
     >
       <div className="mx-auto max-w-screen-xl px-4 py-12 space-y-8">
         <div className="border-t border-white/10 pt-8 text-center text-xs text-muted-foreground">
-          <p>&copy; {currentYear ?? new Date().getFullYear()} BIG NYAGZ. All Rights Reserved.</p>
+          <p>&copy; {currentYear ?? ''} BIG NYAGZ. All Rights Reserved.</p>
           <div className="mt-2">
             Designed & Developed with{' '}
             <a
