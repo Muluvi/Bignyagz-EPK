@@ -22,6 +22,10 @@ export function CollaboratorsMarquee() {
     })))
   }, []);
   
+  if (animationStyles.length === 0) {
+    return null; // Don't render until styles are generated on the client
+  }
+
   return (
     <div className="relative w-full overflow-hidden mask-image-lr py-4 group">
       <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
@@ -35,12 +39,12 @@ export function CollaboratorsMarquee() {
                         >
                             <div
                                 className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2 border-primary/0"
-                                style={animationStyles.length > 0 ? {
+                                style={{
                                     background: `radial-gradient(circle at 50% 50%, ${logo.color || 'hsl(var(--primary))'}99, transparent 70%)`,
                                     filter: 'blur(15px)',
                                     borderColor: `${logo.color || 'hsl(var(--primary))'}33`,
                                     ...animationStyles[index],
-                                } : {}}
+                                }}
                             />
                             {logo.imageUrl && (
                               <Image
