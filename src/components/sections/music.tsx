@@ -8,6 +8,7 @@ import { MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { Button } from '../ui/button';
 import { useEffect, useState } from 'react';
+import { AudioPlayer } from '../ui/audio-player';
 
 function ReleaseCard({ release, index }: { release: Release, index: number }) {
   const [isMounted, setIsMounted] = useState(false);
@@ -43,6 +44,11 @@ function ReleaseCard({ release, index }: { release: Release, index: number }) {
           <p className="text-sm text-muted-foreground">{release.artist}</p>
           <p className="text-xs text-primary/80 mt-1">{release.releaseDate}</p>
         </div>
+        
+        {release.previewUrl && (
+          <AudioPlayer src={release.previewUrl} />
+        )}
+
         <div className="flex flex-wrap gap-2">
           {platforms.map(platform => platform && (
             <Button
