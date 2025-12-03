@@ -72,13 +72,12 @@ function PerformanceHighlights() {
                   <div className="relative w-48 h-48 flex items-center justify-center animate-icon-float" style={animationStyles[index] || {}}>
                     <div
                       className="absolute inset-[-2px] rounded-full animate-logo-pulse border-2 border-primary/0 transition-all duration-300 group-hover/item:border-4"
-                      style={{
+                      style={animationStyles.length > 0 ? {
                           background: `radial-gradient(circle at 50% 50%, ${item.color || 'hsl(var(--primary))'}99, transparent 70%)`,
                           filter: 'blur(15px)',
                           borderColor: `${item.color || 'hsl(var(--primary))'}33`,
-                          animationDelay: `${Math.random() * 3}s`,
-                          animationDuration: `${2 + Math.random() * 2}s`,
-                      }}
+                          ...animationStyles[index]
+                      } : {}}
                     />
                     {item.logoUrl && (
                         <Image
