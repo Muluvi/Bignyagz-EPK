@@ -39,9 +39,9 @@ function PlatformCard({ platform, index, maxStats }: { platform: Platform, index
                 className="relative block w-full p-4 rounded-xl group transition-all duration-300 transform-gpu glass-card animate-border-glow"
                 style={{'--platform-color': platform.color} as React.CSSProperties}
             >
-                <div className="relative z-10 flex w-full items-center gap-4">
+                <div className="relative z-10 grid grid-cols-3 w-full items-center gap-4">
                     {/* Left: Logo */}
-                    <div className="relative w-16 h-16 flex items-center justify-center flex-shrink-0">
+                    <div className="col-span-1 relative h-full flex items-center justify-center">
                          <div 
                             className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-75 transition-opacity duration-300 animate-logo-pulse" 
                             style={{ 
@@ -52,40 +52,41 @@ function PlatformCard({ platform, index, maxStats }: { platform: Platform, index
                         <Image 
                             src={platform.logoUrl} 
                             alt={`${platform.name} logo`} 
-                            width={48} 
-                            height={48} 
+                            width={80} 
+                            height={80} 
                             className="object-contain relative z-10 drop-shadow-lg transition-transform duration-300 group-hover:scale-110"
                         />
                     </div>
                     
-                    {/* Center: Platform Name */}
-                    <div className="flex-grow">
-                        <p className="font-bold text-lg text-white font-headline">{platform.name}</p>
-                        <p className="text-sm text-primary/80 group-hover:underline">{platform.handle || 'View Profile'}</p>
-                    </div>
-
-                    {/* Right: Stats */}
-                    {statsWithProgress.length > 0 && (
-                        <div className="flex flex-col items-end gap-2 text-right w-1/2">
-                            {statsWithProgress.map((stat, statIndex) => stat.value && (
-                                <div key={statIndex} className="w-full max-w-[150px]">
-                                    <div className="relative h-6 w-full">
-                                        <Progress 
-                                            value={stat.progress} 
-                                            className="h-full bg-black/20"
-                                            style={{ '--progress-color': stat.color } as React.CSSProperties}
-                                        />
-                                        <div className="absolute inset-0 flex items-center justify-between px-2">
-                                            <p className="text-xs text-white/80 font-semibold uppercase tracking-wider">{stat.label}</p>
-                                            <p className="text-sm font-bold text-white font-headline">
-                                                <AnimatedCounter from={0} to={Number(stat.value)} duration={2000} delay={300 + index * 100} />K
-                                            </p>
+                    {/* Right: Info & Stats */}
+                    <div className="col-span-2 flex flex-col gap-3">
+                        <div>
+                            <p className="font-bold text-lg text-white font-headline">{platform.name}</p>
+                            <p className="text-sm text-primary/80 group-hover:underline">{platform.handle || 'View Profile'}</p>
+                        </div>
+                        
+                        {statsWithProgress.length > 0 && (
+                            <div className="flex flex-col gap-2 text-right w-full">
+                                {statsWithProgress.map((stat, statIndex) => stat.value && (
+                                    <div key={statIndex} className="w-full">
+                                        <div className="relative h-6 w-full">
+                                            <Progress 
+                                                value={stat.progress} 
+                                                className="h-full bg-black/20"
+                                                style={{ '--progress-color': stat.color } as React.CSSProperties}
+                                            />
+                                            <div className="absolute inset-0 flex items-center justify-between px-2">
+                                                <p className="text-xs text-white/80 font-semibold uppercase tracking-wider">{stat.label}</p>
+                                                <p className="text-sm font-bold text-white font-headline">
+                                                    <AnimatedCounter from={0} to={Number(stat.value)} duration={2000} delay={300 + index * 100} />K
+                                                </p>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            ))}
-                        </div>
-                    )}
+                                ))}
+                            </div>
+                        )}
+                    </div>
                 </div>
             </a>
         </ScrollReveal>
