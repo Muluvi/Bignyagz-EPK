@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -40,7 +41,7 @@ export default function HeroSection() {
             )}>
                  <div className="animate-stagger-in">
                     <h1 
-                        className="font-headline text-6xl md:text-8xl font-bold uppercase text-white tracking-widest"
+                        className="font-headline text-5xl md:text-6xl font-bold uppercase text-white tracking-widest"
                         style={{ textShadow: '0 4px 15px rgba(0,0,0,0.5)' }}
                     >
                         BIG NYAGZ
