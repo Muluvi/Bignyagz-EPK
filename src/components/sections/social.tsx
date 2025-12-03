@@ -6,13 +6,20 @@ import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { TiltCard } from '../ui/tilt-card';
+import { useEffect, useState } from 'react';
 
 function PlatformLogo({ platform, index }: { platform: any, index: number }) {
+    const [style, setStyle] = useState({});
+
+    useEffect(() => {
+        setStyle({ animationDelay: `${index * 150}ms` });
+    }, [index]);
+
     return (
         <a href={platform.link} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-4 group">
              <div
                 className="w-40 h-40 md:w-48 md:h-48 rounded-full flex items-center justify-center transition-all duration-300 transform-gpu animate-icon-float"
-                style={{ animationDelay: `${index * 150}ms` }}
+                style={style}
             >
                 <div className="relative w-full h-full flex items-center justify-center">
                     <div 
