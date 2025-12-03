@@ -36,7 +36,10 @@ export const PLATFORMS: Platform[] = [
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657618/6862469207e5d6b29127bc31_791ac3ab0dddebdbe93c67a87e9cdd28_cloudmark-white-transparent_fs4zcw.png',
         link: 'https://m.soundcloud.com/nick-wandere',
         color: '#FF5500',
-        stats: [],
+        stats: [
+            { value: 5, label: 'Followers', icon: Users },
+            { value: 100, label: 'Plays', icon: Play }
+        ],
         type: 'streaming',
         handle: 'nick-wandere'
     },
@@ -45,7 +48,9 @@ export const PLATFORMS: Platform[] = [
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_5_s2idxq.png',
         link: 'https://music.apple.com/gb/artist/big-nyagz/1780787563',
         color: '#FA243C',
-        stats: [],
+        stats: [
+            { value: 50, label: 'Listeners', icon: Users }
+        ],
         type: 'streaming',
         handle: 'Big Nyagz'
     },
@@ -66,7 +71,10 @@ export const PLATFORMS: Platform[] = [
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763656816/icons8-mixcloud-100_x9cjwn.png',
         link: 'https://www.mixcloud.com/Bignyagz/',
         color: '#345579',
-        stats: [],
+        stats: [
+            { value: 2, label: 'Followers', icon: Users },
+            { value: 10, label: 'Plays', icon: Play }
+        ],
         type: 'streaming',
         handle: 'Bignyagz'
     },
@@ -75,7 +83,9 @@ export const PLATFORMS: Platform[] = [
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657294/TikTok-logo-CMYK-Tag_ddny1w.png',
         link: 'https://www.tiktok.com/@karagita',
         color: '#FE2C55',
-        stats: [],
+        stats: [
+            { value: 10, label: 'Followers', icon: Users }
+        ],
         type: 'social',
         handle: '@karagita',
     },
@@ -95,8 +105,11 @@ export const PLATFORMS: Platform[] = [
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png',
         link: 'https://x.com/bignyagz',
         color: '#FFFFFF',
-        stats: [],
+        stats: [
+            { value: 3, label: 'Followers', icon: Users }
+        ],
         type: 'social',
         handle: '@bignyagz',
     },
 ];
+
