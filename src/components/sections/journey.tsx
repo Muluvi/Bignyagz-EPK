@@ -7,7 +7,7 @@ import { PlatformCard } from '../ui/platform-card';
 import { TiltCard } from '../ui/tilt-card';
 
 export default function JourneySection() {
-    const journeyPlatforms = PLATFORMS.filter(p => p.stats.length > 0);
+    const journeyPlatforms = PLATFORMS.filter(p => ['streaming', 'radio'].includes(p.type) && p.stats.length > 0);
     
   return (
     <section id="journey" className="w-full py-12 px-4 space-y-12">

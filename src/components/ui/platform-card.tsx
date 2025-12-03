@@ -116,6 +116,13 @@ export function PlatformCard({ platform }: { platform: Platform }) {
             ))}
           </div>
         )}
+        {platform.type === 'streaming' && platform.link && (
+            <div className="mt-auto pt-2 text-center">
+                <p className="text-xs text-primary/80 group-hover:text-primary transition-colors">
+                    Jam to Big Nyagz on {platform.name}
+                </p>
+            </div>
+        )}
       </Card>
   );
 
