@@ -2,15 +2,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import HeroCarousel from '@/components/ui/hero-carousel';
 
-function SwipeUpIndicator() {
+function ScrollDownIndicator() {
     return (
-        <a href="#about" aria-label="Scroll to about section" className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
-            <div className="w-10 h-16 rounded-full border-2 border-white/30 flex items-center justify-center animate-pulse-subtle transition-transform active:scale-90">
-                <ChevronDown className="w-8 h-8 text-white" />
+        <a href="#about" aria-label="Scroll to about section" className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 group">
+            <div className="w-8 h-12 rounded-full border-2 border-white/30 flex items-start justify-center pt-2 transition-transform active:scale-90 group-hover:border-white/50">
+                <div className="w-1 h-2 rounded-full bg-white/50 animate-scroll-down" />
             </div>
         </a>
     );
@@ -36,7 +35,7 @@ export default function HeroSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
 
             <div className={cn(
-                "relative z-10 w-full p-4 pb-24 text-center",
+                "relative z-10 w-full p-4 pb-[10vh] text-center",
                 isMounted ? 'opacity-100' : 'opacity-0'
             )}>
                  <div className="animate-stagger-in">
@@ -49,7 +48,7 @@ export default function HeroSection() {
                  </div>
             </div>
             
-            {isMounted && <SwipeUpIndicator />}
+            {isMounted && <ScrollDownIndicator />}
         </section>
     );
 }
