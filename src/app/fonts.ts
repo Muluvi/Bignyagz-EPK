@@ -1,13 +1,13 @@
 
-import { Inter, Space_Grotesk } from 'next/font/google';
+import { Inter, Syne } from 'next/font/google';
 
 export const fontBody = Inter({
   subsets: ['latin'],
   variable: '--font-body',
 });
 
-export const fontHeadline = Space_Grotesk({
+export const fontHeadline = Syne({
   subsets: ['latin'],
   variable: '--font-headline',
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
 });
