@@ -139,19 +139,19 @@ export default function AboutSection() {
                         </p>
                     </div>
                 </ScrollReveal>
-                <ScrollReveal style={{ animationDelay: '150ms' }}>
-                    <div className="text-base text-foreground/70 leading-relaxed space-y-4">
-                        <h3 className='font-headline text-lg font-semibold text-primary'>Style and Sound</h3>
-                        <p>
-                            His distinctive blend of Afro-Electronic House is characterized by euphoric peaks and intense rhythms, seamlessly interwoven into a captivating sonic tapestry. His productions, which combine soulful vocals and intricate electronic layers, are a testament to his visionary spirit and commitment to pushing artistic boundaries, creating a visceral and unforgettable listening experience.
-                        </p>
-                    </div>
-                </ScrollReveal>
                  <ScrollReveal style={{ animationDelay: '300ms' }}>
                     <div className="text-base text-foreground/70 leading-relaxed space-y-4">
                          <h3 className='font-headline text-lg font-semibold text-primary'>Artistic Approach</h3>
                         <p>
                            With his cutting-edge outlook, Big Nyagz navigates the electronic landscape with finesse, curating immersive sonic journeys. Each performance captures the essence of his unique style while forging new sonic frontiers, reflecting his artistic evolution.
+                        </p>
+                    </div>
+                </ScrollReveal>
+                 <ScrollReveal style={{ animationDelay: '150ms' }}>
+                    <div className="text-base text-foreground/70 leading-relaxed space-y-4">
+                        <h3 className='font-headline text-lg font-semibold text-primary'>Masshouse: Events & Experience Director</h3>
+                        <p>
+                           Big Nyagz is the Head of Events at Masshouse, which is a top nightlife and entertainment venue in Nairobi. His creativity and deep knowledge of electronic music have made Masshouse a center for both local and international artists.
                         </p>
                     </div>
                 </ScrollReveal>

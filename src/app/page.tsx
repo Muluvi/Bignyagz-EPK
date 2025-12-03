@@ -7,6 +7,7 @@ import EventsContactSection from '@/components/sections/events-contact';
 import Footer from '@/components/layout/footer';
 import SocialSection from '@/components/sections/social';
 import CollaboratorsSection from '@/components/sections/collaborators';
+import StyleSoundSection from '@/components/sections/style-sound';
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         <div className="max-w-screen-xl mx-auto">
           <CollaboratorsSection />
         </div>
+        <StyleSoundSection />
         <SocialSection />
         <div className="max-w-screen-xl mx-auto">
           <MusicSection />
