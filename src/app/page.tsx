@@ -5,7 +5,6 @@ import AboutSection from '@/components/sections/about';
 import MusicSection from '@/components/sections/music';
 import EventsContactSection from '@/components/sections/events-contact';
 import Footer from '@/components/layout/footer';
-import JourneySection from '@/components/sections/journey';
 import SocialSection from '@/components/sections/social';
 import CollaboratorsSection from '@/components/sections/collaborators';
 
@@ -17,11 +16,10 @@ export default function Home() {
         <HeroSection />
         <AboutSection />
         <div className="max-w-screen-xl mx-auto">
-          <JourneySection />
+          <CollaboratorsSection />
         </div>
-        <CollaboratorsSection />
+        <SocialSection />
         <div className="max-w-screen-xl mx-auto">
-          <SocialSection />
           <MusicSection />
           <EventsContactSection />
         </div>
