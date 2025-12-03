@@ -34,28 +34,28 @@ function PlatformCard({ platform, index }: { platform: Platform, index: number }
                 )}
                 style={{'--platform-color': platform.color} as React.CSSProperties}
             >
-                <div className="relative z-10 flex items-center gap-6 w-1/2">
+                <div className="relative z-10 flex flex-col items-center justify-center gap-4 w-1/2">
                     <div
-                        className="w-24 h-24 rounded-full flex items-center justify-center transition-all duration-300 transform-gpu"
+                        className="w-32 h-32 flex items-center justify-center transition-all duration-300 transform-gpu"
                     >
                         <div className="relative w-full h-full flex items-center justify-center animate-icon-float" style={animationStyle}>
                             <div 
                                 className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-75 transition-opacity duration-300 animate-logo-pulse" 
                                 style={{ 
                                     backgroundColor: platform.color, 
-                                    filter: `blur(25px)`
+                                    filter: `blur(35px)`
                                 }}
                             />
                             <Image 
                                 src={platform.logoUrl} 
                                 alt={`${platform.name} logo`} 
-                                width={platform.name === 'YouTube' ? 60 : 48} 
-                                height={48} 
+                                width={platform.name === 'YouTube' ? 90 : 72} 
+                                height={72} 
                                 className="object-contain relative z-10 drop-shadow-lg transition-transform duration-300 group-hover:scale-110"
                             />
                         </div>
                     </div>
-                     <div>
+                     <div className="text-center">
                         <p className="font-bold text-xl text-white font-headline">{platform.name}</p>
                         <p className="text-sm text-primary/80 group-hover:underline">{platform.handle || 'View Profile'}</p>
                     </div>
@@ -107,3 +107,4 @@ export default function SocialSection() {
     </section>
   );
 }
+
