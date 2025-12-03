@@ -31,12 +31,14 @@ export const PLATFORMS: Platform[] = [
         type: 'streaming',
     },
     {
-        name: 'Shazam',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764356010/shazam-seeklogo_xc7ahw.png',
-        color: '#0088FF',
+        name: 'SoundCloud',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657618/6862469207e5d6b29127bc31_791ac3ab0dddebdbe93c67a87e9cdd28_cloudmark-white-transparent_fs4zcw.png',
+        link: 'https://m.soundcloud.com/nick-wandere',
+        color: '#FF5500',
         stats: [
-            { value: 3400, label: 'Total Shazams' },
-            { value: 2095, label: 'Top Track: Rejea' },
+            { value: 104, label: 'Streams' },
+            { value: 12, label: 'Favorites' },
+            { value: '12.5%', label: 'Engagement' },
         ],
         type: 'streaming',
     },
@@ -50,6 +52,39 @@ export const PLATFORMS: Platform[] = [
             { value: 2, label: 'Countries' },
             { value: 5, label: 'iTunes Charts' },
             { value: 2, label: 'Playlists' },
+        ],
+        type: 'streaming',
+    },
+    {
+        name: 'YouTube',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Symbol_10_ijxyo2.png',
+        link: 'https://youtube.com/channel/UCGp95EEAnZDtuOPEVmq1LLg',
+        color: '#FF0000',
+        stats: [
+            { value: 'Video Content', label: '' },
+            { value: 'Performances & Mixes', label: '' },
+        ],
+        type: 'video',
+        handle: 'Big Nyagz',
+    },
+    {
+        name: 'Mixcloud',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763656816/icons8-mixcloud-100_x9cjwn.png',
+        link: 'https://www.mixcloud.com/Bignyagz/',
+        color: '#FF6600',
+        stats: [
+            { value: 'DJ Mixes Available', label: '' },
+            { value: 'Live Sets & Recordings', label: '' },
+        ],
+        type: 'streaming',
+    },
+    {
+        name: 'Shazam',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764356010/shazam-seeklogo_xc7ahw.png',
+        color: '#0088FF',
+        stats: [
+            { value: 3400, label: 'Total Shazams' },
+            { value: 2095, label: 'Top Track: Rejea' },
         ],
         type: 'streaming',
     },
@@ -68,29 +103,6 @@ export const PLATFORMS: Platform[] = [
         handle: '@karagita',
     },
     {
-        name: 'SoundCloud',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657618/6862469207e5d6b29127bc31_791ac3ab0dddebdbe93c67a87e9cdd28_cloudmark-white-transparent_fs4zcw.png',
-        link: 'https://m.soundcloud.com/nick-wandere',
-        color: '#FF5500',
-        stats: [
-            { value: 104, label: 'Streams' },
-            { value: 12, label: 'Favorites' },
-            { value: '12.5%', label: 'Engagement' },
-        ],
-        type: 'streaming',
-    },
-    {
-        name: 'Mixcloud',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763656816/icons8-mixcloud-100_x9cjwn.png',
-        link: 'https://www.mixcloud.com/Bignyagz/',
-        color: '#FF6600',
-        stats: [
-            { value: 'DJ Mixes Available', label: '' },
-            { value: 'Live Sets & Recordings', label: '' },
-        ],
-        type: 'streaming',
-    },
-    {
         name: 'Radio Plays',
         logoUrl: '', // Will use SVG component
         color: '#FFB84D',
@@ -99,18 +111,6 @@ export const PLATFORMS: Platform[] = [
             { value: '10+', label: 'Radio Stations' },
         ],
         type: 'radio',
-    },
-    {
-        name: 'YouTube',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Symbol_10_ijxyo2.png',
-        link: 'https://youtube.com/channel/UCGp95EEAnZDtuOPEVmq1LLg',
-        color: '#FF0000',
-        stats: [
-            { value: 'Video Content', label: '' },
-            { value: 'Performances & Mixes', label: '' },
-        ],
-        type: 'video',
-        handle: 'Big Nyagz',
     },
     {
         name: 'Instagram',
