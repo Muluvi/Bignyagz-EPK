@@ -46,9 +46,7 @@ export function ScrollReveal({ children, className, style, onViewportEnter, ...p
     <div
       ref={ref}
       className={cn(
-        'transition-all duration-1000 ease-out',
-        'will-change-[transform,opacity]',
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5',
+        isVisible ? 'animate-slide-up-fade-in' : 'opacity-0',
         className
       )}
       style={style}

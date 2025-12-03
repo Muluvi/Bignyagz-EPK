@@ -8,9 +8,6 @@ import { MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { Button } from '../ui/button';
 import { useEffect, useState } from 'react';
-import { ReleaseListItem } from '../ui/release-list-item';
-import { Separator } from '../ui/separator';
-import { AudioPlayer } from '../ui/audio-player';
 
 function ReleaseCard({ release, index }: { release: Release, index: number }) {
   const [isMounted, setIsMounted] = useState(false);

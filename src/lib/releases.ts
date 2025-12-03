@@ -15,7 +15,6 @@ export type Release = {
   status: 'Released' | 'Upcoming' | 'In Production';
   featured?: boolean;
   links?: ReleaseLink[];
-  previewUrl?: string;
 };
 
 export const RELEASES: Release[] = [
