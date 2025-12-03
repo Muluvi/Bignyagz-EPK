@@ -8,6 +8,7 @@ import { AnimatedCounter } from '../ui/animated-counter';
 import type { Platform, PlatformStat } from '@/lib/platforms';
 import { useMemo } from 'react';
 import { Progress } from '../ui/progress';
+import { TiltCard } from '../ui/tilt-card';
 
 type StatWithProgress = PlatformStat & {
     progress: number;
@@ -36,37 +37,39 @@ function PlatformCard({ platform, index, maxStats }: { platform: Platform, index
                 href={platform.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative block w-full p-4 rounded-xl group transition-all duration-300 transform-gpu glass-card animate-border-glow"
+                className="relative block w-full p-6 rounded-xl group transition-all duration-300 transform-gpu glass-card animate-border-glow"
                 style={{'--platform-color': platform.color} as React.CSSProperties}
             >
                 <div className="relative z-10 grid grid-cols-3 w-full items-center gap-4">
-                    {/* Left: Logo */}
                     <div className="col-span-1 relative h-full flex items-center justify-center">
-                         <div 
-                            className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-75 transition-opacity duration-300 animate-logo-pulse" 
-                            style={{ 
-                                backgroundColor: platform.color, 
-                                filter: `blur(20px)`
-                            }}
-                        />
-                        <Image 
-                            src={platform.logoUrl} 
-                            alt={`${platform.name} logo`} 
-                            width={80} 
-                            height={80} 
-                            className="object-contain relative z-10 drop-shadow-lg transition-transform duration-300 group-hover:scale-110"
-                        />
+                        <TiltCard 
+                            as="div" 
+                            className="w-32 h-32 md:w-40 md:h-40 relative group/logo"
+                        >
+                            <div 
+                                className="absolute inset-0 rounded-full opacity-50 group-hover/logo:opacity-100 transition-opacity duration-300 animate-logo-pulse" 
+                                style={{ 
+                                    backgroundColor: platform.color, 
+                                    filter: `blur(25px)`
+                                }}
+                            />
+                            <Image 
+                                src={platform.logoUrl} 
+                                alt={`${platform.name} logo`} 
+                                fill
+                                className="object-contain relative z-10 drop-shadow-lg transition-transform duration-300 p-4"
+                            />
+                        </TiltCard>
                     </div>
                     
-                    {/* Right: Info & Stats */}
-                    <div className="col-span-2 flex flex-col gap-3">
+                    <div className="col-span-2 flex flex-col gap-4">
                         <div>
-                            <p className="font-bold text-lg text-white font-headline">{platform.name}</p>
+                            <p className="font-bold text-xl text-white font-headline">{platform.name}</p>
                             <p className="text-sm text-primary/80 group-hover:underline">{platform.handle || 'View Profile'}</p>
                         </div>
                         
                         {statsWithProgress.length > 0 && (
-                            <div className="flex flex-col gap-2 text-right w-full">
+                            <div className="flex flex-col gap-2 w-full">
                                 {statsWithProgress.map((stat, statIndex) => stat.value && (
                                     <div key={statIndex} className="w-full">
                                         <div className="relative h-6 w-full">
@@ -113,7 +116,7 @@ export default function SocialSection() {
     <section id="connect" className="w-full py-16 space-y-12 overflow-hidden">
       <div className="max-w-screen-xl mx-auto px-4">
         <ScrollReveal className="space-y-4 text-center">
-            <h2 className="font-headline text-3xl font-bold text-gradient">Connect & Listen</h2>
+            <h2 className="font-headline text-3xl font-bold text-gradient">Connect &amp; Listen</h2>
             <p className="text-base text-foreground/60 leading-relaxed max-w-prose mx-auto">
             Follow the journey and stream the sound on your favorite platforms.
             </p>
