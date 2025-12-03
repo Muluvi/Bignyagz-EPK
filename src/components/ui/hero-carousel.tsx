@@ -11,9 +11,10 @@ import {
 import Autoplay from "embla-carousel-autoplay";
 import { cn } from '@/lib/utils';
 import { useEffect, useState, useRef } from 'react';
+import type { CarouselApi } from '@/components/ui/carousel';
 
 export default function HeroCarousel() {
-  const [api, setApi] = useState<any>(null);
+  const [api, setApi] = useState<CarouselApi>();
   const [activeIndex, setActiveIndex] = useState(0);
   const autoplay = useRef(
     Autoplay({

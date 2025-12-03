@@ -62,6 +62,11 @@ export function ContactForm() {
       navigator.vibrate(50);
     }
 
+    toast({
+        title: "Message Sent!",
+        description: "Thanks for reaching out. We'll get back to you soon.",
+    });
+
     setTimeout(() => {
         form.reset();
         setStatus("idle");

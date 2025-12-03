@@ -7,6 +7,12 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { NAV_LINKS } from '@/lib/data';
 import { useScrollSpy } from '@/hooks/use-scroll-spy';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 function ScrollProgressBar() {
     const [progress, setProgress] = useState(0);
@@ -88,20 +94,25 @@ function NavDots() {
             style={{ right: `calc(1rem + env(safe-area-inset-right))` }}
         >
             {NAV_LINKS.map(link => (
-                <a 
-                    key={link.id} 
-                    href={`#${link.id}`} 
-                    className="relative flex items-center group p-2"
-                    aria-label={`Scroll to ${link.name} section`}
-                >
-                    <div className={cn(
-                        "w-2.5 h-2.5 rounded-full bg-white/50 transition-all duration-300 group-hover:bg-primary group-hover:scale-125",
-                        activeId === link.id && 'scale-150 bg-primary shadow-[0_0_10px_2px] shadow-primary/50'
-                    )} />
-                     <span className="absolute right-full mr-3 px-2 py-1 rounded-md bg-card/80 text-xs text-foreground whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                        {link.name}
-                    </span>
-                </a>
+                <TooltipProvider key={link.id} delayDuration={100}>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <a 
+                                href={`#${link.id}`} 
+                                className="relative flex items-center group p-2"
+                                aria-label={`Scroll to ${link.name} section`}
+                            >
+                                <div className={cn(
+                                    "w-2.5 h-2.5 rounded-full bg-white/50 transition-all duration-300 group-hover:bg-primary group-hover:scale-125",
+                                    activeId === link.id && 'scale-150 bg-primary shadow-[0_0_10px_2px] shadow-primary/50'
+                                )} />
+                            </a>
+                        </TooltipTrigger>
+                        <TooltipContent side="left" className="bg-card/80 backdrop-blur-sm border-primary/20 text-foreground">
+                            <p>{link.name}</p>
+                        </TooltipContent>
+                    </Tooltip>
+                </TooltipProvider>
             ))}
         </nav>
     );
