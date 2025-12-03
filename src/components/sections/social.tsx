@@ -10,9 +10,17 @@ import { Button } from '../ui/button';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Platform } from '@/lib/platforms';
+import { useState, useEffect } from 'react';
 
 
 function PlatformCard({ platform, index }: { platform: Platform, index: number }) {
+    const [animationStyle, setAnimationStyle] = useState<React.CSSProperties>({});
+    
+    useEffect(() => {
+        setAnimationStyle({ animationDelay: `${index * 150}ms`});
+    }, [index]);
+
+    const hasStats = platform.stats && platform.stats.length > 0;
     
     return (
         <ScrollReveal style={{ animationDelay: `${index * 100}ms`}}>
@@ -25,7 +33,7 @@ function PlatformCard({ platform, index }: { platform: Platform, index: number }
                     rel="noopener noreferrer"
                     className={cn(
                         "relative flex flex-col justify-between items-center w-full h-full p-6 rounded-xl overflow-hidden group transition-all duration-300 transform-gpu",
-                        "bg-card/80 border border-white/10 backdrop-blur-lg hover:shadow-2xl",
+                        "glass-card hover:shadow-2xl",
                     )}
                     style={{'--platform-color': platform.color} as React.CSSProperties}
                 >
@@ -34,11 +42,11 @@ function PlatformCard({ platform, index }: { platform: Platform, index: number }
                         style={{ background: 'radial-gradient(circle at 50% 50%, var(--platform-color) 0%, transparent 70%)', filter: 'blur(60px)', opacity: 0.2 }}
                     />
 
-                    <div className="relative z-10 flex flex-col items-center text-center">
+                    <div className="relative z-10 flex flex-col items-center text-center flex-grow justify-center">
                          <div
                             className="w-24 h-24 rounded-full flex items-center justify-center transition-all duration-300 transform-gpu"
                         >
-                            <div className="relative w-full h-full flex items-center justify-center animate-icon-float" style={{ animationDelay: `${index * 150}ms`}}>
+                            <div className="relative w-full h-full flex items-center justify-center animate-icon-float" style={animationStyle}>
                                 <div 
                                     className="absolute inset-0 rounded-full opacity-40 animate-logo-pulse group-hover:opacity-60 transition-opacity" 
                                     style={{ backgroundColor: platform.color, filter: `blur(16px)`}}
@@ -58,16 +66,18 @@ function PlatformCard({ platform, index }: { platform: Platform, index: number }
                     </div>
 
                     <div className="relative z-10 w-full mt-6 space-y-4">
-                        <div className="flex justify-around text-center w-full">
-                            {platform.stats.map((stat, statIndex) => stat.value && (
-                                <div key={statIndex}>
-                                    <p className="text-2xl font-bold text-white font-headline">
-                                        <AnimatedCounter from={0} to={Number(stat.value)} duration={2000} delay={300 + index * 100} />K
-                                    </p>
-                                    <p className="text-xs text-muted-foreground uppercase tracking-wider">{stat.label}</p>
-                                </div>
-                            ))}
-                        </div>
+                        {hasStats && (
+                            <div className="flex justify-around text-center w-full">
+                                {platform.stats.map((stat, statIndex) => stat.value && (
+                                    <div key={statIndex}>
+                                        <p className="text-2xl font-bold text-white font-headline">
+                                            <AnimatedCounter from={0} to={Number(stat.value)} duration={2000} delay={300 + index * 100} />K
+                                        </p>
+                                        <p className="text-xs text-muted-foreground uppercase tracking-wider">{stat.label}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
                          <Button variant="ghost" className="w-full text-primary/80 group-hover:text-primary group-hover:bg-primary/10 transition-colors">
                             Follow
                             <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
@@ -81,7 +91,7 @@ function PlatformCard({ platform, index }: { platform: Platform, index: number }
 
 
 export default function SocialSection() {
-    const socialPlatforms = PLATFORMS.filter(p => p.link && p.stats.length > 0);
+    const socialPlatforms = PLATFORMS.filter(p => p.link);
     
   return (
     <section id="connect" className="w-full py-16 space-y-12 overflow-hidden">

@@ -25,7 +25,7 @@ export const PLATFORMS: Platform[] = [
         link: 'https://open.spotify.com/artist/4xukSlub7BM65K97FD4EAF',
         color: '#1DB954',
         stats: [
-            { value: 80, label: 'Monthly Listeners', icon: Users },
+            { value: 80, label: 'Listeners', icon: Users },
             { value: 15, label: 'Followers', icon: Heart }
         ],
         type: 'streaming',
@@ -65,7 +65,7 @@ export const PLATFORMS: Platform[] = [
         name: 'Mixcloud',
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763656816/icons8-mixcloud-100_x9cjwn.png',
         link: 'https://www.mixcloud.com/Bignyagz/',
-        color: '#FF6600',
+        color: '#345579',
         stats: [],
         type: 'streaming',
         handle: 'Bignyagz'
