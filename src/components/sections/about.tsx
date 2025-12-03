@@ -139,14 +139,6 @@ export default function AboutSection() {
                         </p>
                     </div>
                 </ScrollReveal>
-                 <ScrollReveal style={{ animationDelay: '300ms' }}>
-                    <div className="text-base text-foreground/70 leading-relaxed space-y-4">
-                         <h3 className='font-headline text-lg font-semibold text-primary'>Artistic Approach</h3>
-                        <p>
-                           With his cutting-edge outlook, Big Nyagz navigates the electronic landscape with finesse, curating immersive sonic journeys. Each performance captures the essence of his unique style while forging new sonic frontiers, reflecting his artistic evolution.
-                        </p>
-                    </div>
-                </ScrollReveal>
                  <ScrollReveal style={{ animationDelay: '150ms' }}>
                     <div className="text-base text-foreground/70 leading-relaxed space-y-4">
                         <h3 className='font-headline text-lg font-semibold text-primary'>Masshouse: Events & Experience Director</h3>
@@ -164,6 +156,17 @@ export default function AboutSection() {
             <h3 className="text-center font-headline text-xl font-semibold text-white mb-6">PERFORMANCE HIGHLIGHTS</h3>
         </ScrollReveal>
         <PerformanceHighlights />
+      </div>
+
+       <div className="max-w-screen-xl mx-auto px-4">
+        <ScrollReveal style={{ animationDelay: '300ms' }}>
+            <div className="text-base text-foreground/70 leading-relaxed space-y-4 max-w-prose mx-auto text-center">
+                 <h3 className='font-headline text-lg font-semibold text-primary'>Artistic Approach</h3>
+                <p>
+                   With his cutting-edge outlook, Big Nyagz navigates the electronic landscape with finesse, curating immersive sonic journeys. Each performance captures the essence of his unique style while forging new sonic frontiers, reflecting his artistic evolution.
+                </p>
+            </div>
+        </ScrollReveal>
       </div>
     </section>
   );
