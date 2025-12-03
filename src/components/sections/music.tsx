@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -8,7 +7,6 @@ import { MUSIC_PLATFORM_LINKS } from '@/lib/data';
 import { ScrollReveal } from '../ui/scroll-reveal';
 import { Button } from '../ui/button';
 import { useEffect, useState } from 'react';
-import { AudioPlayer } from '../ui/audio-player';
 
 function ReleaseCard({ release, index }: { release: Release, index: number }) {
   const [isMounted, setIsMounted] = useState(false);
@@ -25,7 +23,7 @@ function ReleaseCard({ release, index }: { release: Release, index: number }) {
 
   return (
     <ScrollReveal
-      className="glass-card rounded-xl overflow-hidden animate-border-glow"
+      className="glass-card rounded-xl overflow-hidden animate-border-glow flex flex-col"
       style={{ animationDelay: `${index * 100}ms` }}
     >
       <div className="relative aspect-square w-full">
@@ -38,15 +36,26 @@ function ReleaseCard({ release, index }: { release: Release, index: number }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
       </div>
-      <div className="p-4 space-y-4">
-        <div>
+      <div className="p-4 space-y-4 flex flex-col flex-grow">
+        <div className="flex-grow">
           <h3 className="font-headline text-lg font-bold text-white">{release.title}</h3>
           <p className="text-sm text-muted-foreground">{release.artist}</p>
           <p className="text-xs text-primary/80 mt-1">{release.releaseDate}</p>
         </div>
         
-        {release.previewUrl && (
-          <AudioPlayer src={release.previewUrl} />
+        {release.spotifyEmbedUrl && (
+          <div className='rounded-lg overflow-hidden'>
+            <iframe
+              style={{ borderRadius: '12px' }}
+              src={release.spotifyEmbedUrl}
+              width="100%"
+              height="80"
+              frameBorder="0"
+              allowFullScreen={false}
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+            ></iframe>
+          </div>
         )}
 
         <div className="flex flex-wrap gap-2">
@@ -75,12 +84,14 @@ function Waveform() {
   const [barStyles, setBarStyles] = useState<React.CSSProperties[]>([]);
 
   useEffect(() => {
-    setBarStyles(
-        Array.from({ length: 50 }).map(() => ({
-            animationDelay: `${Math.random() * 2}s`,
-            animationDuration: `${1 + Math.random() * 1.5}s`,
-        }))
-    );
+    if (typeof window !== 'undefined') {
+      setBarStyles(
+          Array.from({ length: 50 }).map(() => ({
+              animationDelay: `${Math.random() * 2}s`,
+              animationDuration: `${1 + Math.random() * 1.5}s`,
+          }))
+      );
+    }
   }, []);
 
   if (barStyles.length === 0) return null;
@@ -115,7 +126,7 @@ export default function MusicSection() {
         </p>
       </ScrollReveal>
       
-      <div className="space-y-8 relative z-10">
+      <div className="space-y-8 relative z-10 mt-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {allReleases.map((release, index) => (
                 <ReleaseCard key={release.id} release={release} index={index} />

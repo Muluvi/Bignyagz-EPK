@@ -1,4 +1,3 @@
-
 import { SpotifyIcon, AppleMusicIcon, SoundcloudIcon } from "@/components/icons";
 
 export type ReleaseLink = {
@@ -15,7 +14,7 @@ export type Release = {
   status: 'Released' | 'Upcoming' | 'In Production';
   featured?: boolean;
   links?: ReleaseLink[];
-  previewUrl?: string;
+  spotifyEmbedUrl?: string;
 };
 
 export const RELEASES: Release[] = [
@@ -27,7 +26,7 @@ export const RELEASES: Release[] = [
     artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764529644/KxeCfeP8hss-HD_1_xwzg2n.jpg',
     status: 'Upcoming',
     featured: true,
-    previewUrl: 'https://your-cdn.com/path/to/your-preview.mp3',
+    spotifyEmbedUrl: 'https://open.spotify.com/embed/track/3fn9Yv9Qv5AbA6f2aI2Mqm?utm_source=generator',
     links: [
       { platform: 'Spotify', url: 'https://open.spotify.com/album/1ibDZSKzrDsVA4dJn3tIzC?go=1' },
       { platform: 'Apple Music', url: 'https://music.apple.com/ke/album/1780802820?app=music&at=1l3vpUI&ct=LFV_54a97370439ba35facf550959922f783&itscg=30440&itsct=catchall_p1&lId=211630957&cId=Ar&sr=1&src=Linkfire&ls=1' }
