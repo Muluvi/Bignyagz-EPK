@@ -157,14 +157,6 @@ export default function AboutSection() {
         </ScrollReveal>
         <PerformanceHighlights />
       </div>
-
-      <div className="space-y-8">
-        <ScrollReveal className="px-4">
-          <h3 className="text-center font-headline text-xl font-semibold text-white mb-4">COLLABORATIONS &amp; PARTNERS</h3>
-        </ScrollReveal>
-        <CollaboratorsMarquee />
-      </div>
-
     </section>
   );
 }
