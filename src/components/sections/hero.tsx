@@ -36,11 +36,22 @@ export default function HeroSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
 
             <div className={cn(
-                "relative z-10 w-full p-4 pb-32",
+                "relative z-10 w-full p-4 pb-32 text-center",
                 isMounted ? 'opacity-100' : 'opacity-0'
             )}>
                  <div className="animate-stagger-in">
-                    {/* Title has been moved to the footer */}
+                    <h1 
+                        className="font-headline text-6xl md:text-8xl font-bold uppercase text-white tracking-widest"
+                        style={{ textShadow: '0 4px 15px rgba(0,0,0,0.5)' }}
+                    >
+                        BIG NYAGZ
+                    </h1>
+                    <p 
+                        className="text-xl md:text-2xl text-primary tracking-[0.3em] uppercase mt-2 font-medium"
+                        style={{ textShadow: '0 2px 8px hsl(var(--primary) / 0.5)' }}
+                    >
+                        The Architect of Sound
+                    </p>
                  </div>
             </div>
             
