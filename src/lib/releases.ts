@@ -27,7 +27,7 @@ export const RELEASES: Release[] = [
     artwork: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764529644/KxeCfeP8hss-HD_1_xwzg2n.jpg',
     status: 'Upcoming',
     featured: true,
-    previewUrl: 'https://res.cloudinary.com/da5j0zjok/video/upload/v1764858852/y2mate.com_-_Big_Nyagz_Nes_Mburu_Hakuna_Kulala_Gondwana_Komplex_x_Mixmag_Visualiser_yknf4d.mp3',
+    previewUrl: 'https://your-cdn.com/path/to/your-preview.mp3',
     links: [
       { platform: 'Spotify', url: 'https://open.spotify.com/album/1ibDZSKzrDsVA4dJn3tIzC?go=1' },
       { platform: 'Apple Music', url: 'https://music.apple.com/ke/album/1780802820?app=music&at=1l3vpUI&ct=LFV_54a97370439ba35facf550959922f783&itscg=30440&itsct=catchall_p1&lId=211630957&cId=Ar&sr=1&src=Linkfire&ls=1' }
