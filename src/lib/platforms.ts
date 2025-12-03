@@ -79,16 +79,6 @@ export const PLATFORMS: Platform[] = [
         type: 'streaming',
     },
     {
-        name: 'Shazam',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764356010/shazam-seeklogo_xc7ahw.png',
-        color: '#0088FF',
-        stats: [
-            { value: 3400, label: 'Total Shazams' },
-            { value: 2095, label: 'Top Track: Rejea' },
-        ],
-        type: 'streaming',
-    },
-    {
         name: 'TikTok',
         logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763657294/TikTok-logo-CMYK-Tag_ddny1w.png',
         link: 'https://www.tiktok.com/@karagita',
@@ -101,16 +91,6 @@ export const PLATFORMS: Platform[] = [
         ],
         type: 'social',
         handle: '@karagita',
-    },
-    {
-        name: 'Radio Plays',
-        logoUrl: '', // Will use SVG component
-        color: '#FFB84D',
-        stats: [
-            { value: '25+', label: 'Total Plays' },
-            { value: '10+', label: 'Radio Stations' },
-        ],
-        type: 'radio',
     },
     {
         name: 'Instagram',
