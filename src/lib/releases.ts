@@ -42,8 +42,7 @@ export const RELEASES: Release[] = [
     featured: true,
     links: [
       { platform: 'Spotify', url: 'https://open.spotify.com/album/0Te1K78U1S5Ua1CFrjE2Fb?si=M6vNE26sTPWYos5aGMrlnQ' }
-    ],
-    previewUrl: '/likizo-ep-preview.mp3'
+    ]
   },
   {
     id: 'zippie-nyumu-id',
@@ -70,8 +69,7 @@ export const RELEASES: Release[] = [
     status: 'Released',
     links: [
       { platform: 'Spotify', url: 'https://open.spotify.com/album/4rs8VykAwag9z1bLgt62FQ?si=WlUnEUxQR5mtobGunYP_wA' }
-    ],
-    previewUrl: '/rejea-preview.mp3'
+    ]
   },
   {
     id: 'kilengeta',
