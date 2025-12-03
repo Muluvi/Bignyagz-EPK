@@ -37,9 +37,15 @@ export function PlatformCard({ platform }: { platform: Platform }) {
         />}
 
         <div className="flex flex-col items-center gap-4">
-            <div className="relative flex-shrink-0 w-16 h-16 transition-transform duration-300 group-hover:scale-110">
+            <div className="relative flex-shrink-0 w-24 h-16 transition-transform duration-300 group-hover:scale-110">
                 {platform.logoUrl ? (
-                    <Image src={platform.logoUrl} alt={`${platform.name} logo`} width={64} height={64} className="relative z-10 object-contain w-full h-full" />
+                    <Image 
+                        src={platform.logoUrl} 
+                        alt={`${platform.name} logo`} 
+                        fill
+                        className="relative z-10 object-contain"
+                        sizes="(max-width: 768px) 20vw, 10vw"
+                    />
                 ) : (
                     <div className="relative z-10 w-full h-full flex items-center justify-center rounded-lg bg-black/20">
                         <RadioWaveIcon className="w-8 h-8" style={{ color: platform.color }} />
