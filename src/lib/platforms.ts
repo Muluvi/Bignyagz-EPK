@@ -57,7 +57,7 @@ export const PLATFORMS: Platform[] = [
     },
     {
         name: 'YouTube',
-        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Symbol_10_ijxyo2.png',
+        logoUrl: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Logo_8_f2td7p.webp',
         link: 'https://youtube.com/channel/UCGp95EEAnZDtuOPEVmq1LLg',
         color: '#FF0000',
         stats: [
