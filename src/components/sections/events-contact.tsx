@@ -6,9 +6,12 @@ import { ContactForm } from '@/components/ui/contact-form';
 import { Mail, MapPin, Copy, Phone } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import EventCard from '../ui/event-card';
+import { cn } from '@/lib/utils';
+import { useState } from 'react';
 
 export default function EventsContactSection() {
     const { toast } = useToast();
+    const [copiedItem, setCopiedItem] = useState('');
     const email = 'nyaga@masshouse.live';
     const phone = '+254 705 980 054';
     const location = 'Nairobi, Kenya';
@@ -22,6 +25,9 @@ export default function EventsContactSection() {
         title: `Copied ${type} to clipboard!`,
         description: text,
       });
+
+      setCopiedItem(type);
+      setTimeout(() => setCopiedItem(''), 700);
     };
 
   return (
@@ -45,7 +51,10 @@ export default function EventsContactSection() {
         <ScrollReveal className="space-y-4">
             <div
                 onClick={() => handleCopy(email, 'email')}
-                className="flex items-center gap-4 glass-card p-4 rounded-lg cursor-pointer group transition-all duration-300 hover:bg-card/80 active:scale-95"
+                className={cn(
+                    "flex items-center gap-4 glass-card p-4 rounded-lg cursor-pointer group transition-all duration-300 hover:bg-card/80 active:scale-95",
+                    copiedItem === 'email' && 'animate-copy-glow'
+                )}
             >
                 <Mail className="w-5 h-5 text-primary" />
                 <span className="text-sm text-foreground/80 flex-1">{email}</span>
@@ -53,7 +62,10 @@ export default function EventsContactSection() {
             </div>
             <div
                 onClick={() => handleCopy(phone, 'phone')}
-                className="flex items-center gap-4 glass-card p-4 rounded-lg cursor-pointer group transition-all duration-300 hover:bg-card/80 active:scale-95"
+                className={cn(
+                    "flex items-center gap-4 glass-card p-4 rounded-lg cursor-pointer group transition-all duration-300 hover:bg-card/80 active:scale-95",
+                    copiedItem === 'phone' && 'animate-copy-glow'
+                )}
             >
                 <Phone className="w-5 h-5 text-primary" />
                 <span className="text-sm text-foreground/80 flex-1">{phone}</span>

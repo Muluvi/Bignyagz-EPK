@@ -5,10 +5,10 @@
 
 @layer base {
   :root {
-    --background: 240 2% 13%; /* #222222 */
+    --background: 240 2% 8%; /* #141414 */
     --foreground: 210 40% 98%;
     
-    --card: 240 2% 15%;
+    --card: 240 2% 10%;
     --card-foreground: 210 40% 98%;
     
     --popover: 240 2% 13%;
@@ -36,10 +36,10 @@
   }
 
   .dark {
-    --background: 240 2% 13%;
+    --background: 240 2% 8%;
     --foreground: 210 40% 98%;
     
-    --card: 240 2% 15%;
+    --card: 240 2% 10%;
     --card-foreground: 210 40% 98%;
 
     --popover: 240 2% 13%;
@@ -263,5 +263,14 @@
     50% {
       transform: translateY(5px);
     }
+  }
+
+  @keyframes copy-glow {
+    0% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.5); }
+    50% { box-shadow: 0 0 20px 0px hsl(var(--primary) / 0.5); }
+    100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
+  }
+  .animate-copy-glow {
+    animation: copy-glow 0.7s ease-in-out;
   }
 }

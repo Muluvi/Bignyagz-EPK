@@ -118,7 +118,7 @@ export const RELEASES: Release[] = [
 ];
 
 export const STREAMING_PLATFORMS = [
-    { name: 'Spotify', Icon: SpotifyIcon, url: 'https://tr.ee/bCrb4P--aY', className: 'bg-[#1DB954]/90 text-white hover:bg-[#1DB954]' },
-    { name: 'Apple Music', Icon: AppleMusicIcon, url: 'https://tr.ee/bCrb4P--aY', className: 'bg-[#FA586A]/90 text-white hover:bg-[#FA586A]' },
-    { name: 'SoundCloud', Icon: SoundcloudIcon, url: 'https://tr.ee/bCrb4P--aY', className: 'bg-[#FF5500]/90 text-white hover:bg-[#FF5500]' },
+    { name: 'Spotify', Icon: SpotifyIcon, url: 'https://tr.ee/bCrb4P--aY' },
+    { name: 'Apple Music', Icon: AppleMusicIcon, url: 'https://tr.ee/bCrb4P--aY' },
+    { name: 'SoundCloud', Icon: SoundcloudIcon, url: 'https://tr.ee/bCrb4P--aY' },
 ];
