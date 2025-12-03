@@ -40,18 +40,7 @@ export default function HeroSection() {
                 isMounted ? 'opacity-100' : 'opacity-0'
             )}>
                  <div className="animate-stagger-in">
-                    <h1 
-                        className="font-headline text-5xl md:text-7xl font-bold uppercase text-white tracking-widest"
-                        style={{ textShadow: '0 4px 15px rgba(0,0,0,0.5)' }}
-                    >
-                        BIG NYAGZ
-                    </h1>
-                     <p 
-                        className="text-lg text-primary tracking-[0.2em] uppercase mt-2 font-medium"
-                        style={{ animationDelay: '200ms', textShadow: '0 2px 8px hsl(var(--primary) / 0.5)' }}
-                    >
-                        The Architect of Sound
-                    </p>
+                    {/* Title has been moved to the footer */}
                  </div>
             </div>
             

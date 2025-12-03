@@ -12,7 +12,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { BookUser, Palette, Star } from 'lucide-react';
+import { Palette, Star, Waves } from 'lucide-react';
 
 const biographyImages = placeholderImages.filter(p => p.id.startsWith('bio-gallery-'));
 const portraitImage = placeholderImages.find(p => p.id === 'biography-portrait');
@@ -108,7 +108,7 @@ export default function AboutSection() {
       
       <div className="max-w-screen-xl mx-auto space-y-10 px-4">
         <ScrollReveal className="space-y-4 text-center">
-            <h2 className="font-headline text-3xl font-bold text-white flex items-center justify-center gap-3"><BookUser className="w-8 h-8 text-primary" />BIOGRAPHY</h2>
+            <h2 className="font-headline text-3xl font-bold text-white flex items-center justify-center gap-3"><Waves className="w-8 h-8 text-primary" />The Architect of Sound</h2>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 items-start">
