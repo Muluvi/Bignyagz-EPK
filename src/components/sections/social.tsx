@@ -28,45 +28,40 @@ function PlatformCard({ platform, index }: { platform: Platform, index: number }
                 href={platform.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(
-                    "relative flex items-center w-full p-6 rounded-xl group transition-all duration-300 transform-gpu",
-                    "hover:scale-105"
-                )}
+                className="relative block w-full p-4 rounded-xl group transition-all duration-300 transform-gpu glass-card animate-border-glow"
                 style={{'--platform-color': platform.color} as React.CSSProperties}
             >
-                <div className="relative z-10 flex flex-col items-center justify-center gap-4 w-1/2">
-                    <div
-                        className="w-32 h-32 flex items-center justify-center transition-all duration-300 transform-gpu"
-                    >
-                        <div className="relative w-full h-full flex items-center justify-center animate-icon-float" style={animationStyle}>
-                            <div 
-                                className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-75 transition-opacity duration-300 animate-logo-pulse" 
-                                style={{ 
-                                    backgroundColor: platform.color, 
-                                    filter: `blur(35px)`
-                                }}
-                            />
-                            <Image 
-                                src={platform.logoUrl} 
-                                alt={`${platform.name} logo`} 
-                                width={platform.name === 'YouTube' ? 90 : 72} 
-                                height={72} 
-                                className="object-contain relative z-10 drop-shadow-lg transition-transform duration-300 group-hover:scale-110"
-                            />
-                        </div>
+                <div className="relative z-10 flex w-full items-center gap-4">
+                    {/* Left: Logo */}
+                    <div className="relative w-16 h-16 flex items-center justify-center flex-shrink-0">
+                         <div 
+                            className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-75 transition-opacity duration-300 animate-logo-pulse" 
+                            style={{ 
+                                backgroundColor: platform.color, 
+                                filter: `blur(20px)`
+                            }}
+                        />
+                        <Image 
+                            src={platform.logoUrl} 
+                            alt={`${platform.name} logo`} 
+                            width={48} 
+                            height={48} 
+                            className="object-contain relative z-10 drop-shadow-lg transition-transform duration-300 group-hover:scale-110"
+                        />
                     </div>
-                     <div className="text-center">
-                        <p className="font-bold text-xl text-white font-headline">{platform.name}</p>
+                    
+                    {/* Center: Platform Name */}
+                    <div className="flex-grow">
+                        <p className="font-bold text-lg text-white font-headline">{platform.name}</p>
                         <p className="text-sm text-primary/80 group-hover:underline">{platform.handle || 'View Profile'}</p>
                     </div>
-                </div>
 
-                <div className="relative z-10 w-1/2">
+                    {/* Right: Stats */}
                     {hasStats && (
-                        <div className="flex flex-col items-center justify-center text-center w-full space-y-4">
+                        <div className="flex items-center justify-end gap-6 text-right w-1/2">
                             {platform.stats.map((stat, statIndex) => stat.value && (
-                                <div key={statIndex}>
-                                    <p className="text-4xl font-bold text-white font-headline">
+                                <div key={statIndex} className="w-24">
+                                    <p className="text-2xl font-bold text-white font-headline">
                                         <AnimatedCounter from={0} to={Number(stat.value)} duration={2000} delay={300 + index * 100} />K
                                     </p>
                                     <p className="text-xs text-muted-foreground uppercase tracking-wider">{stat.label}</p>
@@ -94,7 +89,7 @@ export default function SocialSection() {
             </p>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+        <div className="flex flex-col gap-4 mt-12">
           {socialPlatforms.map((platform, index) => (
             <PlatformCard
               key={platform.name}
@@ -107,4 +102,3 @@ export default function SocialSection() {
     </section>
   );
 }
-
