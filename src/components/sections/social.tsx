@@ -4,24 +4,32 @@
 import { PLATFORMS } from '@/lib/platforms';
 import Image from 'next/image';
 import { ScrollReveal } from '../ui/scroll-reveal';
-import { TiltCard } from '../ui/tilt-card';
 import { AnimatedCounter } from '../ui/animated-counter';
-import { Button } from '../ui/button';
-import { ArrowRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import type { Platform } from '@/lib/platforms';
-import { useState, useEffect } from 'react';
+import type { Platform, PlatformStat } from '@/lib/platforms';
+import { useMemo } from 'react';
+import { Progress } from '../ui/progress';
 
+type StatWithProgress = PlatformStat & {
+    progress: number;
+    color?: string;
+};
 
-function PlatformCard({ platform, index }: { platform: Platform, index: number }) {
-    const [animationStyle, setAnimationStyle] = useState<React.CSSProperties>({});
+function PlatformCard({ platform, index, maxStats }: { platform: Platform, index: number, maxStats: Record<string, number> }) {
     
-    useEffect(() => {
-        setAnimationStyle({ animationDelay: `${index * 150}ms`});
-    }, [index]);
+    const statsWithProgress: StatWithProgress[] = useMemo(() => {
+        if (!platform.stats || platform.stats.length === 0) return [];
+        
+        return platform.stats.map(stat => {
+            const maxValue = maxStats[stat.label] || 1;
+            const progress = (Number(stat.value) / maxValue) * 100;
+            return {
+                ...stat,
+                progress,
+                color: platform.color,
+            };
+        });
+    }, [platform.stats, maxStats, platform.color]);
 
-    const hasStats = platform.stats && platform.stats.length > 0;
-    
     return (
         <ScrollReveal style={{ animationDelay: `${index * 100}ms`}}>
              <a
@@ -57,14 +65,23 @@ function PlatformCard({ platform, index }: { platform: Platform, index: number }
                     </div>
 
                     {/* Right: Stats */}
-                    {hasStats && (
-                        <div className="flex items-center justify-end gap-6 text-right w-1/2">
-                            {platform.stats.map((stat, statIndex) => stat.value && (
-                                <div key={statIndex} className="w-24">
-                                    <p className="text-2xl font-bold text-white font-headline">
-                                        <AnimatedCounter from={0} to={Number(stat.value)} duration={2000} delay={300 + index * 100} />K
-                                    </p>
-                                    <p className="text-xs text-muted-foreground uppercase tracking-wider">{stat.label}</p>
+                    {statsWithProgress.length > 0 && (
+                        <div className="flex flex-col items-end gap-2 text-right w-1/2">
+                            {statsWithProgress.map((stat, statIndex) => stat.value && (
+                                <div key={statIndex} className="w-full max-w-[150px]">
+                                    <div className="relative h-6 w-full">
+                                        <Progress 
+                                            value={stat.progress} 
+                                            className="h-full bg-black/20"
+                                            style={{ '--progress-color': stat.color } as React.CSSProperties}
+                                        />
+                                        <div className="absolute inset-0 flex items-center justify-between px-2">
+                                            <p className="text-xs text-white/80 font-semibold uppercase tracking-wider">{stat.label}</p>
+                                            <p className="text-sm font-bold text-white font-headline">
+                                                <AnimatedCounter from={0} to={Number(stat.value)} duration={2000} delay={300 + index * 100} />K
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
                             ))}
                         </div>
@@ -79,6 +96,18 @@ function PlatformCard({ platform, index }: { platform: Platform, index: number }
 export default function SocialSection() {
     const socialPlatforms = PLATFORMS.filter(p => p.link);
     
+    const maxStats = useMemo(() => {
+        const stats: Record<string, number> = {};
+        socialPlatforms.forEach(p => {
+            p.stats.forEach(s => {
+                if (!stats[s.label] || Number(s.value) > stats[s.label]) {
+                    stats[s.label] = Number(s.value);
+                }
+            });
+        });
+        return stats;
+    }, [socialPlatforms]);
+
   return (
     <section id="connect" className="w-full py-16 space-y-12 overflow-hidden">
       <div className="max-w-screen-xl mx-auto px-4">
@@ -95,6 +124,7 @@ export default function SocialSection() {
               key={platform.name}
               platform={platform}
               index={index}
+              maxStats={maxStats}
             />
           ))}
         </div>
