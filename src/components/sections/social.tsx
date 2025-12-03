@@ -26,6 +26,8 @@ function PlatformCard({ platform, index }: { platform: Platform, index: number }
         <ScrollReveal style={{ animationDelay: `${index * 100}ms`}}>
             <TiltCard
                 className="w-full h-full"
+                maxRotation={3}
+                maxTranslate={2}
             >
                 <a
                     href={platform.link}
@@ -33,29 +35,23 @@ function PlatformCard({ platform, index }: { platform: Platform, index: number }
                     rel="noopener noreferrer"
                     className={cn(
                         "relative flex flex-col justify-between items-center w-full h-full p-6 rounded-xl overflow-hidden group transition-all duration-300 transform-gpu",
-                        "glass-card hover:shadow-2xl",
                     )}
                     style={{'--platform-color': platform.color} as React.CSSProperties}
                 >
-                    <div 
-                        className="absolute top-0 left-0 w-full h-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                        style={{ background: 'radial-gradient(circle at 50% 50%, var(--platform-color) 0%, transparent 70%)', filter: 'blur(60px)', opacity: 0.2 }}
-                    />
-
                     <div className="relative z-10 flex flex-col items-center text-center flex-grow justify-center">
-                         <div
-                            className="w-24 h-24 rounded-full flex items-center justify-center transition-all duration-300 transform-gpu"
+                        <div
+                            className="w-48 h-48 rounded-full flex items-center justify-center transition-all duration-300 transform-gpu"
                         >
                             <div className="relative w-full h-full flex items-center justify-center animate-icon-float" style={animationStyle}>
                                 <div 
-                                    className="absolute inset-0 rounded-full opacity-40 animate-logo-pulse group-hover:opacity-60 transition-opacity" 
-                                    style={{ backgroundColor: platform.color, filter: `blur(16px)`}}
+                                    className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-60 transition-opacity duration-300 animate-logo-pulse" 
+                                    style={{ backgroundColor: platform.color, filter: `blur(40px)`}}
                                 />
                                 <Image 
                                     src={platform.logoUrl} 
                                     alt={`${platform.name} logo`} 
-                                    width={platform.name === 'YouTube' ? 60 : 48} 
-                                    height={48} 
+                                    width={platform.name === 'YouTube' ? 90 : 72} 
+                                    height={72} 
                                     className="object-contain relative z-10 drop-shadow-lg transition-transform duration-300 group-hover:scale-110"
                                 />
                             </div>
@@ -70,7 +66,7 @@ function PlatformCard({ platform, index }: { platform: Platform, index: number }
                             <div className="flex justify-around text-center w-full">
                                 {platform.stats.map((stat, statIndex) => stat.value && (
                                     <div key={statIndex}>
-                                        <p className="text-2xl font-bold text-white font-headline">
+                                        <p className="text-3xl font-bold text-white font-headline">
                                             <AnimatedCounter from={0} to={Number(stat.value)} duration={2000} delay={300 + index * 100} />K
                                         </p>
                                         <p className="text-xs text-muted-foreground uppercase tracking-wider">{stat.label}</p>
@@ -78,7 +74,7 @@ function PlatformCard({ platform, index }: { platform: Platform, index: number }
                                 ))}
                             </div>
                         )}
-                         <Button variant="ghost" className="w-full text-primary/80 group-hover:text-primary group-hover:bg-primary/10 transition-colors">
+                         <Button variant="outline" className="w-full bg-transparent border-white/10 hover:bg-white/10 text-primary/80 group-hover:text-primary transition-colors">
                             Follow
                             <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
                         </Button>
