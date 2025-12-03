@@ -79,7 +79,7 @@ function Waveform() {
 export default function MusicSection() {
   const allReleases = RELEASES;
   const featuredReleases = allReleases.filter(r => r.featured);
-  const otherReleases = allReleases;
+  const releasesWithLinks = allReleases.filter(r => r.links && r.links.length > 0);
 
   return (
     <section id="music" className="relative w-full py-12 bg-background overflow-hidden">
@@ -97,9 +97,8 @@ export default function MusicSection() {
         </div>
 
         <div className="space-y-4 relative z-10 mt-12">
-            <h3 className="font-headline text-xl font-semibold text-primary text-center">Full Discography</h3>
             <div className="max-w-3xl mx-auto flex flex-col gap-2">
-                {otherReleases.map((release, index) => (
+                {releasesWithLinks.map((release, index) => (
                     <ReleaseListItem key={release.id} release={release} index={index} />
                 ))}
             </div>

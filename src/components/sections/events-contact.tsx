@@ -1,11 +1,9 @@
 
 'use client';
-import { CURATED_EVENTS } from '@/lib/events';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { ContactForm } from '@/components/ui/contact-form';
 import { Mail, MapPin, Copy, Phone } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import EventCard from '../ui/event-card';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
 
@@ -38,14 +36,6 @@ export default function EventsContactSection() {
           From intimate club nights to festival stages, experience the energy of a Big Nyagz set. For booking inquiries, please use the form below.
         </p>
       </ScrollReveal>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-        {CURATED_EVENTS.map((event, index) => (
-           <ScrollReveal key={event.id} style={{ animationDelay: `${index * 150}ms`}}>
-             <EventCard event={event} />
-           </ScrollReveal>
-        ))}
-      </div>
 
       <div className="max-w-4xl mx-auto space-y-8">
         <ScrollReveal className="space-y-4">
